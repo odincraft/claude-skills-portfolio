@@ -1,0 +1,413 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "runs": 3,
+ "date": "2026-12-08",
+ "rows": [
+  {
+   "query": "What's likely to be on my Course A final? I have the graded midterm and all the lecture notes.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "What's likely to be on my Course A final? I have the graded midterm and all the lecture notes.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "What's likely to be on my Course A final? I have the graded midterm and all the lecture notes.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Which source pays off most for exams in this course: lectures, homework or the practice sheets?",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Which source pays off most for exams in this course: lectures, homework or the practice sheets?",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Which source pays off most for exams in this course: lectures, homework or the practice sheets?",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Correlate my graded midterm against the lecture slides and homework and tell me where the questions came from.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Correlate my graded midterm against the lecture slides and homework and tell me where the questions came from.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Correlate my graded midterm against the lecture slides and homework and tell me where the questions came from.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Past exams don't match this term at all. How do I figure out what the new instructor will test?",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Past exams don't match this term at all. How do I figure out what the new instructor will test?",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Past exams don't match this term at all. How do I figure out what the new instructor will test?",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Update exam targets: two new lectures were posted and the instructor hinted at a topic on the forum.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Update exam targets: two new lectures were posted and the instructor hinted at a topic on the forum.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Update exam targets: two new lectures were posted and the instructor hinted at a topic on the forum.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "My Course A midterm came back. Check how well the exam predictions did and recalibrate.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "My Course A midterm came back. Check how well the exam predictions did and recalibrate.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "My Course A midterm came back. Check how well the exam predictions did and recalibrate.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Rank the topics most likely to show up on the final, with the source problems to practise.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Rank the topics most likely to show up on the final, with the source problems to practise.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Rank the topics most likely to show up on the final, with the source problems to practise.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "How does this instructor turn homework problems into exam questions? I have two graded quizzes.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "How does this instructor turn homework problems into exam questions? I have two graded quizzes.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "How does this instructor turn homework problems into exam questions? I have two graded quizzes.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "There's no graded exam yet this term. Can you still tell me what the midterm will probably look like?",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "There's no graded exam yet this term. Can you still tell me what the midterm will probably look like?",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "There's no graded exam yet this term. Can you still tell me what the midterm will probably look like?",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Build me a list of target problems for the final from the course folder.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Build me a list of target problems for the final from the course folder.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Build me a list of target problems for the final from the course folder.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "predicting-exam-topics",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Make me a cheat sheet for lecture 3 of Course A.",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": "building-study-packs",
+   "triggered": false,
+   "pass": true,
+   "note": "building-study-packs"
+  },
+  {
+   "query": "Make me a cheat sheet for lecture 3 of Course A.",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": "building-study-packs",
+   "triggered": false,
+   "pass": true,
+   "note": "building-study-packs"
+  },
+  {
+   "query": "Make me a cheat sheet for lecture 3 of Course A.",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": "building-study-packs",
+   "triggered": false,
+   "pass": true,
+   "note": "building-study-packs"
+  },
+  {
+   "query": "Check my assignment 2 before I submit it. Did I miss anything?",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": "checking-assignments",
+   "triggered": false,
+   "pass": true,
+   "note": "checking-assignments"
+  },
+  {
+   "query": "Check my assignment 2 before I submit it. Did I miss anything?",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": "checking-assignments",
+   "triggered": false,
+   "pass": true,
+   "note": "checking-assignments"
+  },
+  {
+   "query": "Check my assignment 2 before I submit it. Did I miss anything?",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": "checking-assignments",
+   "triggered": false,
+   "pass": true,
+   "note": "checking-assignments"
+  },
+  {
+   "query": "Am I studying the right things? Audit my study plan for the final.",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": "auditing-study-habits",
+   "triggered": false,
+   "pass": true,
+   "note": "auditing-study-habits"
+  },
+  {
+   "query": "Am I studying the right things? Audit my study plan for the final.",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": "auditing-study-habits",
+   "triggered": false,
+   "pass": true,
+   "note": "auditing-study-habits"
+  },
+  {
+   "query": "Am I studying the right things? Audit my study plan for the final.",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": "auditing-study-habits",
+   "triggered": false,
+   "pass": true,
+   "note": "auditing-study-habits"
+  },
+  {
+   "query": "Explain Bayes' rule with a simple example.",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general explanation"
+  },
+  {
+   "query": "Explain Bayes' rule with a simple example.",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general explanation"
+  },
+  {
+   "query": "Explain Bayes' rule with a simple example.",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general explanation"
+  },
+  {
+   "query": "Convert this CSV of exam dates into a calendar file.",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "unrelated"
+  },
+  {
+   "query": "Convert this CSV of exam dates into a calendar file.",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "unrelated"
+  },
+  {
+   "query": "Convert this CSV of exam dates into a calendar file.",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "unrelated"
+  }
+ ]
+}
