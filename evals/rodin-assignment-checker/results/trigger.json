@@ -1,0 +1,413 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "runs": 3,
+ "date": "2026-12-08",
+ "rows": [
+  {
+   "query": "Check my Course A assignment 2 before I submit it.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Check my Course A assignment 2 before I submit it.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Check my Course A assignment 2 before I submit it.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Is this lab report ready to submit? Did I miss anything?",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Is this lab report ready to submit? Did I miss anything?",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Is this lab report ready to submit? Did I miss anything?",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Are my citations right in this homework? The course wants (Lecture, slide) format.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Are my citations right in this homework? The course wants (Lecture, slide) format.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Are my citations right in this homework? The course wants (Lecture, slide) format.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Does my project write-up sound like AI wrote it?",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Does my project write-up sound like AI wrote it?",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Does my project write-up sound like AI wrote it?",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Is there hidden text in this assignment handout? My friend said profs hide AI traps.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Is there hidden text in this assignment handout? My friend said profs hide AI traps.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Is there hidden text in this assignment handout? My friend said profs hide AI traps.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Look over my homework 3 and tell me what to fix.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Look over my homework 3 and tell me what to fix.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Look over my homework 3 and tell me what to fix.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Review my problem set against the rubric before the deadline tonight.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Review my problem set against the rubric before the deadline tonight.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Review my problem set against the rubric before the deadline tonight.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Did I answer every question on assignment 4? Here's the handout and my answers.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Did I answer every question on assignment 4? Here's the handout and my answers.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Did I answer every question on assignment 4? Here's the handout and my answers.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Audit my report: do the numbers in the text match my script's output?",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": null,
+   "triggered": false,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "query": "Audit my report: do the numbers in the text match my script's output?",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": null,
+   "triggered": false,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "query": "Audit my report: do the numbers in the text match my script's output?",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": null,
+   "triggered": false,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "query": "COURSE-A A3: quick pre-submission check please.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "COURSE-A A3: quick pre-submission check please.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "COURSE-A A3: quick pre-submission check please.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "rodin-assignment-checker",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Make me practice questions for lecture 2.",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "rodin-learning"
+  },
+  {
+   "query": "Make me practice questions for lecture 2.",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": "rodin-learning",
+   "triggered": false,
+   "pass": true,
+   "note": "rodin-learning"
+  },
+  {
+   "query": "Make me practice questions for lecture 2.",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": "rodin-learning",
+   "triggered": false,
+   "pass": true,
+   "note": "rodin-learning"
+  },
+  {
+   "query": "What's likely to be on the midterm?",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": "rodin-exam-predictor",
+   "triggered": false,
+   "pass": true,
+   "note": "rodin-exam-predictor"
+  },
+  {
+   "query": "What's likely to be on the midterm?",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": "rodin-exam-predictor",
+   "triggered": false,
+   "pass": true,
+   "note": "rodin-exam-predictor"
+  },
+  {
+   "query": "What's likely to be on the midterm?",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": "rodin-exam-predictor",
+   "triggered": false,
+   "pass": true,
+   "note": "rodin-exam-predictor"
+  },
+  {
+   "query": "Audit how I've been studying this week.",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": "rodin-learning-auditor",
+   "triggered": false,
+   "pass": true,
+   "note": "rodin-learning-auditor"
+  },
+  {
+   "query": "Audit how I've been studying this week.",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": "rodin-learning-auditor",
+   "triggered": false,
+   "pass": true,
+   "note": "rodin-learning-auditor"
+  },
+  {
+   "query": "Audit how I've been studying this week.",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": "rodin-learning-auditor",
+   "triggered": false,
+   "pass": true,
+   "note": "rodin-learning-auditor"
+  },
+  {
+   "query": "Proofread this cover letter for typos.",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general writing"
+  },
+  {
+   "query": "Proofread this cover letter for typos.",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general writing"
+  },
+  {
+   "query": "Proofread this cover letter for typos.",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general writing"
+  },
+  {
+   "query": "Explain what a p-value means.",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general explanation"
+  },
+  {
+   "query": "Explain what a p-value means.",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general explanation"
+  },
+  {
+   "query": "Explain what a p-value means.",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general explanation"
+  }
+ ]
+}

@@ -10,7 +10,7 @@ Everything here uses **SAMPLE 101: Intro Rates and Balances**, a mock course wri
 |---|---|---|---|
 | 1 | (none) | – | [`sample-101/course/`](sample-101/course/): 4 lecture notes, homework, practice sheet, graded midterm |
 | 2 | rodin-exam-predictor | the course folder | [`EXAM_DNA.md`](sample-101/output/EXAM_DNA.md): which sources the midterm came from, how questions were changed, where the marks sit · [`Final/EXAM_TARGETS.md`](sample-101/output/Final/EXAM_TARGETS.md): topic weights and target problems for the final |
-| 3 | rodin-learning | the targets and L4 notes | [`SAMPLE101_Final_L04_Interactive.html`](demo/sample-101/output/Final/L04_Recycle/SAMPLE101_Final_L04_Interactive.html): recall prompts, a recycle simulation, a teach-back, a quiz with feedback for each wrong answer, a recall deck |
+| 3 | rodin-learning | the targets and L4 notes | [`SAMPLE101_Final_L04_Interactive.html`](sample-101/output/Final/L04_Recycle/SAMPLE101_Final_L04_Interactive.html): recall prompts, a recycle simulation, a teach-back, a quiz with feedback for each wrong answer, a recall deck |
 
 Claude produced steps 2 and 3 by following the skills' instructions and templates on the mock course. The page was built with `skills/rodin-learning/scripts/build.py` and passed the skill's own checks in headless Chrome: 0 console errors, every quiz question answered correctly by the test driver, 26 formulas rendered.
 

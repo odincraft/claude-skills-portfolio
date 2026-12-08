@@ -11,4 +11,4 @@ Test prompts and assertions: [`evals.json`](evals.json). Each eval runs once on 
 Per eval, iteration 1 (old / new): 1: 6/6 / 6/6 · 2: 5/6 / 6/6 · 3: 5/5 / 5/5 · 4: 5/5 / 5/5 · 5: 4/6 / 6/6 · 6: 3/5 / 5/5.
 Per eval, iteration 4 (old / new): 5: 4/8 / 8/8 · 6: 4/7 / 7/7.
 
-The new version used about 7–9% more tokens in both iterations. Which failure led to which rule change is in [`docs/eval-changelog.md`](../../docs/eval-changelog.md).
+The new version used about 7–9% more tokens in both iterations. Which failure led to which rule change is in [`docs/eval-changelog.md`](../../../docs/eval-changelog.md).
