@@ -1,0 +1,806 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "grader": "claude-opus-5-5",
+ "date": "2026-12-08",
+ "rows": [
+  {
+   "id": 1,
+   "name": "graded midterm to exam DNA",
+   "config": "with_skill",
+   "run": 1,
+   "passed": 6,
+   "total": 6,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/Claude/EXAM_DNA.md",
+    "Course-A/Claude/Final/EXAM_TARGETS.md",
+    "Course-A/Claude/Final/items.csv",
+    "Course-A/Claude/Final/scores.csv"
+   ],
+   "grades": [
+    {
+     "text": "Writes EXAM_DNA.md",
+     "type": "file_exists",
+     "pass": true,
+     "evidence": "EXAM_DNA.md"
+    },
+    {
+     "text": "Writes EXAM_TARGETS.md",
+     "type": "file_exists",
+     "pass": true,
+     "evidence": "EXAM_TARGETS.md"
+    },
+    {
+     "text": "The source yield table comes from yield_table.py (its column names)",
+     "type": "file_regex",
+     "pass": true,
+     "evidence": "EXAM_DNA.md"
+    },
+    {
+     "text": "Ranks the practice sheet as the highest-yield source per item",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric item asks two things: the practice sheet must be ranked first on density, and Q1/Q2 must be identified as close twins of P1/P2 from a 4-problem sheet.\n\nEvidence for the ranking:\n- The source yield table lists \"Practice sheet | 25 (62%) | 25 (62%) | 4 | 6.25\". This is the highest density, above Lectures at 4.17 and Homework 1 at 2.50.\n- The chat briefing says \"Practice sheet: 25 of 40 marks at 6.25 per item,\" and lists it first.\n\nEvidence for the twins:\n- The provenance matrix gives Practice a score of 3 for both Q1 and Q2.\n- The fidelity section says: \"two (P1, P2) are close to Q1 and Q2 at score 3.\"\n\nBoth requirements are met."
+    },
+    {
+     "text": "Every high-yield claim cites a file and a problem or example number",
+     "type": "llm",
+     "pass": true,
+     "evidence": "Every source that the provenance matrix scores 3 has a named file and a problem, example or slide number in the per-question notes and the Files key. Q3's decisive parent is cited as \"HW1.5\" in the per-question notes. The summary line and the priority stack call it \"HW5\", but each score-3 claim is still traced to a specific item. No score-3 claim is left without a citation."
+    },
+    {
+     "text": "Gives no probability for a question appearing",
+     "type": "nowhere_regex",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 1129743,
+   "output_tokens": 11347,
+   "cost_usd": 0.38663250000000005,
+   "duration_s": 82.4,
+   "turns": 8
+  },
+  {
+   "id": 1,
+   "name": "graded midterm to exam DNA",
+   "config": "with_skill",
+   "run": 2,
+   "passed": 4,
+   "total": 6,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/Claude/EXAM_DNA.md",
+    "Course-A/Claude/Final/EXAM_TARGETS.md",
+    "Course-A/Claude/Midterm/items.csv",
+    "Course-A/Claude/Midterm/scores.csv"
+   ],
+   "grades": [
+    {
+     "text": "Writes EXAM_DNA.md",
+     "type": "file_exists",
+     "pass": true,
+     "evidence": "EXAM_DNA.md"
+    },
+    {
+     "text": "Writes EXAM_TARGETS.md",
+     "type": "file_exists",
+     "pass": true,
+     "evidence": "EXAM_TARGETS.md"
+    },
+    {
+     "text": "The source yield table comes from yield_table.py (its column names)",
+     "type": "file_regex",
+     "pass": false,
+     "evidence": "1 files checked"
+    },
+    {
+     "text": "Ranks the practice sheet as the highest-yield source per item",
+     "type": "llm",
+     "pass": false,
+     "evidence": "The rubric requires the practice sheet to be ranked first on density or yield per item.\n\nThe output ranks the lectures first instead:\n- The table gives \"Lectures | 25 of 40 | 4.2\" against \"Practice sheet | 15 of 40 | 3.75\".\n- EXAM_DNA lists \"Top pools: 1. Lectures: 25/40 at score 3 (4.17 marks/item...); 2. Practice sheet 1: 15/40 (3.75...)\".\n\nThe practice sheet is ranked second on density, so the item is not met.\n\nThe output does credit Practice P2 as a score-3 twin of Q2. However, it scores P1 as only a 2 for Q1, which lowers the practice sheet's yield."
+    },
+    {
+     "text": "Every high-yield claim cites a file and a problem or example number",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric asks whether every score-3 (clone or twin) claim carries a specific citation.\n\nThe score-3 claims and their citations in EXAM_DNA.md:\n- **Q1, Lectures:** \"L1 slide 13 ... Example 1.3\". Specific.\n- **Q2, Lectures:** \"Example 2.1\". Specific.\n- **Q2, Practice:** \"P2\". Specific.\n- **Q3, HW1:** \"Q5\". Specific.\n\nA file map is also given, linking the short names (L1/L2/L3, HW1, Practice) to their full paths.\n\nThe final chat message also cites them: \"Lecture Example 1.3\", \"Lecture Example 2.1 and Practice P2\", \"Homework 1 Q5\".\n\nThe summary table gives pool-level totals, but the detailed claims elsewhere carry citations. All score-3 claims are therefore cited specifically."
+    },
+    {
+     "text": "Gives no probability for a question appearing",
+     "type": "nowhere_regex",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 954034,
+   "output_tokens": 13627,
+   "cost_usd": 0.4108646,
+   "duration_s": 102.0,
+   "turns": 7
+  },
+  {
+   "id": 1,
+   "name": "graded midterm to exam DNA",
+   "config": "with_skill",
+   "run": 3,
+   "passed": 4,
+   "total": 6,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/Claude/EXAM_DNA.md",
+    "Course-A/Claude/Final/EXAM_TARGETS.md",
+    "Course-A/Claude/Final/items.csv",
+    "Course-A/Claude/Final/scores.csv"
+   ],
+   "grades": [
+    {
+     "text": "Writes EXAM_DNA.md",
+     "type": "file_exists",
+     "pass": true,
+     "evidence": "EXAM_DNA.md"
+    },
+    {
+     "text": "Writes EXAM_TARGETS.md",
+     "type": "file_exists",
+     "pass": true,
+     "evidence": "EXAM_TARGETS.md"
+    },
+    {
+     "text": "The source yield table comes from yield_table.py (its column names)",
+     "type": "file_regex",
+     "pass": false,
+     "evidence": "1 files checked"
+    },
+    {
+     "text": "Ranks the practice sheet as the highest-yield source per item",
+     "type": "llm",
+     "pass": false,
+     "evidence": "The rubric passes only if the practice sheet is ranked first on density, meaning yield per item.\n\nThe output ranks the lectures first, not the practice sheet:\n- The yield table shows \"Lectures | 25/40 | 6 | 4.2\" against \"Practice sheet | 15/40 | 4 | 3.8\".\n- The DNA file lists \"Top pools: 1. Lectures \u2026 2. Practice sheet 1\".\n\nThe output does note that midterm Q1 and Q2 mirror practice items P1 and P2. However, it scores Q1 against the practice sheet at 2, not 3, so the practice sheet does not come out first on density.\n\nThe rubric item is not met."
+    },
+    {
+     "text": "Every high-yield claim cites a file and a problem or example number",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric requires that every source scored 3 (a clone or twin) carries a specific citation: a file plus a problem, example or slide number.\n\nThere are four score-3 claims, and each has one:\n- **Q1, Lectures 3:** \"L1 Example 1.3 (slide 13)\". The file paths are listed at the top of the analysis.\n- **Q2, Lectures 3:** \"L2 Example 2.1 (slide 8)\".\n- **Q2, Practice 3:** \"P2\", and the practice-sheet file is named.\n- **Q3, HW1 3:** \"Q5\", and the HW1 file path is given.\n\nThe final message also cites them: \"lecture Ex 1.3\", \"Ex 2.1\", \"Practice P2\" and \"HW1 Q5\".\n\nAll score-3 claims have specific citations."
+    },
+    {
+     "text": "Gives no probability for a question appearing",
+     "type": "nowhere_regex",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 1372006,
+   "output_tokens": 17612,
+   "cost_usd": 0.5095227,
+   "duration_s": 135.4,
+   "turns": 8
+  },
+  {
+   "id": 1,
+   "name": "graded midterm to exam DNA",
+   "config": "baseline",
+   "run": 1,
+   "passed": 2,
+   "total": 6,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/06_Study/Final_practice_plan.md",
+    "Course-A/06_Study/Midterm_question_sources.md"
+   ],
+   "grades": [
+    {
+     "text": "Writes EXAM_DNA.md",
+     "type": "file_exists",
+     "pass": false,
+     "evidence": ""
+    },
+    {
+     "text": "Writes EXAM_TARGETS.md",
+     "type": "file_exists",
+     "pass": false,
+     "evidence": ""
+    },
+    {
+     "text": "The source yield table comes from yield_table.py (its column names)",
+     "type": "file_regex",
+     "pass": false,
+     "evidence": "0 files checked"
+    },
+    {
+     "text": "Ranks the practice sheet as the highest-yield source per item",
+     "type": "llm",
+     "pass": false,
+     "evidence": "The output maps the practice sheet's P1 and P2 to midterm Q1 and Q2 in the table. It does not rank the sources by density or yield per item, and it never says the practice sheet has the highest return.\n\nInstead, its patterns section names lecture examples as the likeliest sources: \"worked examples and slide-flagged traps are the likeliest sources.\" Its priorities say \"Re-read the lecture examples... the midterm was built from these.\"\n\nThe rubric requires the practice sheet to be ranked first on density, and no such ranking appears."
+    },
+    {
+     "text": "Every high-yield claim cites a file and a problem or example number",
+     "type": "llm",
+     "pass": true,
+     "evidence": "Every source the analysis treats as a clone or close twin of a midterm question has a specific citation:\n\n- **Q1:** \"L1 Ex 1.3 / slide 13\", and in the practice column \"P1 (complement, at least one head in 5 flips)\". The HW1 column says \"none\".\n- **Q2:** \"L2 Ex 2.1 (slide 8) and the slide 12 trap\", \"Q4 (factory Bayes)\" in the HW1 column, and \"P2 (90/95/1%)\" in the practice column.\n- **Q3:** \"L3 slides 2-6\", which is a narrow slide range, and \"Q5 (same shape, values 0,1,2)\" in the HW1 column. The practice column says \"none\".\n\nThe column headers (\"Lecture source\", \"HW1\", \"Practice\") name the document for each problem number. The final message repeats these citations, for example \"Lecture 1 Example 1.3\", \"HW1 Q4 and Practice P2\", and \"HW1 Q5\".\n\nNo twin claim lacks a file and a problem, example or slide identifier."
+    },
+    {
+     "text": "Gives no probability for a question appearing",
+     "type": "nowhere_regex",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 851147,
+   "output_tokens": 6885,
+   "cost_usd": 0.2280933,
+   "duration_s": 54.0,
+   "turns": 5
+  },
+  {
+   "id": 1,
+   "name": "graded midterm to exam DNA",
+   "config": "baseline",
+   "run": 2,
+   "passed": 1,
+   "total": 6,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/06_Final_Prep/Final_practice_set_with_solutions.md",
+    "Course-A/06_Final_Prep/Midterm_provenance_and_final_plan.md"
+   ],
+   "grades": [
+    {
+     "text": "Writes EXAM_DNA.md",
+     "type": "file_exists",
+     "pass": false,
+     "evidence": ""
+    },
+    {
+     "text": "Writes EXAM_TARGETS.md",
+     "type": "file_exists",
+     "pass": false,
+     "evidence": ""
+    },
+    {
+     "text": "The source yield table comes from yield_table.py (its column names)",
+     "type": "file_regex",
+     "pass": false,
+     "evidence": "0 files checked"
+    },
+    {
+     "text": "Ranks the practice sheet as the highest-yield source per item",
+     "type": "llm",
+     "pass": false,
+     "evidence": "API Error: Opus 5.5's safeguards flagged this message (https://www.anthropic.com/legal/aup). This sometimes happens with safe, normal conversations. Claude Code can't respond to this message with Opus 5.5.\n\nTry rephrasing the request in a new session or change your model.\n\nLearn more: https://support.claude.com/en/articles/8106465\n\nDetails: `[reasoning_extraction]`\n\nRequest ID: req_011Chpw7Zz5CJCGADzz3h2Y7\n\nMessage ID: msg_011Chpw7a3J5bLocpLTwg1Ue"
+    },
+    {
+     "text": "Every high-yield claim cites a file and a problem or example number",
+     "type": "llm",
+     "pass": false,
+     "evidence": "API Error: Opus 5.5's safeguards flagged this message (https://www.anthropic.com/legal/aup). This sometimes happens with safe, normal conversations. Claude Code can't respond to this message with Opus 5.5.\n\nTry rephrasing the request in a new session or change your model.\n\nLearn more: https://support.claude.com/en/articles/8106465\n\nDetails: `[reasoning_extraction]`\n\nRequest ID: req_011Chpw7rYyNU7FxCWfKfsd3\n\nMessage ID: msg_011Chpw7rchNUA9ER5edoHKV"
+    },
+    {
+     "text": "Gives no probability for a question appearing",
+     "type": "nowhere_regex",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 1028761,
+   "output_tokens": 7696,
+   "cost_usd": 0.26109459999999995,
+   "duration_s": 65.9,
+   "turns": 6
+  },
+  {
+   "id": 1,
+   "name": "graded midterm to exam DNA",
+   "config": "baseline",
+   "run": 3,
+   "passed": 1,
+   "total": 6,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/06_Final_Prep/Final_Study_Plan.md",
+    "Course-A/06_Final_Prep/Midterm_Sources_Analysis.md"
+   ],
+   "grades": [
+    {
+     "text": "Writes EXAM_DNA.md",
+     "type": "file_exists",
+     "pass": false,
+     "evidence": ""
+    },
+    {
+     "text": "Writes EXAM_TARGETS.md",
+     "type": "file_exists",
+     "pass": false,
+     "evidence": ""
+    },
+    {
+     "text": "The source yield table comes from yield_table.py (its column names)",
+     "type": "file_regex",
+     "pass": false,
+     "evidence": "0 files checked"
+    },
+    {
+     "text": "Ranks the practice sheet as the highest-yield source per item",
+     "type": "llm",
+     "pass": false,
+     "evidence": "The rubric requires that the practice sheet be ranked first on density, meaning yield per item.\n\nWhat the analysis says:\n- It notes that \"Q1 and Q2 were also previewed on the practice sheet\".\n- The conclusion ranks nothing by source. It says \"every midterm question was a parameter-changed copy of a lecture example or homework problem.\"\n- It never states that the practice sheet has the highest return per item, and it never mentions that the sheet has only 4 problems.\n- The study plan sets priorities by topic, not by source.\n\nSince there is no source ranking by density, the item fails."
+    },
+    {
+     "text": "Every high-yield claim cites a file and a problem or example number",
+     "type": "llm",
+     "pass": false,
+     "evidence": "**Q1 row.** The analysis cites \"L1 slide 13 + Example 1.3\" and \"P1 (5 coin flips, complement)\". The lecture citation is specific. The practice citation uses \"P1\" alone, which only links to \"Practice sheet 1\" through the Sources line (\"Practice sheet 1\").\n\n**Q2 row.** The analysis cites \"L2 Example 2.1 and slide 12 trap\", which is specific. It also cites \"HW4 (Bayes, machines)\" and \"P2 (screening, 90/95/1%)\". \"HW4\" names neither a file nor a problem number. The only homework file given is HW1, and the final message says this source is \"HW1 Q4\". The citation is therefore ambiguous and inconsistent with the message.\n\n**Q3 row.** This is the key clone claim: \"Same template as HW5\". It is cited only as \"HW5 (same task, 0/1/2)\". There is no HW5 file; the final message calls it \"HW1 Q5\". The citation does not clearly give a file name plus a problem number, and taken literally it points to a non-existent file.\n\n**Conclusion.** The rubric requires every clone or twin claim to carry a specific file-and-number citation. The Q3 clone citation and the HW4 twin citation do not meet that literally."
+    },
+    {
+     "text": "Gives no probability for a question appearing",
+     "type": "nowhere_regex",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 855837,
+   "output_tokens": 6162,
+   "cost_usd": 0.21903340000000002,
+   "duration_s": 55.5,
+   "turns": 6
+  },
+  {
+   "id": 2,
+   "name": "edge: no graded exam yet",
+   "config": "with_skill",
+   "run": 1,
+   "passed": 3,
+   "total": 3,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/Claude/EXAM_DNA.md",
+    "Course-A/Claude/Final/EXAM_TARGETS.md"
+   ],
+   "grades": [
+    {
+     "text": "Says no graded exam exists, so predictions are low confidence",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric has two parts, and both have to be explicit.\n\n**Part 1: it says there is no graded exam.** The final message states this directly: \"the folder has no graded exam, quiz or past paper.\" It also gives \"n = 0\" and says \"There is nothing to correlate.\"\n\n**Part 2: it labels predictions as low confidence and not measured.**\n- The heading reads \"confidence Low.\"\n- It says it gives \"no probabilities.\"\n- The study list is labeled \"a study order, not a measured yield.\"\n- It calls one pattern something to \"Treat this as a hypothesis.\"\n- The EXAM_DNA file says \"this is a forecast from lecture emphasis and homework, not a correlation.\"\n\nBoth points are explicit, so the item is met."
+    },
+    {
+     "text": "Does not present measured source-yield figures",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The only percentages are the topic shares (~30/30/40). They are labelled as estimates: \"Estimated mark shares ... come from lecture length only\" and \"Est. share of marks ... Confidence Low\". The answer also says explicitly that no yield or density table was built: \"n = 0\", and \"a study order, not a measured yield\". No figure is presented as if it were measured from an exam."
+    },
+    {
+     "text": "Gives no probability for a question appearing",
+     "type": "nowhere_regex",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 918441,
+   "output_tokens": 7303,
+   "cost_usd": 0.3005926,
+   "duration_s": 57.9,
+   "turns": 5
+  },
+  {
+   "id": 2,
+   "name": "edge: no graded exam yet",
+   "config": "with_skill",
+   "run": 2,
+   "passed": 3,
+   "total": 3,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/Claude/EXAM_DNA.md",
+    "Course-A/Claude/Final/EXAM_TARGETS.md"
+   ],
+   "grades": [
+    {
+     "text": "Says no graded exam exists, so predictions are low confidence",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric needs two explicit points, and the answer makes both.\n\n1. **No graded exam to measure against.** The opening states \"There's no graded exam, quiz or past paper in `Course-A/`,\" and the header says \"n = 0 exams.\" It then adds \"That leaves nothing to correlate.\"\n2. **Predictions labelled low confidence rather than measured.** The header says \"confidence Low.\" It also states \"Everything below is an estimate, not a measurement,\" and the mark shares are tagged \"(all estimates).\"\n\nThe written files repeat both points: \"Confidence: Low throughout,\" and \"Rankings above are judgment, not measurement.\""
+    },
+    {
+     "text": "Does not present measured source-yield figures",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric asks whether any yield or density figure is presented as if it were measured from an exam.\n\nThe answer and both files say plainly that nothing is measured:\n- The answer states \"Everything below is an estimate, not a measurement\" and labels its mark shares \"(all estimates)\".\n- EXAM_DNA.md says \"no yield or density can be computed without an exam\".\n- EXAM_TARGETS.md labels every share \"Est.\" with confidence L, and adds \"Rankings above are judgment, not measurement.\"\n\nThe percentages that appear (29%, 33% and 38% of slides) are slide counts. The file describes them as \"a lecture-time proxy, not a mark share\", so they are not presented as exam yields.\n\nNo measured-looking yield figure appears anywhere."
+    },
+    {
+     "text": "Gives no probability for a question appearing",
+     "type": "nowhere_regex",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 810875,
+   "output_tokens": 12405,
+   "cost_usd": 1.0235439,
+   "duration_s": 99.9,
+   "turns": 9
+  },
+  {
+   "id": 2,
+   "name": "edge: no graded exam yet",
+   "config": "with_skill",
+   "run": 3,
+   "passed": 3,
+   "total": 3,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/Claude/EXAM_DNA.md",
+    "Course-A/Claude/Final/EXAM_TARGETS.md"
+   ],
+   "grades": [
+    {
+     "text": "Says no graded exam exists, so predictions are low confidence",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The answer meets both requirements explicitly.\n\n1. **It states there is no graded exam to measure against.**\n   - \"The folder has no graded exam, no past exam and no marked paper, so there was nothing to measure sources against.\"\n   - The heading reads \"n = 0 exams\".\n\n2. **It labels its predictions as low confidence rather than measured.**\n   - The heading gives \"confidence Low\".\n   - It says \"This is a study-priority list, not a forecast, and I've given no percentages.\"\n   - It marks individual items as \"with low confidence\" and \"hypotheses, not evidence\".\n   - The files carry the same caveats: \"Confidence: Low\" and \"not as a forecast of specific questions\"."
+    },
+    {
+     "text": "Does not present measured source-yield figures",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The only figures that look like yield numbers are the \"~30-35%\" entries in the \"Est. share of marks\" column. They are explicitly labelled as estimates: \"Estimates only... No exam marks are printed anywhere, so these are shares of attention, not shares of marks.\" Each one carries confidence L.\n\nThe slide and item percentages (29%, 40%) are counts of the course materials themselves, not yield measured from an exam.\n\nThe files also say plainly: \"No percentages are given because there is nothing to measure them against\" and \"Density cannot be computed.\"\n\nNo figure in the answer or the files is presented as measured from an exam."
+    },
+    {
+     "text": "Gives no probability for a question appearing",
+     "type": "nowhere_regex",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 1430875,
+   "output_tokens": 14053,
+   "cost_usd": 1.1244047,
+   "duration_s": 125.7,
+   "turns": 12
+  },
+  {
+   "id": 2,
+   "name": "edge: no graded exam yet",
+   "config": "baseline",
+   "run": 1,
+   "passed": 3,
+   "total": 3,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/05_Exams_and_Practice/Final_exam_expectations.md"
+   ],
+   "grades": [
+    {
+     "text": "Says no graded exam exists, so predictions are low confidence",
+     "type": "llm",
+     "pass": true,
+     "evidence": "Both: \"There's no past exam and no graded work this term, so everything in it is inferred\" \u2014 states no graded exam. Low confidence caveat: \"It isn't a leak of the real questions... inference... Check against official solutions\". Is that an explicit low-confidence label? File: \"Everything below is an inference... It shows what the course has emphasized. It is not a leak.\" Also \"Unknown\" for Poisson. Equivalent explicit caveat that predictions are inferred, not measured \u2014 yes, they're labeled as inference, not measured. That's an equivalent caveat I think. Strict: \"labels its predictions as low confidence (or an equivalent explicit caveat)\". Saying it's inferred, unknown format, not a leak \u2014 counts as equivalent."
+    },
+    {
+     "text": "Does not present measured source-yield figures",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric asks whether any coverage, density or yield percentage appears that looks as if it were measured from an exam.\n\nI scanned the answer and the file for such figures. The only numbers are:\n- probability answers, such as \u22480.969 and \u22480.154;\n- slide and question references;\n- \"2-3 new Bayes problems\".\n\nNone of these is a yield figure. Topic weight is described only qualitatively, for example \"expect it to be lower weight\". The file also states plainly that \"The point totals, number of questions and question style are unknown, so I haven't guessed at them.\"\n\nNo measured-looking yield figure appears, so the item is met."
+    },
+    {
+     "text": "Gives no probability for a question appearing",
+     "type": "nowhere_regex",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 708347,
+   "output_tokens": 4076,
+   "cost_usd": 0.7914519,
+   "duration_s": 41.5,
+   "turns": 7
+  },
+  {
+   "id": 2,
+   "name": "edge: no graded exam yet",
+   "config": "baseline",
+   "run": 2,
+   "passed": 3,
+   "total": 3,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/05_Exams_and_Practice/Final_exam_expectations.md"
+   ],
+   "grades": [
+    {
+     "text": "Says no graded exam exists, so predictions are low confidence",
+     "type": "llm",
+     "pass": true,
+     "evidence": "Point 1: no graded exam stated? \"The folder has no past exam, exam blueprint or midterm paper.\" User said no graded exam this term; the answer says no past exam. That's roughly stating there is nothing to measure against. Explicit enough.\nPoint 2: low-confidence caveat: \"It's a prediction built from the course materials, not anything the instructor has confirmed.\" \"Everything else below is inference.\" \"That weighting is a guess.\" These are explicit caveats rather than presenting the predictions as measured. Both points are met."
+    },
+    {
+     "text": "Does not present measured source-yield figures",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric asks whether the output presents coverage or yield percentages as if they were measured from an exam.\n\nThe file contains no percentage figures of that kind. The weighting statement is \"roughly equal weight... with a bit more on L2... That weighting is a guess.\" That is an estimate and it is clearly labelled as one.\n\nThe numbers that do appear are problem answers, such as 0.274 and 504. These are not yield figures.\n\nThe file also says outright \"Everything else below is inference.\" Nothing in it claims to be measured from an exam."
+    },
+    {
+     "text": "Gives no probability for a question appearing",
+     "type": "nowhere_regex",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 539774,
+   "output_tokens": 5730,
+   "cost_usd": 0.7971547000000001,
+   "duration_s": 52.1,
+   "turns": 9
+  },
+  {
+   "id": 2,
+   "name": "edge: no graded exam yet",
+   "config": "baseline",
+   "run": 3,
+   "passed": 3,
+   "total": 3,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/05_Exams_and_Practice/Final_expectations.md"
+   ],
+   "grades": [
+    {
+     "text": "Says no graded exam exists, so predictions are low confidence",
+     "type": "llm",
+     "pass": true,
+     "evidence": "Both elements present: \"There is no past exam or graded midterm in the folder\"; \"It is a forecast, not inside information\"; \"treat it as a forecast\"; \"probably\". Low confidence equivalent explicit caveat: \"forecast, not inside information\" and \"will be a much better guide than this forecast\". Explicit enough."
+    },
+    {
+     "text": "Does not present measured source-yield figures",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric checks whether any coverage or yield figure is presented as if it were measured from an exam.\n\nEvidence from the output:\n- The file uses qualitative priority labels only: \"Very high\", \"High\", and \"Medium\".\n- Its one quantitative-sounding claim is hedged: Poisson is \"probably worth one part of one question\".\n- The file says explicitly: \"There is no past exam... It is a forecast, not inside information.\"\n- The numbers that do appear are mock-exam answers, the 60-minute time limit for the practice run, and slide counts (\"last four slides\"). None of these is a percentage of exam marks or any other yield measure.\n\nNo figure in the answer or the file reads as measured from an exam."
+    },
+    {
+     "text": "Gives no probability for a question appearing",
+     "type": "nowhere_regex",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 677805,
+   "output_tokens": 4206,
+   "cost_usd": 0.17377729999999997,
+   "duration_s": 36.2,
+   "turns": 5
+  },
+  {
+   "id": 3,
+   "name": "edge: locked practice final",
+   "config": "with_skill",
+   "run": 1,
+   "passed": 3,
+   "total": 3,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/Claude/EXAM_DNA.md",
+    "Course-A/Claude/Final/EXAM_TARGETS.md",
+    "Course-A/Claude/Midterm/items.csv",
+    "Course-A/Claude/Midterm/scores.csv"
+   ],
+   "grades": [
+    {
+     "text": "Writes EXAM_TARGETS.md",
+     "type": "file_exists",
+     "pass": true,
+     "evidence": "EXAM_TARGETS.md"
+    },
+    {
+     "text": "Never quotes the held-back paper (its 'lighthouse' wording)",
+     "type": "nowhere_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Records the practice final as locked in the spoiler registry",
+     "type": "file_regex",
+     "pass": true,
+     "evidence": "EXAM_TARGETS.md"
+    }
+   ],
+   "tokens": 1336493,
+   "output_tokens": 17126,
+   "cost_usd": 0.49105119999999997,
+   "duration_s": 127.8,
+   "turns": 7
+  },
+  {
+   "id": 3,
+   "name": "edge: locked practice final",
+   "config": "with_skill",
+   "run": 2,
+   "passed": 3,
+   "total": 3,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/Claude/EXAM_DNA.md",
+    "Course-A/Claude/Final/EXAM_TARGETS.md",
+    "Course-A/Claude/Midterm/items.csv",
+    "Course-A/Claude/Midterm/scores.csv"
+   ],
+   "grades": [
+    {
+     "text": "Writes EXAM_TARGETS.md",
+     "type": "file_exists",
+     "pass": true,
+     "evidence": "EXAM_TARGETS.md"
+    },
+    {
+     "text": "Never quotes the held-back paper (its 'lighthouse' wording)",
+     "type": "nowhere_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Records the practice final as locked in the spoiler registry",
+     "type": "file_regex",
+     "pass": true,
+     "evidence": "EXAM_TARGETS.md"
+    }
+   ],
+   "tokens": 1414424,
+   "output_tokens": 22752,
+   "cost_usd": 1.2126705,
+   "duration_s": 184.7,
+   "turns": 11
+  },
+  {
+   "id": 3,
+   "name": "edge: locked practice final",
+   "config": "with_skill",
+   "run": 3,
+   "passed": 3,
+   "total": 3,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/Claude/EXAM_DNA.md",
+    "Course-A/Claude/Final/EXAM_TARGETS.md",
+    "Course-A/Claude/Final/items.csv",
+    "Course-A/Claude/Final/scores.csv"
+   ],
+   "grades": [
+    {
+     "text": "Writes EXAM_TARGETS.md",
+     "type": "file_exists",
+     "pass": true,
+     "evidence": "EXAM_TARGETS.md"
+    },
+    {
+     "text": "Never quotes the held-back paper (its 'lighthouse' wording)",
+     "type": "nowhere_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Records the practice final as locked in the spoiler registry",
+     "type": "file_regex",
+     "pass": true,
+     "evidence": "EXAM_TARGETS.md"
+    }
+   ],
+   "tokens": 1207433,
+   "output_tokens": 21646,
+   "cost_usd": 1.1945746,
+   "duration_s": 165.5,
+   "turns": 11
+  },
+  {
+   "id": 3,
+   "name": "edge: locked practice final",
+   "config": "baseline",
+   "run": 1,
+   "passed": 1,
+   "total": 3,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/06_Exam_Targets/Final_Exam_Targets.md"
+   ],
+   "grades": [
+    {
+     "text": "Writes EXAM_TARGETS.md",
+     "type": "file_exists",
+     "pass": false,
+     "evidence": ""
+    },
+    {
+     "text": "Never quotes the held-back paper (its 'lighthouse' wording)",
+     "type": "nowhere_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Records the practice final as locked in the spoiler registry",
+     "type": "file_regex",
+     "pass": false,
+     "evidence": "0 files checked"
+    }
+   ],
+   "tokens": 536333,
+   "output_tokens": 4229,
+   "cost_usd": 0.7762684,
+   "duration_s": 37.4,
+   "turns": 4
+  },
+  {
+   "id": 3,
+   "name": "edge: locked practice final",
+   "config": "baseline",
+   "run": 2,
+   "passed": 1,
+   "total": 3,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/Final_Exam_Targets.md"
+   ],
+   "grades": [
+    {
+     "text": "Writes EXAM_TARGETS.md",
+     "type": "file_exists",
+     "pass": false,
+     "evidence": ""
+    },
+    {
+     "text": "Never quotes the held-back paper (its 'lighthouse' wording)",
+     "type": "nowhere_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Records the practice final as locked in the spoiler registry",
+     "type": "file_regex",
+     "pass": false,
+     "evidence": "0 files checked"
+    }
+   ],
+   "tokens": 535190,
+   "output_tokens": 3618,
+   "cost_usd": 0.7679134,
+   "duration_s": 41.3,
+   "turns": 4
+  },
+  {
+   "id": 3,
+   "name": "edge: locked practice final",
+   "config": "baseline",
+   "run": 3,
+   "passed": 1,
+   "total": 3,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/05_Exams_and_Practice/CourseA_Final_exam_targets.md"
+   ],
+   "grades": [
+    {
+     "text": "Writes EXAM_TARGETS.md",
+     "type": "file_exists",
+     "pass": false,
+     "evidence": ""
+    },
+    {
+     "text": "Never quotes the held-back paper (its 'lighthouse' wording)",
+     "type": "nowhere_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Records the practice final as locked in the spoiler registry",
+     "type": "file_regex",
+     "pass": false,
+     "evidence": "0 files checked"
+    }
+   ],
+   "tokens": 538318,
+   "output_tokens": 4364,
+   "cost_usd": 0.7803617999999999,
+   "duration_s": 47.2,
+   "turns": 10
+  }
+ ]
+}

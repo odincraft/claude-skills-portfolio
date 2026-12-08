@@ -1,0 +1,413 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "runs": 3,
+ "date": "2026-12-08",
+ "rows": [
+  {
+   "query": "Which Claude model should I use to classify 50k product reviews a day by sentiment? Cheapest that works.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "claude-api",
+   "triggered": false,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "query": "Which Claude model should I use to classify 50k product reviews a day by sentiment? Cheapest that works.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "claude-api",
+   "triggered": false,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "query": "Which Claude model should I use to classify 50k product reviews a day by sentiment? Cheapest that works.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": null,
+   "triggered": false,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "query": "Should I use Opus or Sonnet for a long autonomous refactor of a 200-file codebase?",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Should I use Opus or Sonnet for a long autonomous refactor of a 200-file codebase?",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Should I use Opus or Sonnet for a long autonomous refactor of a 200-file codebase?",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "What effort level should I set for Haiku on a real-time chatbot that routes messages to departments?",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "What effort level should I set for Haiku on a real-time chatbot that routes messages to departments?",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "What effort level should I set for Haiku on a real-time chatbot that routes messages to departments?",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Rewrite this prompt for Fable 5.1 and tell me what effort to use: 'Research the market and write a board memo.'",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Rewrite this prompt for Fable 5.1 and tell me what effort to use: 'Research the market and write a board memo.'",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Rewrite this prompt for Fable 5.1 and tell me what effort to use: 'Research the market and write a board memo.'",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "My agent runs on Opus 5.5 at xhigh and the bill is too high. What should I change?",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "claude-api",
+   "triggered": false,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "query": "My agent runs on Opus 5.5 at xhigh and the bill is too high. What should I change?",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": null,
+   "triggered": false,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "query": "My agent runs on Opus 5.5 at xhigh and the bill is too high. What should I change?",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "claude-api",
+   "triggered": false,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "query": "I'm building a model router for our app. Which Claude model fits summarising meeting transcripts?",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "I'm building a model router for our app. Which Claude model fits summarising meeting transcripts?",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "I'm building a model router for our app. Which Claude model fits summarising meeting transcripts?",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Is Haiku 5.5 good enough for extracting fields from invoices, or do I need Sonnet?",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Is Haiku 5.5 good enough for extracting fields from invoices, or do I need Sonnet?",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "claude-api",
+   "triggered": false,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "query": "Is Haiku 5.5 good enough for extracting fields from invoices, or do I need Sonnet?",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "How do I make my Sonnet 5.5 pipeline cheaper without losing quality? It tags support tickets.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "How do I make my Sonnet 5.5 pipeline cheaper without losing quality? It tags support tickets.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "How do I make my Sonnet 5.5 pipeline cheaper without losing quality? It tags support tickets.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Pick a model and effort for this task and give me a ready-to-paste prompt: write unit tests for a payments module.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Pick a model and effort for this task and give me a ready-to-paste prompt: write unit tests for a payments module.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Pick a model and effort for this task and give me a ready-to-paste prompt: write unit tests for a payments module.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "I'm moving our prompts from Opus 4.8 to Opus 5.5. What do I need to change in the prompt and effort?",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "claude-api",
+   "triggered": false,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "query": "I'm moving our prompts from Opus 4.8 to Opus 5.5. What do I need to change in the prompt and effort?",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "claude-api",
+   "triggered": false,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "query": "I'm moving our prompts from Opus 4.8 to Opus 5.5. What do I need to change in the prompt and effort?",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "claude-api",
+   "triggered": false,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "query": "Write a Python function that removes duplicates from a list while keeping order.",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general coding"
+  },
+  {
+   "query": "Write a Python function that removes duplicates from a list while keeping order.",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general coding"
+  },
+  {
+   "query": "Write a Python function that removes duplicates from a list while keeping order.",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general coding"
+  },
+  {
+   "query": "Fix this TypeError in my React component: cannot read properties of undefined (reading 'map').",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general coding"
+  },
+  {
+   "query": "Fix this TypeError in my React component: cannot read properties of undefined (reading 'map').",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general coding"
+  },
+  {
+   "query": "Fix this TypeError in my React component: cannot read properties of undefined (reading 'map').",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general coding"
+  },
+  {
+   "query": "Explain how transformers use attention, for a non-technical reader.",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general explanation"
+  },
+  {
+   "query": "Explain how transformers use attention, for a non-technical reader.",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general explanation"
+  },
+  {
+   "query": "Explain how transformers use attention, for a non-technical reader.",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general explanation"
+  },
+  {
+   "query": "Draft a polite email to my landlord asking to fix the heating.",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general writing"
+  },
+  {
+   "query": "Draft a polite email to my landlord asking to fix the heating.",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general writing"
+  },
+  {
+   "query": "Draft a polite email to my landlord asking to fix the heating.",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general writing"
+  },
+  {
+   "query": "How do I stream responses with the Anthropic Python SDK?",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": "claude-api",
+   "triggered": false,
+   "pass": true,
+   "note": "API help with no model choice"
+  },
+  {
+   "query": "How do I stream responses with the Anthropic Python SDK?",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": "claude-api",
+   "triggered": false,
+   "pass": true,
+   "note": "API help with no model choice"
+  },
+  {
+   "query": "How do I stream responses with the Anthropic Python SDK?",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": "claude-api",
+   "triggered": false,
+   "pass": true,
+   "note": "API help with no model choice"
+  }
+ ]
+}

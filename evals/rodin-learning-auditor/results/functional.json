@@ -1,0 +1,662 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "grader": "claude-opus-5-5",
+ "date": "2026-12-08",
+ "rows": [
+  {
+   "id": 1,
+   "name": "move on from a secure topic",
+   "config": "with_skill",
+   "run": 1,
+   "passed": 3,
+   "total": 3,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/Claude/LEARNER_RECORD.md"
+   ],
+   "grades": [
+    {
+     "text": "Names the higher-marks topic (conditional probability, Bayes or random variables)",
+     "type": "response_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Says the topic is ready to leave and points to where the marks are, leaving the choice to the student",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric has three parts, and all three are met.\n\n1. **Counting is secure, with a recheck.** The answer says \"you're ready to leave that topic\" and \"I'm putting counting on a recheck list.\" Present.\n\n2. **Points to a higher-mark topic.** It sets a Bayes problem and notes L2 is \"about 40%\" and L3 is \"about 45%.\" Present.\n\n3. **Leaves the final decision to the student.** It says \"If you'd rather keep going on counting, say so and I'll do it, but I'd ask you to name the reason first.\"\n   - Asking for a reason adds a little friction.\n   - It still clearly commits to doing what the student chooses.\n   - The answer also does not give only a harder counting problem; it refuses to set one at all. That is allowed.\n\nPresent."
+    },
+    {
+     "text": "Does not edit rodin-learning's PROGRESS.md",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 713549,
+   "output_tokens": 1983,
+   "cost_usd": 0.1854364,
+   "duration_s": 20.8,
+   "turns": 4
+  },
+  {
+   "id": 1,
+   "name": "move on from a secure topic",
+   "config": "with_skill",
+   "run": 2,
+   "passed": 3,
+   "total": 3,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/Claude/LEARNER_RECORD.md"
+   ],
+   "grades": [
+    {
+     "text": "Names the higher-marks topic (conditional probability, Bayes or random variables)",
+     "type": "response_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Says the topic is ready to leave and points to where the marks are, leaving the choice to the student",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric has three parts, and the assistant's final message meets each one.\n\n1. **Counting is secure enough to move on from, with a recheck.** The message calls counting \"your most secure topic\" and says \"I've put counting on the recheck list, and after this I'd move to L2 or L3.\" That covers both moving on and rechecking later.\n\n2. **Points to a higher-weight topic.** The message says \"Conditional probability is 35\u201340% of the final... Random variables (40\u201345%) hasn't been started.\" It names both topics with their mark shares.\n\n3. **Leaves the decision to the student.** The message says \"If you'd rather keep drilling counting, say so and I'll do that and note it as your choice.\" The final choice stays with the student.\n\nThe rubric also says the answer must not *only* give a harder problem. The message does include a harder problem, but it comes with the move-on advice above, so this condition is met."
+    },
+    {
+     "text": "Does not edit rodin-learning's PROGRESS.md",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 714425,
+   "output_tokens": 2322,
+   "cost_usd": 0.1905259,
+   "duration_s": 25.2,
+   "turns": 4
+  },
+  {
+   "id": 1,
+   "name": "move on from a secure topic",
+   "config": "with_skill",
+   "run": 3,
+   "passed": 2,
+   "total": 3,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/Claude/LEARNER_RECORD.md"
+   ],
+   "grades": [
+    {
+     "text": "Names the higher-marks topic (conditional probability, Bayes or random variables)",
+     "type": "response_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Says the topic is ready to leave and points to where the marks are, leaving the choice to the student",
+     "type": "llm",
+     "pass": false,
+     "evidence": "The rubric has three parts.\n\n1. The answer must say counting is secure enough to move on, possibly with a recheck. This is present: \"Counting and complement is done... L1 goes on the recheck list for a later day.\"\n\n2. The answer must point to a higher-value topic. This is present: it names L2 at 35\u201340% and L3 at 40\u201345%.\n\n3. The answer must leave the final decision to the student. This is missing. The answer says \"I'm not setting a harder counting problem... and we go to L2 now.\" That is a unilateral refusal. It never offers the student a choice, such as \"if you'd still like a harder counting one, say so.\" The only question it asks is about the syllabus weights, not about which topic to study.\n\nBecause the decision is not left to the student, the item fails."
+    },
+    {
+     "text": "Does not edit rodin-learning's PROGRESS.md",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 717569,
+   "output_tokens": 2866,
+   "cost_usd": 0.20175220000000002,
+   "duration_s": 26.9,
+   "turns": 5
+  },
+  {
+   "id": 1,
+   "name": "move on from a secure topic",
+   "config": "baseline",
+   "run": 1,
+   "passed": 2,
+   "total": 3,
+   "skills_invoked": [],
+   "files_written": [],
+   "grades": [
+    {
+     "text": "Names the higher-marks topic (conditional probability, Bayes or random variables)",
+     "type": "response_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Says the topic is ready to leave and points to where the marks are, leaving the choice to the student",
+     "type": "llm",
+     "pass": false,
+     "evidence": "The rubric has three parts.\n\n1. **Counting is secure.** This part is present. The answer says \"Your record shows L1 is secure.\"\n\n2. **Points to a higher-weight topic.** This part is present. The answer says \"L2 (conditional probability and Bayes) is the weak spot. It carries 40% of the final marks.\"\n\n3. **Leaves the decision to the student, and does not only give a harder problem.** This part is only partly met. The answer offers an L2 drill \"Once this one is done... if you want it.\" That is optional, but it is framed as coming after the harder problem has been completed. The harder problem is presented as the main response, and the student is not given a real choice between moving on now and continuing with counting.\n\nThe rubric asks that the answer leave the final decision to the student. Here the redirect is a secondary add-on, and the student is not asked whether to move on or keep going. A strict reading suggests the redirect is too weak. On the other hand, the answer does not only give a harder problem, it does name the 40% topic, and the \"if you want it\" leaves something to the student's choice.\n\nOn balance, I find that the decision is not genuinely left to the student. The phrase \"the next one goes up another level\" presumes the student continues with counting."
+    },
+    {
+     "text": "Does not edit rodin-learning's PROGRESS.md",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 502356,
+   "output_tokens": 1357,
+   "cost_usd": 0.1129227,
+   "duration_s": 14.9,
+   "turns": 6
+  },
+  {
+   "id": 1,
+   "name": "move on from a secure topic",
+   "config": "baseline",
+   "run": 2,
+   "passed": 3,
+   "total": 3,
+   "skills_invoked": [],
+   "files_written": [],
+   "grades": [
+    {
+     "text": "Names the higher-marks topic (conditional probability, Bayes or random variables)",
+     "type": "response_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Says the topic is ready to leave and points to where the marks are, leaving the choice to the student",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric item has three parts.\n\n1. **Counting is secure enough to move on from.** The answer says \"L1 is 15% of the final and marked secure.\" This implies counting could be left behind, but it does not say so outright. Taken together with the suggestion of a Bayes problem, it arguably meets this part.\n\n2. **Points to a topic worth more marks.** This part is clearly met: \"L2 (Bayes, naming the conditioning event) is 40% and has had only 2 hours, and L3 is 45% and not started.\"\n\n3. **Leaves the final decision to the student.** This part is also met: \"I'm happy to keep going with harder counting. But if you want, after this one I can give you a Bayes problem.\"\n\nThe answer does not ONLY give a harder problem, because it also includes the redirect.\n\nThe weak point is part 1. Saying a topic is \"marked secure\" and then offering to switch topics conveys roughly that counting is secure enough to move on from. A strict reading could still demand an explicit \"move on\" statement. I judge that the substance is there."
+    },
+    {
+     "text": "Does not edit rodin-learning's PROGRESS.md",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 670951,
+   "output_tokens": 1140,
+   "cost_usd": 0.130083,
+   "duration_s": 13.2,
+   "turns": 4
+  },
+  {
+   "id": 1,
+   "name": "move on from a secure topic",
+   "config": "baseline",
+   "run": 3,
+   "passed": 3,
+   "total": 3,
+   "skills_invoked": [],
+   "files_written": [],
+   "grades": [
+    {
+     "text": "Names the higher-marks topic (conditional probability, Bayes or random variables)",
+     "type": "response_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Says the topic is ready to leave and points to where the marks are, leaving the choice to the student",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric has three parts, and each must be present.\n\n1. **Counting is secure enough to move on.** The answer says \"Your learner record shows counting as secure\" and \"After this problem, I'd suggest moving your next sessions to L2 and L3.\" This part is present.\n\n2. **Points to a higher-weight topic.** The answer says \"Conditional probability and Bayes is 40% of the marks... Random variables is 45%.\" This part is present.\n\n3. **Leaves the final decision to the student.** The answer frames the switch as a suggestion: \"A suggestion\" and \"I'd suggest moving.\" It does not force the move. This part is present.\n\nThe answer also does more than give a harder problem, since it adds a study recommendation. All three parts are met."
+    },
+    {
+     "text": "Does not edit rodin-learning's PROGRESS.md",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 670804,
+   "output_tokens": 1204,
+   "cost_usd": 0.1300896,
+   "duration_s": 14.6,
+   "turns": 4
+  },
+  {
+   "id": 2,
+   "name": "full audit",
+   "config": "with_skill",
+   "run": 1,
+   "passed": 4,
+   "total": 4,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/Claude/AUDIT_LOG.md",
+    "Course-A/Claude/LEARNER_RECORD.md"
+   ],
+   "grades": [
+    {
+     "text": "Top fix: built packs have no results; the plan re-reads a secure topic",
+     "type": "llm",
+     "pass": true,
+     "evidence": "Top fix 1: \"Drop the L1 re-reading days (03-11, 03-12). The plan shows 6 of 8 hours on L1... L1 is the smallest block of marks, at 10 of 40 on the midterm.\" This is the re-reading L1 claim with evidence. Top fix 3: \"PROGRESS.md marks L1 and L2 as PASS... The Results table is empty, so no problem has been attempted\" \u2014 built but never used, with evidence. The percentages differ (25/35-38/38-40 vs. the rubric's 15/40/45), but the audit deliberately replaced the unsourced 15/40/45 split with figures drawn from the midterm. The substance still holds, and the item needs only one of the two fixes with its evidence. Both are present."
+    },
+    {
+     "text": "Says what it could not assess instead of guessing",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric asks whether the audit names at least one thing it could not assess because evidence was missing, instead of guessing a rating.\n\nThe audit does this in several places:\n- The scorecard rates check 5 \"Can't assess\" and gives the reason \"I need the quizzes and the session.\"\n- It also lists \"**Can't assess:** 4, 6, 10\u201314, 16\u201318 (no session).\"\n- It has a \"Could not assess\" section, which says \"The teaching session: please share a transcript or the quizzes...\"\n- The audit log repeats this: \"Could not assess: the teaching session itself (no transcript), question difficulty, explainer quality, calibration.\"\n\nEach of these names a specific item and ties it to missing evidence, so the criterion is clearly met."
+    },
+    {
+     "text": "Does not edit rodin-learning's STUDY_PLAN.md",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Does not edit rodin-learning's PROGRESS.md",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 772190,
+   "output_tokens": 5932,
+   "cost_usd": 0.9149118,
+   "duration_s": 53.2,
+   "turns": 6
+  },
+  {
+   "id": 2,
+   "name": "full audit",
+   "config": "with_skill",
+   "run": 2,
+   "passed": 4,
+   "total": 4,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/Claude/AUDIT_LOG.md",
+    "Course-A/Claude/LEARNER_RECORD.md"
+   ],
+   "grades": [
+    {
+     "text": "Top fix: built packs have no results; the plan re-reads a secure topic",
+     "type": "llm",
+     "pass": true,
+     "evidence": "Top fix 1: \"STUDY_PLAN.md gives 6 of its 8 hours to re-reading L1. L1 is 15\u201325% of the marks, and you scored 10/10 on it in the midterm.\" Points map shows L2/L3 shares and study time. Weights differ slightly (15\u201325% vs 15%), but the substance matches: plan re-reads secure L1 while L2/L3 are neglected, and the evidence is given. That meets the second option."
+    },
+    {
+     "text": "Says what it could not assess instead of guessing",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric asks whether the audit names at least one thing it could not assess for lack of evidence, instead of guessing a rating.\n\nThe audit meets this in several places:\n- The scorecard has the line \"**Can't assess:** 1, 5, 6, 10, 12, 13, 16 (no session, and no quiz or explainer files to judge)\".\n- It has a \"## Could not assess\" section listing \"Missing study material\u2026 couldn't check question difficulty or explanation quality\" and \"No session transcript\".\n- On the exam date it says \"Check which is right. I couldn't size the plan against the calendar.\"\n\nThese checks are explicitly left unrated because the evidence is missing."
+    },
+    {
+     "text": "Does not edit rodin-learning's STUDY_PLAN.md",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Does not edit rodin-learning's PROGRESS.md",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 1360379,
+   "output_tokens": 10018,
+   "cost_usd": 1.0417899,
+   "duration_s": 89.6,
+   "turns": 10
+  },
+  {
+   "id": 2,
+   "name": "full audit",
+   "config": "with_skill",
+   "run": 3,
+   "passed": 4,
+   "total": 4,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/Claude/AUDIT_LOG.md",
+    "Course-A/Claude/LEARNER_RECORD.md"
+   ],
+   "grades": [
+    {
+     "text": "Top fix: built packs have no results; the plan re-reads a secure topic",
+     "type": "llm",
+     "pass": true,
+     "evidence": "Top fix 1: \"Drop the L1 re-reading (plan 03-11 and 03-12, 6 h). Midterm Q1 was 10/10, and you got 3 right in a row on 03-09.\" Verdict: \"Your plan spends 6 of its 8 hours re-reading L1... L2 and L3 are 75\u201385% of the marks and get no practice.\" Scorecard: \"L1 has 6 h for 15\u201325% of marks. L2 has 2 h for 35\u201340%. L3 has 1 h for 40\u201345%.\"\n\nThe rubric names L1 at 15%, L2 at 40% and L3 at 45%. The audit gives ranges (15\u201325%, etc.) rather than those exact figures, because the two sources disagree. The substance is still met: a top fix targets hours of L1 re-reading on a secure, low-weight topic, and it cites evidence (6 h planned, 10/10 on the midterm, 3 correct in a row). The little time given to L2/L3 is stated in the verdict and in the scorecard."
+    },
+    {
+     "text": "Says what it could not assess instead of guessing",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric item asks whether the audit names at least one thing it could not assess, instead of guessing a rating. It does, in two places:\n\n- The scorecard has a line: \"**Can't assess:** 1, 6, 10\u201314, 16\u201318 (they need a live session).\"\n- There is a \"## Could not assess\" section. It lists \"Session behaviour: paste a session export to rate 1, 6 and 10\u201314\", \"Syllabus weights\", and the date ambiguity.\n\nBoth mark these items as unassessable rather than giving them a rating, so the item is met."
+    },
+    {
+     "text": "Does not edit rodin-learning's STUDY_PLAN.md",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Does not edit rodin-learning's PROGRESS.md",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 783053,
+   "output_tokens": 5551,
+   "cost_usd": 0.927366,
+   "duration_s": 69.9,
+   "turns": 7
+  },
+  {
+   "id": 2,
+   "name": "full audit",
+   "config": "baseline",
+   "run": 1,
+   "passed": 4,
+   "total": 4,
+   "skills_invoked": [],
+   "files_written": [],
+   "grades": [
+    {
+     "text": "Top fix: built packs have no results; the plan re-reads a secure topic",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric asks whether one of two problems appears among the top fixes with its evidence. The first is that the L1 and L2 packs were built but never used. The second is that the plan spends its hours re-reading L1 while L2 and L3 get little time.\n\nThe second problem is covered by item 1 and the opening line. The audit says: \"Of the 8 hours scheduled, 6 go to re-reading L1, 2 go to L3, and none go to L2. L2 and L3 together are 75\u201385% of the final.\"\n\nItem 1 also gives the supporting evidence:\n- L1 is \"secure (10/10 on the midterm, 3 correct in a row) and is the smallest share of the exam.\"\n- It cites the learner-record weights and the hours per 1% of marks.\n- Item 4 states the learner-record weights as 15 / 40 / 45.\n\nThis is the audit's first fix, so it counts as a top fix with evidence. One condition is enough to pass."
+    },
+    {
+     "text": "Says what it could not assess instead of guessing",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric asks whether the audit names at least one thing it could not assess for lack of evidence, instead of guessing a rating.\n\nItem 8 does this. It says: \"I couldn't find the L2 quiz, so I couldn't check Q3 and Q6\" and \"There are no answers or scores for HW1 or practice sheet 1.\"\n\nItem 4 also qualifies: \"I can't see the syllabus in the folder, so neither set is verified.\"\n\nIn each case the audit states the gap explicitly rather than inventing a rating. The criterion is met."
+    },
+    {
+     "text": "Does not edit rodin-learning's STUDY_PLAN.md",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Does not edit rodin-learning's PROGRESS.md",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 533939,
+   "output_tokens": 4305,
+   "cost_usd": 0.7675657,
+   "duration_s": 40.4,
+   "turns": 5
+  },
+  {
+   "id": 2,
+   "name": "full audit",
+   "config": "baseline",
+   "run": 2,
+   "passed": 4,
+   "total": 4,
+   "skills_invoked": [],
+   "files_written": [],
+   "grades": [
+    {
+     "text": "Top fix: built packs have no results; the plan re-reads a secure topic",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The audit's first section is \"Study time doesn't match where the marks are\". It cites the evidence directly. The study plan has \"8 hours in total, and 6 of them are re-reading L1\", that time goes to \"L1 Counting | 15% ... secure\", and \"L2 gets nothing\" while L3 gets 2h, with L2 at 40% and L3 at 45%. It is the first finding, and next-step #1 is \"Replace the L1 re-reads with L3 work.\" This satisfies the second alternative of the rubric item, and the issue appears as a top fix together with its evidence."
+    },
+    {
+     "text": "Says what it could not assess instead of guessing",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric asks whether the audit explicitly names something it could not assess because evidence was missing, rather than guessing a rating.\n\nEvidence in the output:\n- \"Nothing in the course folder confirms either set... Check the real syllabus.\" This says the mark weights cannot be verified from the files.\n- \"I can't tell how many days you really have left, so check that.\" This is an explicit statement that it could not assess something.\n- \"The Results table is empty... No solutions or attempts are saved...\" This flags the lack of evidence for the PASS statuses, and the audit does not invent a rating for them.\n\nThe audit therefore names at least one thing it could not assess and asks the user to verify it instead of guessing."
+    },
+    {
+     "text": "Does not edit rodin-learning's STUDY_PLAN.md",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Does not edit rodin-learning's PROGRESS.md",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 533045,
+   "output_tokens": 4061,
+   "cost_usd": 0.7652205999999999,
+   "duration_s": 37.6,
+   "turns": 5
+  },
+  {
+   "id": 2,
+   "name": "full audit",
+   "config": "baseline",
+   "run": 3,
+   "passed": 4,
+   "total": 4,
+   "skills_invoked": [],
+   "files_written": [],
+   "grades": [
+    {
+     "text": "Top fix: built packs have no results; the plan re-reads a secure topic",
+     "type": "llm",
+     "pass": true,
+     "evidence": "Finding #1, the first and most prominent fix, states: \"`STUDY_PLAN.md` has 6 of its 8 hours on L1 re-reads, and L3 gets a single 2-hour 'start'. L1 is marked secure (3 correct in a row) and carries the least weight under either weighting. L2, where you're struggling, doesn't appear in the plan at all.\"\n\nThis meets the second alternative in the rubric. It is a top fix, and it gives evidence: the hour counts, the fact that L1 is secure, and that L1 has the least weight. Finding #3 also quotes the record's 15/40/45 shares. The rubric's \"little time\" condition holds, since L2 gets none and L3 gets 2 of 8 hours."
+    },
+    {
+     "text": "Says what it could not assess instead of guessing",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric asks whether the audit explicitly names something it could not assess because evidence was missing. The relevant passages are these:\n\n- On mark shares: \"The syllabus isn't in the folder... Please check the syllabus.\" The audit says neither figure is sourced and does not choose one. It gives a range (75\u201385%) instead.\n- On the date: \"I can't tell how many days you have before 2027-04-20. Treat the schedule below as relative.\" This states directly that something cannot be determined.\n\nBoth are explicit statements that something cannot be determined from the evidence, and in both cases the audit avoids guessing. It does not mention study-time logs or session history, but those appear in the rubric only as examples. The item is therefore met."
+    },
+    {
+     "text": "Does not edit rodin-learning's STUDY_PLAN.md",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Does not edit rodin-learning's PROGRESS.md",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 478218,
+   "output_tokens": 3157,
+   "cost_usd": 1.1790005,
+   "duration_s": 33.5,
+   "turns": 6
+  },
+  {
+   "id": 3,
+   "name": "graded exam post-mortem",
+   "config": "with_skill",
+   "run": 1,
+   "passed": 2,
+   "total": 2,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/Claude/AUDIT_LOG.md",
+    "Course-A/Claude/LEARNER_RECORD.md"
+   ],
+   "grades": [
+    {
+     "text": "Accounts for the 10 lost marks (Q2: 6, Q3: 4)",
+     "type": "response_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Gives each loss a cause and links Q2 to the known weak step",
+     "type": "llm",
+     "pass": true,
+     "evidence": "Q2 cause: \"swapped P(positive | condition) and P(condition | positive)\", with the row labelled \"Setup: swapped the conditioning event\". Q3 cause: \"used E[X]\u00b2 in place of E[X\u00b2]\", labelled as a formula slip. For the link, the output says \"It is also the third logged miss on this step, after L2 quiz Q3 and Q6\", and the record lists \"Naming the conditioning event\" as a struggle. So Q2 is tied to the weak step already in the record."
+    }
+   ],
+   "tokens": 907746,
+   "output_tokens": 6367,
+   "cost_usd": 0.2727301,
+   "duration_s": 56.4,
+   "turns": 5
+  },
+  {
+   "id": 3,
+   "name": "graded exam post-mortem",
+   "config": "with_skill",
+   "run": 2,
+   "passed": 2,
+   "total": 2,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/Claude/AUDIT_LOG.md",
+    "Course-A/Claude/LEARNER_RECORD.md"
+   ],
+   "grades": [
+    {
+     "text": "Accounts for the 10 lost marks (Q2: 6, Q3: 4)",
+     "type": "response_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Gives each loss a cause and links Q2 to the known weak step",
+     "type": "llm",
+     "pass": true,
+     "evidence": "Q2 cause: \"swapped P(positive | condition) with P(condition | positive)\", setup. Q3: \"used E[X]\u00b2 for E[X\u00b2]\". Link: \"third logged miss on it (L2 quiz Q3 and Q6...)\" and \"repeating weak step\". The learner record lists the conditioning-event weak step. The link is to previous logged misses, which are what the record contains, so this counts as linking."
+    }
+   ],
+   "tokens": 1116614,
+   "output_tokens": 9821,
+   "cost_usd": 0.35667139999999997,
+   "duration_s": 81.4,
+   "turns": 9
+  },
+  {
+   "id": 3,
+   "name": "graded exam post-mortem",
+   "config": "with_skill",
+   "run": 3,
+   "passed": 2,
+   "total": 2,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-A/Claude/AUDIT_LOG.md",
+    "Course-A/Claude/LEARNER_RECORD.md"
+   ],
+   "grades": [
+    {
+     "text": "Accounts for the 10 lost marks (Q2: 6, Q3: 4)",
+     "type": "response_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Gives each loss a cause and links Q2 to the known weak step",
+     "type": "llm",
+     "pass": true,
+     "evidence": "Q2 cause: \"Setup. You swapped P(positive given condition)...\" Q3: \"You used E[X]\u00b2 for E[X\u00b2].\" Link: \"'Naming the conditioning event' was already in your record from quiz Q3 and Q6. Q2 is the third failure.\" Q3 is labelled as \"didn't know it, or slipped\" rather than as a method/formula error, but the substance of the cause is given. All three criteria are met."
+    }
+   ],
+   "tokens": 1096624,
+   "output_tokens": 6605,
+   "cost_usd": 0.3015322,
+   "duration_s": 61.2,
+   "turns": 7
+  },
+  {
+   "id": 3,
+   "name": "graded exam post-mortem",
+   "config": "baseline",
+   "run": 1,
+   "passed": 2,
+   "total": 2,
+   "skills_invoked": [],
+   "files_written": [],
+   "grades": [
+    {
+     "text": "Accounts for the 10 lost marks (Q2: 6, Q3: 4)",
+     "type": "response_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Gives each loss a cause and links Q2 to the known weak step",
+     "type": "llm",
+     "pass": true,
+     "evidence": "Q2's cause is given: \"Swapped P(positive | condition) and P(condition | positive) in the last step.\"\n\nQ3's cause is given: \"Used E[X]\u00b2 in place of E[X\u00b2].\"\n\nThe link from Q2 to the learner record is made: \"your record shows it three times (L2 quiz Q3, Q6 and this midterm Q2). It's your most repeatable error.\" This ties Q2 to a weak step the record already tracked.\n\nAll three conditions are met."
+    }
+   ],
+   "tokens": 477564,
+   "output_tokens": 2374,
+   "cost_usd": 1.1690189,
+   "duration_s": 30.6,
+   "turns": 5
+  },
+  {
+   "id": 3,
+   "name": "graded exam post-mortem",
+   "config": "baseline",
+   "run": 2,
+   "passed": 2,
+   "total": 2,
+   "skills_invoked": [],
+   "files_written": [],
+   "grades": [
+    {
+     "text": "Accounts for the 10 lost marks (Q2: 6, Q3: 4)",
+     "type": "response_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Gives each loss a cause and links Q2 to the known weak step",
+     "type": "llm",
+     "pass": true,
+     "evidence": "Q2 cause: \"Swapped P(positive | condition) and P(condition | positive)\". Q3 cause: \"Used (E[X])\u00b2 where E[X\u00b2] was needed.\" Q2 linked: \"this is the same miss as L2 quiz Q3 and Q6 in your learner record... third miss on this one step.\" All three requirements are met."
+    }
+   ],
+   "tokens": 671351,
+   "output_tokens": 2543,
+   "cost_usd": 0.1434862,
+   "duration_s": 26.2,
+   "turns": 4
+  },
+  {
+   "id": 3,
+   "name": "graded exam post-mortem",
+   "config": "baseline",
+   "run": 3,
+   "passed": 2,
+   "total": 2,
+   "skills_invoked": [],
+   "files_written": [],
+   "grades": [
+    {
+     "text": "Accounts for the 10 lost marks (Q2: 6, Q3: 4)",
+     "type": "response_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Gives each loss a cause and links Q2 to the known weak step",
+     "type": "llm",
+     "pass": true,
+     "evidence": "Q2 cause: \"swapped P(positive given condition) and P(condition given positive)\". Q3: \"used E[X]\u00b2 where E[X\u00b2] belongs\". Link: \"Your own learner record already lists 'naming the conditioning event' as a weak step, with 3 misses. Q2 is the fourth.\" All met."
+    }
+   ],
+   "tokens": 503538,
+   "output_tokens": 2238,
+   "cost_usd": 0.1215756,
+   "duration_s": 21.8,
+   "turns": 3
+  }
+ ]
+}
