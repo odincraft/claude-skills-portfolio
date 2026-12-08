@@ -16,6 +16,15 @@ All course examples use a made-up course, SAMPLE 101. No real course material is
 
 Coming soon: see [`demo/`](demo/).
 
+## Repository layout
+
+```
+skills/   the five skills, each with SKILL.md, references/, scripts/ and a short README
+evals/    test prompts, assertions and results per skill
+docs/     how I build and test skills, and the eval changelog
+demo/     example output on the made-up course SAMPLE 101
+```
+
 ## How I build and test skills
 
 - I write a spec first: when the skill should trigger, what a good answer contains, and what it must never do.
