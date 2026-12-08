@@ -64,13 +64,13 @@ Legend: PASS, FAIL, NOTE (allowed by the rules but worth changing).
 | Rule | Result | Evidence | Fix |
 |---|---|---|---|
 | B2 under 5,000 words (script) | NOTE | exactly 5,000 words: at the limit | Trim to leave room |
-| B4 table of contents (script) | FAIL ×5 | `references/context-engineering.md` (195 lines), `maintaining.md` (171), `model-details-platform.md` (261), `prompting-haiku-5-5.md` (128), `skill-authoring.md` (345) | Add a Contents list |
+| B4 table of contents (script) | PASS | The first run flagged 5 files here. Each already opens with a plain `Contents:` list, which the script did not recognise. Fixed in the script during Phase 2 | none |
 | A7 negative triggers | PASS | "Do not use for general coding, writing, or API help ..." | none |
 | B12 dated facts | PASS | `metadata.compiled: 2026-10-10`, and Step 3 is a staleness check before any model fact is used | none |
 | A8 optional fields | PASS | compatibility and metadata.version set | none |
 
 ## Summary
 
-- 26 failures: 5 skill READMEs, 8 missing tables of contents, 2 skills over 5,000 words, 1 missing tool permission, 4 missing negative triggers, 1 over-triggering sentence, 2 sets of single-subject examples, 1 missing "Important" section, and 1 calculation done by the model instead of a script.
+- 21 failures: 5 skill READMEs, 3 missing tables of contents, 2 skills over 5,000 words, 1 missing tool permission, 4 missing negative triggers, 1 over-triggering sentence, 2 sets of single-subject examples, 1 missing "Important" section, and 1 calculation done by the model instead of a script.
 - No real course data found in `skills/`.
 - No renames proposed: every name already passes A3 and A10.

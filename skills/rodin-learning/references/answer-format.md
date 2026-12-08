@@ -2,6 +2,21 @@
 
 Read this when starting a pack for a new course or exam, when writing any worked example, key or model answer, when grading the student's own work, and when a graded exam shows marks lost on presentation.
 
+## Contents
+
+- 1. Build the course's answer format (once per course, then keep it current)
+- How this course gives marks (the marking model)
+- Rules for every answer
+- <Question type, named the way the course names it>
+- Material balance on a process unit (from the prof's tutorial solutions and the textbook's procedure)
+- Short-answer question, history (from the posted rubric)
+- Marks lost on format so far
+- 2. Use it everywhere
+- 3. Defaults when the course says nothing
+- 3b. Writing for points on the exam
+- 4. Marking the student's own work
+- 5. Checks before PASS
+
 Knowing the material and getting full marks are two different skills. The goal is the student's marks, so the answer is written for the marker: where this course puts its marks, what it gives for an unfinished answer, and what it takes off. Every course marks differently, so learn this course's marking model from its own marked work before deciding how answers should look. A correct number reached by a method the course didn't ask for, with no units, or without the conclusion sentence the marker is looking for, loses marks a student who knew less can keep. These are the cheapest marks there are: they cost no new understanding, only a habit. This file makes the habit explicit, writes it down once per course, and makes every deliverable model it.
 
 ## 1. Build the course's answer format (once per course, then keep it current)

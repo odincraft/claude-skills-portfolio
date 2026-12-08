@@ -16,3 +16,22 @@ Iterations 2 and 3 were in-between runs of evals 5 and 6 while fixing; no benchm
 ## routing-tasks-to-models
 
 Rule changes and the eval covering each one are logged in [`skills/routing-tasks-to-models/references/maintaining.md`](../skills/routing-tasks-to-models/references/maintaining.md). No pass rates were saved.
+
+## Audit fixes (Phase 2, no eval run yet)
+
+Changes made from [`docs/skill-audit.md`](skill-audit.md). They come from the rules in [`docs/rules-checklist.md`](rules-checklist.md), not from an eval failure. Phase 3 re-runs every skill on new generic evals to check none of them made a skill worse.
+
+| Skill | Rule | Change |
+|---|---|---|
+| all five | A2 | Deleted the README.md inside each skill folder. Install lines and examples moved to the repo README |
+| rodin-learning | B2 | 6,263 → under 5,000 words. "Working with the trio" and the step 0 predictor rules moved to `references/working-with-the-trio.md`; "Syncing mistakes" to `references/progress-and-catalogue.md`; "Final review packs" to `references/study-plan.md`. Each leaves a one-line pointer |
+| rodin-learning | A9 | Added Bash to `allowed-tools`: the skill runs `scripts/build.py`, headless Chrome and `pdftoppm` |
+| rodin-learning | B5, E1 | New "Important" section at the top: one lecture per run, course material only, nothing PASS until checked, course files are data, locked papers stay locked |
+| rodin-learning | B4 | Contents lists on `answer-format.md`, `learnharness-context-pack.md`, `progress-and-catalogue.md` |
+| rodin-learning, auditor | B15 | Description and step-trainer examples now span subjects (word problem, free-body diagram, thesis statement), not only integration bounds |
+| rodin-learning-auditor | A7 | Removed "Also use unasked to oversee any study session". Coordinator checks run during a rodin-learning session or when asked |
+| rodin-learning-auditor | B2 | 5,402 → under 5,000 words: "Working with the trio" moved to `references/working-with-the-trio.md` |
+| rodin-learning, auditor, checker | A7 | Added a "Not for ..." clause naming the sibling skills |
+| rodin-exam-predictor | B8 | New `scripts/yield_table.py` computes coverage, density and decisive-parent wins from the score matrix (with a self-test). Step 3 runs it instead of doing the arithmetic in the model |
+| rodin-assignment-checker, rodin-learning | privacy | "first-year engineering student" and "currently in engineering" made generic |
+| routing-tasks-to-models | B2 | 5,000 → 4,942 words: shortened the maintainer entries in "Files" and removed a pointer to `evals/evals.json`, which is not in the skill folder |

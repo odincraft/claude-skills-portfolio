@@ -245,6 +245,5 @@ When the task shape calls for it:
 - `references/sources.md`: the eight sources behind every citation. Read when the user asks where a fact comes from.
 
 For maintainers, not read when answering:
-- `references/skill-authoring.md`: how this skill is written, tested, and distributed (frontmatter limits, description wording, progressive disclosure, evals, Claude A/Claude B iteration, security vetting, Skills API upload, organization-wide distribution). Read when maintaining, extending, testing, or shipping this skill, or when the user asks how to write or ship a Claude skill; never needed for a recommendation.
+- `references/skill-authoring.md`: how this skill is written, tested, and shipped. Read only when maintaining or extending this skill.
 - `references/maintaining.md`: how to run the evals, test triggering, iterate, and distribute this skill, and the change notes for each version.
-- `evals/evals.json`: functional test prompts and expected behavior, spanning all four models, ambiguous tasks, invented-fact and invented-preference cases, and no-execution cases.
