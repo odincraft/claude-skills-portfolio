@@ -14,7 +14,7 @@ All course examples use a made-up course, SAMPLE 101. No real course material is
 
 ## Demo
 
-Coming soon: see [`demo/`](demo/).
+Live study page built by rodin-learning for the made-up course SAMPLE 101: [odincraft.github.io/claude-skills-portfolio](https://odincraft.github.io/claude-skills-portfolio/). How it was made, with the predictor's outputs: [`demo/`](demo/).
 
 ## Repository layout
 

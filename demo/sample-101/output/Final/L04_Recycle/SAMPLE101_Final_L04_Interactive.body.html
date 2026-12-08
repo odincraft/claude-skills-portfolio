@@ -1,0 +1,139 @@
+<header>
+  <h1>Lecture 4: Recycle with reaction</h1>
+  <div class="meta">SAMPLE 101 · Final, Fri 18 Dec · Practice page · Lecture 4 notes, worked examples 4.1–4.2</div>
+  <p class="howto">This is a demo page for a made-up course. Recall before you look, step through the method, play with the graph until you can predict it, then take the quiz closed-book. Come back to the recall deck in 1–2 days.</p>
+  <nav class="toc"><a href="#t1">1 Why recycle</a><a href="#t2">2 Solving a recycle problem</a><a href="#teachback">Teach-back</a><a href="#quiz">Quiz</a><a href="#deck">Recall deck</a><a href="#mist">My mistakes</a></nav>
+</header>
+
+<section id="t1">
+  <h2>1. Why recycle</h2>
+  <p class="pdfref">L4 notes, bullets 1–3 · worked example 4.1</p>
+  <div class="recall" data-id="r1"><p>Write the single-pass conversion \(X\) of A from memory.</p><div class="reveal">\( X = \dfrac{n_{A,\text{in}} - n_{A,\text{out}}}{n_{A,\text{in}}} \), measured across the reactor only.</div></div>
+  <p class="recap">The reactor converts only a fraction \(X\) of the A it receives. The separator sends the unreacted A back, so none of the fresh A is lost: the overall conversion is 100% even when \(X\) is small. The price is a larger recycle stream.</p>
+  <figure class="sim" id="recycleSim">
+    <canvas width="720" height="300"></canvas>
+    <div class="controls"><label>Single-pass conversion X <input type="range" min="0.1" max="0.9" step="0.05" value="0.5"></label></div>
+    <div class="readout"></div>
+    <ol class="key"><li><b>① Fresh feed F₀</b> = 100 mol/h of A, fixed: what the process takes in.</li><li><b>② Recycle R</b> = F₀(1 − X)/X: the unreacted A sent back.</li><li><b>③ Reactor feed</b> = F₀ + R: what the reactor must be sized for.</li></ol>
+    <figcaption>Drag X from 0.9 down to 0.1 and watch the recycle grow while the fresh feed stays the same.</figcaption>
+  </figure>
+  <p class="watch">Using F₀ instead of F₀ + R as the reactor feed when you apply X.</p>
+</section>
+
+<section id="t2">
+  <h2>2. Solving a recycle problem</h2>
+  <p class="pdfref">L4 notes, bullet 4 · worked example 4.2</p>
+  <div class="recall" data-id="r2"><p>Which balance do you write first in a recycle problem?</p><div class="reveal">The overall balance around the whole process: the recycle is internal, so it drops out.</div></div>
+  <p class="recap">Draw the flowchart with every stream labelled, count the degrees of freedom, then balance the whole process before any single unit. The setup earns marks on its own: on the midterm it was 7 of 16 long-question marks.</p>
+  <ol class="stepper">
+    <li class="step">Draw and label the flowchart: fresh feed, mixing point, reactor, separator, recycle, product.</li>
+    <li class="step">Count degrees of freedom for the overall system and for the reactor.</li>
+    <li class="step">Overall balance: with complete separation, product B = F₀ (for A → B).</li>
+    <li class="step">Reactor balance with \(X\): \(R = (F_0 + R)(1 - X)\).</li>
+    <li class="step">Solve: \(R = F_0(1 - X)/X\); reactor feed \(= F_0 + R\). Check units and that the overall balance closes.</li>
+  </ol>
+  <p class="watch">Starting with the reactor balance before the overall one: more unknowns, more algebra.</p>
+</section>
+
+<section id="teachback"><h2>Teach-back</h2>
+  <div class="q teachback" data-id="tb1" data-label="Teach-back" data-type="self" data-marks="3"
+       data-bloom="Understand" data-level="Medium" data-source="Based on L4 notes, bullets 1–3">
+    <div class="stem">Close the notes and don't scroll up. On paper, explain to a classmate why a process can convert 100% of its fresh A when the reactor converts only 20% per pass, in 3–4 sentences.</div>
+    <div class="explain">
+      <div class="why">Saying "because of recycle" without saying what is recycled and where it goes.</div>
+      <div class="solution">The reactor converts only part of the A it receives. The separator removes the unreacted A from the product and sends it back to the reactor inlet, so A can only leave as product. Over many passes every mole of fresh A reacts. A low single-pass conversion just means a bigger recycle stream and a bigger reactor feed.</div>
+      <div class="scheme"><ol><li>Unreacted A is separated and returned to the reactor.</li><li>A leaves the process only as product, so overall conversion is 100%.</li><li>Low X costs a larger recycle and reactor feed, not lost A.</li></ol>A point counts only if you wrote it, not if you meant it. Got it = every point.</div>
+      <div class="review"><a href="#t1">§1 here</a> · L4 notes, bullets 1–3</div>
+    </div>
+  </div>
+</section>
+
+<!--QUIZ-BEGIN-->
+<section id="quiz"><h2>Quiz</h2>
+  <div class="q" data-id="q1" data-label="Q1" data-type="numeric" data-answer="300" data-tol="0.5" data-marks="2"
+       data-bloom="Apply" data-level="Easy" data-source="Based on L4 worked example 4.1" data-style="Midterm Q3 style" data-step="setup">
+    <div class="stem">Fresh feed 100 mol/h of A, single-pass conversion \(X = 0.25\), complete separation. Find the recycle flow \(R\) in mol/h.</div>
+    <div class="explain">
+      <div class="why" data-value="75" data-tol="0.5">75 is \(F_0(1-X)\): you applied X to the fresh feed only. The reactor sees \(F_0 + R\).</div>
+      <div class="why" data-value="33.3" data-tol="0.5">33.3 is \(F_0 X/(1-X)\): X and 1 − X are swapped.</div>
+      <div class="why" data-for="other">Write \(R = (F_0 + R)(1 - X)\) and solve for R.</div>
+      <div class="solution">\(R = (100 + R)(0.75)\) → \(0.25R = 75\) → \(R = 300\) mol/h.</div>
+      <div class="scheme">1 mark for the balance in symbols, 1 mark for 300 mol/h with units.</div>
+      <div class="review"><a href="#t2">§2 here</a> · L4 worked example 4.1</div>
+    </div>
+  </div>
+  <div class="q" data-id="q2" data-label="Q2" data-type="mcq" data-answer="C" data-marks="1"
+       data-bloom="Understand" data-level="Easy" data-source="Based on L4 notes, bullet 2">
+    <div class="stem">With complete separation and recycle of unreacted A, what is the overall conversion of A when \(X = 0.4\)?</div>
+    <ol class="opts"><li data-key="A">40%</li><li data-key="B">60%</li><li data-key="C">100%</li><li data-key="D">It depends on F₀</li></ol>
+    <div class="explain">
+      <div class="why" data-for="A">40% is the single-pass conversion across the reactor, not the whole process.</div>
+      <div class="why" data-for="B">60% is the fraction of the reactor feed left unreacted per pass.</div>
+      <div class="why" data-for="D">The overall conversion does not depend on the feed size; only R does.</div>
+      <div class="solution">A leaves only as product, so all fresh A is converted: 100%.</div>
+      <div class="scheme">1 mark for C.</div>
+      <div class="review"><a href="#t1">§1 here</a> · L4 notes, bullet 2</div>
+    </div>
+  </div>
+  <div class="q" data-id="q3" data-label="Q3" data-type="numeric" data-answer="80" data-tol="0.5" data-marks="3"
+       data-bloom="Apply" data-level="Medium" data-source="Based on L4 worked example 4.2, reversed (mutation M1)" data-style="Midterm Q3(b) style" data-step="setup">
+    <div class="stem">The reactor feed must not exceed 400 mol/h, and \(X = 0.20\). What is the largest fresh feed \(F_0\) in mol/h?</div>
+    <div class="explain">
+      <div class="why" data-value="320" data-tol="0.5">320 is the recycle R, not the fresh feed.</div>
+      <div class="why" data-value="2000" data-tol="0.5">2000 is 400/X: X applies to the reactor feed, which already includes R.</div>
+      <div class="why" data-for="other">Reactor feed \(= F_0 + R = F_0/X\). Solve for \(F_0\).</div>
+      <div class="solution">\(F_0 + R = F_0 + F_0(1-X)/X = F_0/X\). So \(F_0 = 400 \times 0.20 = 80\) mol/h (R = 320 mol/h).</div>
+      <div class="scheme">1 mark for the reactor-feed expression, 1 for solving, 1 for 80 mol/h with units.</div>
+      <div class="review"><a href="#t2">§2 here</a> · L4 worked example 4.2</div>
+    </div>
+  </div>
+</section>
+<!--QUIZ-END-->
+
+<section id="deck"><h2>Recall deck</h2>
+  <div class="deck" data-id="deck">
+    <div class="card"><div class="front">Single-pass conversion X</div><div class="back">Fraction of the A entering the reactor that reacts in one pass.</div></div>
+    <div class="card"><div class="front">Overall conversion with full recycle</div><div class="back">100%: A leaves only as product.</div></div>
+    <div class="card"><div class="front">R in terms of F₀ and X</div><div class="back">\(R = F_0(1-X)/X\)</div></div>
+    <div class="card"><div class="front">Reactor feed</div><div class="back">\(F_0 + R = F_0/X\)</div></div>
+    <div class="card"><div class="front">First balance in a recycle problem</div><div class="back">The overall balance: recycle is internal and drops out.</div></div>
+    <div class="card"><div class="front">Trap: applying X to F₀</div><div class="back">X applies to the reactor feed F₀ + R.</div></div>
+  </div>
+</section>
+
+<section id="mist"><h2>My mistakes</h2><div id="mistakes"></div></section>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const fig = document.getElementById("recycleSim");
+  const cv = fig.querySelector("canvas"), ctx = cv.getContext("2d");
+  const sl = fig.querySelector("input"), out = fig.querySelector(".readout");
+  const F0 = 100;
+  function draw() {
+    const X = parseFloat(sl.value), R = F0 * (1 - X) / X, feed = F0 + R;
+    const W = cv.width, H = cv.height, max = 1000, base = H - 40, left = 70;
+    ctx.clearRect(0, 0, W, H);
+    ctx.font = "14px system-ui, sans-serif";
+    ctx.strokeStyle = rl.css("--plot-grid"); ctx.fillStyle = rl.css("--muted"); ctx.lineWidth = 1;
+    for (let v = 0; v <= max; v += 250) {
+      const y = base - v / max * (base - 20);
+      ctx.beginPath(); ctx.moveTo(left, y); ctx.lineTo(W - 20, y); ctx.stroke();
+      ctx.fillText(v, 20, y + 5);
+    }
+    ctx.save(); ctx.translate(14, base - 60); ctx.rotate(-Math.PI / 2); ctx.fillText("mol/h", 0, 0); ctx.restore();
+    const bars = [["① Fresh feed", F0, "--plot-fill"], ["② Recycle", R, "--plot-alt"], ["③ Reactor feed", feed, "--accent"]];
+    const bw = 140, gap = (W - left - 20 - 3 * bw) / 4;
+    bars.forEach(([name, v, col], i) => {
+      const x = left + gap + i * (bw + gap), h = Math.min(v, max) / max * (base - 20);
+      ctx.fillStyle = rl.css(col); ctx.fillRect(x, base - h, bw, h);
+      ctx.fillStyle = rl.css("--plot-ink");
+      ctx.fillText(name, x + 8, base + 22);
+      ctx.fillText(Math.round(v) + (v > max ? " (off scale)" : ""), x + 8, base - h - 8);
+    });
+    out.textContent = `X = ${X.toFixed(2)} · R = ${R.toFixed(0)} mol/h · reactor feed = ${feed.toFixed(0)} mol/h · overall conversion = 100%`;
+  }
+  sl.addEventListener("input", draw);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", draw);
+  draw();
+});
+</script>
