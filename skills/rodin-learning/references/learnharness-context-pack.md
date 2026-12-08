@@ -2,6 +2,28 @@
 
 LearnHarness is a separate AI teaching app the student uses. It measures what they know, plans a path to a goal, teaches one reasoning step at a time, and runs practice sessions. It reads files the student attaches.
 
+## Contents
+
+- It must work on its own
+- Template
+- How to start (the student copies one line into LearnHarness)
+- Instructions for LearnHarness
+- Goal
+- Exam facts
+- Scope
+- Seen before (optional)
+- Prerequisites (short recap)
+- Notation
+- Content
+- Table values used
+- Answer format
+- Worked examples
+- Practice bank (answers for LearnHarness only)
+- Typical question patterns
+- Known weak spots
+- Sources
+- Rules
+
 The Context Pack is **one Markdown file that holds everything LearnHarness needs to teach this lecture**: the content of every in-scope slide, the formulas, the table values, the worked examples, a practice bank, the exam style and the student's weak spots. The student attaches only this file. LearnHarness should never need the slides, the textbook or any other file.
 
 Why one file: attaching PDFs costs tokens on every turn, PDFs with scrambled text layers or symbol-heavy pages are read badly, and a model left to fill gaps uses general knowledge instead of the course's methods. A verified, course-accurate file fixes all three.

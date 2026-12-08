@@ -62,3 +62,7 @@ Exam: <weekday YYYY-MM-DD, time> · Hours per day: <from the student / from logs
 ## Changes (newest first)
 - <YYYY-MM-DD>: <what moved> because <why> (source: <…>). Today left as it was.
 ```
+
+## 8. Final review packs (when the student asks)
+
+Once every lecture is PASS, or as soon as the exam is a week away, whichever comes first, offer an exam-wide set: a timed full-length mock exam in the exam's real format (the held-back past paper if there is one, taken under real conditions), mixed across all lectures and weighted like the exam, with a key; a combined cheat sheet; and a "night before" sheet built from all mistake logs.

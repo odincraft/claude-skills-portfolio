@@ -12,6 +12,16 @@ Five Claude Agent Skills I specified and built with Claude, with the evals I use
 
 All course examples use a made-up course, SAMPLE 101. No real course material is included.
 
+## Example prompts
+
+| Skill | Prompt | What it does |
+|---|---|---|
+| routing-tasks-to-models | "We get 40,000 support tickets a day and need each tagged with one of 12 categories. Cost matters most. Which model and effort?" | Picks Haiku at low effort, names a runner-up and what would flip the choice, and rewrites the prompt with the 12 labels and a structured output |
+| rodin-learning | "Next thing for the SAMPLE 101 final, what should you build me?" | Recommends a step trainer for the step that failed across several topics, asks at most five questions, builds nothing until you answer |
+| rodin-learning-auditor | "Got 3 problems on this topic right in a row, give me a harder one." | Says the topic is ready to leave, marks it for a recheck another day and names the higher-marks topic to do next |
+| rodin-exam-predictor | "What's likely on the SAMPLE 101 final?" | Writes `EXAM_DNA.md` (source ranking and change rules) and `EXAM_TARGETS.md` (named target problems) |
+| rodin-assignment-checker | "Check my SAMPLE 101 assignment 3 before I submit it." | Reports hidden text first, then writes a checklist: each requirement, pass or problem, and the fix |
+
 ## Demo
 
 Live study page built by rodin-learning for the made-up course SAMPLE 101: [odincraft.github.io/claude-skills-portfolio](https://odincraft.github.io/claude-skills-portfolio/). How it was made, with the predictor's outputs: [`demo/`](demo/).
@@ -19,7 +29,8 @@ Live study page built by rodin-learning for the made-up course SAMPLE 101: [odin
 ## Repository layout
 
 ```
-skills/   the five skills, each with SKILL.md, references/, scripts/ and a short README
+skills/   the five skills, each with SKILL.md, references/ and scripts/
+tools/    audit_skills.py: checks every skill against the rules in docs/rules-checklist.md
 evals/    test prompts, assertions and results per skill
 docs/     how I build and test skills, and the eval changelog
 demo/     example output on the made-up course SAMPLE 101
@@ -49,4 +60,4 @@ Claude Code loads it in the next session. The three rodin learning skills work b
 - Claude drafted the evals and the code. I wrote the specs, directed the work, decided what to change after each run and reviewed the results.
 - Per-eval results: [`evals/`](evals/).
 
-Licensed under MIT; see [LICENSE](LICENSE).
+Licensed under MIT; see [LICENSE](LICENSE). KaTeX in `skills/rodin-learning/assets/katex/` is MIT-licensed; see its LICENSE.

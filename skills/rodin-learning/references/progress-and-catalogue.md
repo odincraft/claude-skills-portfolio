@@ -2,6 +2,21 @@
 
 These three files let a later session pick up exactly where the last one stopped. Keep them short and factual, and update them at the end of every lecture.
 
+## Contents
+
+- PROGRESS.md template
+- Marks by lecture
+- Mixed review sets
+- Step trainers
+- Results
+- Notes
+- INDEX.md template
+- L<nn>_<ShortTopic>/ (Lecture <nn>, slides <a–b>; textbook §<x>, pp. <y>)
+- _sources/
+- Course files downloaded from <LMS> on <date>
+- mistakes_log.md template
+- Syncing mistakes
+
 ## Folder layout
 ```
 <COURSE>/Claude/<Exam>/          e.g. SAMPLE101/Claude/Midterm2/
@@ -104,3 +119,12 @@ Covers slides <a–b>. Wrong answers on the interactive page are saved to its mi
 
 _No entries yet._
 ```
+
+## Syncing mistakes
+
+When the student says "sync my mistakes" (or pastes the export from the interactive page's mistakes list, or hands in work to mark), add each item to that lecture's `mistakes_log.md`. Give what was asked, what they wrote, the correction, and a cause: **Idea** (didn't know it), **Setup** (read the problem but couldn't turn it into the starting model: wrong system or boundary, a given missed or put on the wrong state, the wrong equation chosen, unsure what was asked), **Method** (wrong method, or a valid method the course didn't ask for), **Slip** (arithmetic, copying, sign) or **Format** (right work, marks lost on layout: units, s.f., missing step, no conclusion). Also record the **step** of the method where it went wrong ("bounds", "system boundary", "choose H₁"), using the same step names every time (an export line's `step:` gives it), so a step that fails across topics shows up as one weakness. When marking work, mark it the way the professor would and report content and format marks separately (`references/answer-format.md` §4); add each Format loss to `ANSWER_FORMAT.md` too. For the rule to remember, ask the student to say it in their own words first (one line per mistake, all in one message), then correct or sharpen it and log the corrected version: explaining the error themselves is what makes it stick, and a rule handed over is just more reading. If they'd rather not, or the answer hasn't come yet, log your own wording marked "provisional" and ask again at the start of the next session. Then:
+- add the mistake's rule to the "Traps" box of later packs;
+- bring the underlying skill back, with new numbers, in later surprise questions and mixed review sets until the student has got it right unaided on **two separate days**; note each success in the log's "Right again on" column, and only then stop scheduling it;
+- if the same mistake appears twice, mark it **REPEAT** and say so;
+- if the same **step** now appears in three or more entries across any logs, say so plainly ("that's the 4th bounds mistake, across three topics") and offer a step trainer for it;
+- record the attempt in the "Results" table of `PROGRESS.md`: lecture, date, what was attempted, score, and the conditions (closed-book? timed?). PASS in the status table means a deliverable was built and checked. Only the Results table says the student has used it, and a lecture with every deliverable PASS and no result is not yet studied.
