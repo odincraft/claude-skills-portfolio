@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>COURSE · EXAM · Lecture N: Topic</title>
+<!--KATEX-->
+<style>
+/* Print layout for explainers, quizzes, keys and cheat sheets.
+   Write only the part between the CONTENT markers; build with references/build-and-check.md
+   Math: \( inline \) and \[ display \]. Add class="no-math" to skip rendering. */
+@page { size: Letter; margin: 0.8in 0.8in 0.85in; }
+:root { --ink:#17232B; --teal:#0D7A70; --rust:#BB4F17; --navy:#1F4E8C; --amber:#C98A0B; --grey:#6b7280; }
+html { font-size: 10.5pt; }
+body { font-family: Charter, "Iowan Old Style", Georgia, "Times New Roman", serif; color: var(--ink); line-height: 1.42; margin: 0; }
+h1, h2, h3, .box-title, th, .meta { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; }
+h1 { font-size: 20pt; margin: 0 0 4pt; line-height: 1.15; }
+.subtitle { font-size: 12pt; margin: 0 0 4pt; }
+.sources { font-size: 9pt; color: var(--grey); margin-bottom: 10pt; }
+h2 { font-size: 14pt; margin: 18pt 0 6pt; border-bottom: 1.5px solid var(--ink); padding-bottom: 2pt; break-after: avoid; }
+h3 { font-size: 11.5pt; margin: 12pt 0 4pt; break-after: avoid; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 2pt 0 6pt; padding-left: 18pt; } li { margin: 1.5pt 0; }
+table { border-collapse: collapse; margin: 6pt 0 8pt; font-size: 9.5pt; }
+th, td { border-top: 1px solid #c8ccd0; border-bottom: 1px solid #c8ccd0; padding: 3pt 7pt; text-align: left; vertical-align: top; }
+th { border-top: 1.5px solid var(--ink); border-bottom: 1.2px solid var(--ink); }
+figure { margin: 8pt auto; text-align: center; break-inside: avoid; }
+figure img, figure svg { max-width: 92%; }
+figcaption { font-size: 9pt; color: var(--grey); }
+.box { border: 1px solid; border-radius: 4px; margin: 8pt 0; padding: 0 8pt 6pt; break-inside: avoid; }
+/* long boxes may split across pages, but never leave a title alone at a page bottom */
+.box.theory, .box.worked.breakable, .box.steps.breakable { break-inside: auto; }
+.box > .box-title { break-after: avoid; }
+.box p, .box li { orphans: 2; widows: 2; }
+.box > .box-title { font-weight: 700; font-size: 9.5pt; margin: 0 -8pt 5pt; padding: 3pt 8pt; color: #fff; border-radius: 3px 3px 0 0; }
+.guess  { border-color: var(--teal); background: #eef7f6; } .guess  > .box-title { background: var(--teal); }
+.theory { border-color: #555f66; }                           .theory > .box-title { background: #555f66; }
+.steps  { border-color: var(--navy); background: #f1f5fb; }  .steps  > .box-title { background: var(--navy); }
+.trap   { border-color: var(--rust); background: #fbf1ec; }  .trap   > .box-title { background: var(--rust); }
+.worked { border-color: #9aa1a7; background: #f7f7f8; }      .worked > .box-title { background: #6f777d; }
+.prio   { border-color: var(--amber); background: #fdf7e6; } .prio   > .box-title { background: var(--amber); }
+.why { font-size: 9.2pt; color: #445; font-style: italic; }
+.blank { display: inline-block; min-width: 4.5em; border-bottom: 1px solid var(--ink); }
+.answer-space { border: 1px dashed #b9bec3; border-radius: 3px; margin: 4pt 0 10pt; }
+.marks { float: right; font-family: "Avenir Next", Arial, sans-serif; font-size: 9pt; color: var(--grey); }
+.pagebreak { break-before: page; }
+.qblock { break-inside: avoid; margin: 0 0 12pt; }
+.qmeta { font-family: "Avenir Next", Arial, sans-serif; font-size: 8.8pt; color: var(--grey); margin-bottom: 2pt; }
+.footer-note { font-size: 8.5pt; color: var(--grey); margin-top: 14pt; }
+/* one-page cheat sheet */
+.cheatsheet { font-size: 8.6pt; line-height: 1.28; columns: 2; column-gap: 14pt; }
+.cheatsheet h2 { font-size: 10pt; margin: 6pt 0 3pt; column-span: none; }
+.cheatsheet .box { margin: 4pt 0; padding: 0 5pt 3pt; }
+</style>
+</head>
+<body>
+<!--BEGIN CONTENT-->
+<h1>Lecture N: Topic name</h1>
+<p class="subtitle">Detailed explainer with worked examples · EXAM (Weekday DD Mon YYYY)</p>
+<p class="sources">Sources: COURSE Lecture N, slides a–b (Prof. X); <em>Textbook</em> §x.y, pp. p–q.</p>
+
+<h2>How to use this explainer</h2>
+<p>What's in scope and what's left out, and why. Each topic runs: priority → guess first → theory → steps → worked examples → traps → check. <strong>Try every "Guess first" and the faded example before reading on</strong>: guessing wrong first still improves what you remember.</p>
+<table>
+<tr><th>Topic</th><th>Slides / pages</th><th>Priority</th></tr>
+<tr><td>1. Topic</td><td>a–b; pp. p–q</td><td>Tier 1</td></tr>
+</table>
+<p class="sources">The tiers are my judgment, from assigned-problem counts, slide emphasis and past exam questions.</p>
+
+<h2>1. Topic name (slides a–b)</h2>
+<div class="box guess"><div class="box-title">Guess first (answer before you read on)</div>
+<p>Question aimed at the key idea or classic misconception.</p></div>
+
+<div class="box theory"><div class="box-title">The idea</div>
+<p>Concrete case first, then the rule. Define every symbol (slide a).</p>
+\[ z_0 = \frac{\bar x - \mu_0}{\sigma/\sqrt{n}} \]
+<p class="why">Breakdown: \(\bar x-\mu_0\) is how far the data sit from the claim; \(\sigma/\sqrt n\) is how far they'd typically sit by chance.</p></div>
+
+<div class="box steps"><div class="box-title">Steps</div><ol><li>…</li></ol></div>
+
+<div class="box worked"><div class="box-title">Worked example 1.1: the lecture example in a new context (slide a)</div>
+<p>Setup… <span class="why">why this step</span></p></div>
+
+<div class="box trap"><div class="box-title">Traps</div><ul><li>…</li></ul></div>
+
+<div class="box worked"><div class="box-title">Faded example (fill the blanks; answers at the back)</div>
+<p>\(z_0 =\) <span class="blank"></span></p></div>
+
+<h2 class="pagebreak">Answers</h2>
+<p>…</p>
+
+<p class="footer-note">Built from COURSE course material only. Every number was recomputed by script (checks/).</p>
+<!--END CONTENT-->
+</body>
+</html>

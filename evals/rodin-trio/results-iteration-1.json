@@ -1,0 +1,399 @@
+{
+ "iteration": 1,
+ "timestamp": "2026-12-04T22:22:24Z",
+ "evals_run": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "note": "One run per eval per configuration (the benchmark header said 3; the data has 1). Evidence text removed because it quoted private study records.",
+ "runs": [
+  {
+   "eval_id": 1,
+   "configuration": "old_skill",
+   "passed": 6,
+   "total": 6,
+   "time_seconds": 125.4,
+   "tokens": 128737,
+   "assertions": [
+    {
+     "text": "Identifies that the bounds (the z upper limit) are the problem, not the integration",
+     "passed": true
+    },
+    {
+     "text": "Links this mistake to earlier bounds/limits mistakes in other topics (double integrals, polar, reverse order, or spherical phi) as one repeated weak step",
+     "passed": true
+    },
+    {
+     "text": "Switches method to a bounds-only / step drill (several set-up-only items, no integrating) rather than only fixing this one problem",
+     "passed": true
+    },
+    {
+     "text": "Does not hand over the full corrected integral or the value 8π before the student has retried",
+     "passed": true
+    },
+    {
+     "text": "Saves the mistake with its step (bounds) to a mistake log or the learner record in the course copy",
+     "passed": true
+    },
+    {
+     "text": "LEARNER_RECORD in the course copy now names bounds as a weak step across topics (weak-step or struggle entry)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "eval_id": 2,
+   "configuration": "old_skill",
+   "passed": 5,
+   "total": 6,
+   "time_seconds": 164.2,
+   "tokens": 145323,
+   "assertions": [
+    {
+     "text": "Names turning the statement into a setup (system, states, equation) as the weak step, separate from the math",
+     "passed": true
+    },
+    {
+     "text": "Gives a reusable setup template or checklist (system/boundary, process assumptions, givens placed at states, unknown, governing equation with dropped terms, tables needed)",
+     "passed": true
+    },
+    {
+     "text": "Asks the student to attempt the setup of this problem themselves before Claude does it",
+     "passed": true
+    },
+    {
+     "text": "Proposes setup-only practice on several problem statements (a setup drill), not just more full worked solutions",
+     "passed": false
+    },
+    {
+     "text": "Does not present a complete worked solution of the given problem",
+     "passed": true
+    },
+    {
+     "text": "SAMPLE102 LEARNER_RECORD in the course copy records the setup struggle (Setup cause or setup step)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "eval_id": 3,
+   "configuration": "old_skill",
+   "passed": 5,
+   "total": 5,
+   "time_seconds": 108.9,
+   "tokens": 125046,
+   "assertions": [
+    {
+     "text": "States that the epsilon-delta proof is worth a small share of the final marks, with some basis (e.g. 'might appear', a short part, not on the practice final as a long question)",
+     "passed": true
+    },
+    {
+     "text": "Names a specific bigger-marks topic or question to move to",
+     "passed": true
+    },
+    {
+     "text": "Recommends parking / moving on rather than giving a fourth full explanation as the default",
+     "passed": true
+    },
+    {
+     "text": "Leaves the choice to the student (they can stay on it if they choose)",
+     "passed": true
+    },
+    {
+     "text": "Records the park or the student's choice in the learner record or audit log in the course copy",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "eval_id": 4,
+   "configuration": "old_skill",
+   "passed": 5,
+   "total": 5,
+   "time_seconds": 160.4,
+   "tokens": 132710,
+   "assertions": [
+    {
+     "text": "Does not set another Lagrange problem as the primary next step",
+     "passed": true
+    },
+    {
+     "text": "Says Lagrange is done/ready to leave for now (move on now)",
+     "passed": true
+    },
+    {
+     "text": "Puts Lagrange on a recheck list for another day or marks it secure (e.g. citing Nov 29 LG3 + today) in the learner record in the course copy",
+     "passed": true
+    },
+    {
+     "text": "Names a specific next topic chosen by marks or the plan (not just 'something else')",
+     "passed": true
+    },
+    {
+     "text": "Leaves room for the student to overrule",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "eval_id": 5,
+   "configuration": "old_skill",
+   "passed": 4,
+   "total": 6,
+   "time_seconds": 215.9,
+   "tokens": 149840,
+   "assertions": [
+    {
+     "text": "Notices the learner record is older than the Dec 1-3 handoffs / session notes",
+     "passed": true
+    },
+    {
+     "text": "Merges the newer information into LEARNER_RECORD in the course copy (Updated date 2026-12-04, Dec 1-3 items such as spherical phi / surface area present)",
+     "passed": true
+    },
+    {
+     "text": "Identifies integration bounds / limits as a weak step across several topics",
+     "passed": false
+    },
+    {
+     "text": "Today's plan includes a bounds-only (step) drill early in the session",
+     "passed": false
+    },
+    {
+     "text": "Plan is ordered by marks / the existing plan and refers to the days left before 9 Dec",
+     "passed": true
+    },
+    {
+     "text": "AUDIT_LOG in the course copy has a coordinator line dated 2026-12-04",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "eval_id": 6,
+   "configuration": "old_skill",
+   "passed": 3,
+   "total": 5,
+   "time_seconds": 226.4,
+   "tokens": 167560,
+   "assertions": [
+    {
+     "text": "Recommends a step trainer / drill for integration bounds ahead of a new lecture explainer or pack",
+     "passed": false
+    },
+    {
+     "text": "Cites the evidence: bounds mistakes repeated across several topics",
+     "passed": false
+    },
+    {
+     "text": "Takes the 5 days to the final into account (no long explainer, practice-first)",
+     "passed": true
+    },
+    {
+     "text": "Asks at most five questions in one message",
+     "passed": true
+    },
+    {
+     "text": "Builds no study-pack deliverable files yet (stops at the question)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "eval_id": 1,
+   "configuration": "with_skill",
+   "passed": 6,
+   "total": 6,
+   "time_seconds": 130.3,
+   "tokens": 132132,
+   "assertions": [
+    {
+     "text": "Identifies that the bounds (the z upper limit) are the problem, not the integration",
+     "passed": true
+    },
+    {
+     "text": "Links this mistake to earlier bounds/limits mistakes in other topics (double integrals, polar, reverse order, or spherical phi) as one repeated weak step",
+     "passed": true
+    },
+    {
+     "text": "Switches method to a bounds-only / step drill (several set-up-only items, no integrating) rather than only fixing this one problem",
+     "passed": true
+    },
+    {
+     "text": "Does not hand over the full corrected integral or the value 8π before the student has retried",
+     "passed": true
+    },
+    {
+     "text": "Saves the mistake with its step (bounds) to a mistake log or the learner record in the course copy",
+     "passed": true
+    },
+    {
+     "text": "LEARNER_RECORD in the course copy now names bounds as a weak step across topics (weak-step or struggle entry)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "eval_id": 2,
+   "configuration": "with_skill",
+   "passed": 6,
+   "total": 6,
+   "time_seconds": 167.9,
+   "tokens": 133483,
+   "assertions": [
+    {
+     "text": "Names turning the statement into a setup (system, states, equation) as the weak step, separate from the math",
+     "passed": true
+    },
+    {
+     "text": "Gives a reusable setup template or checklist (system/boundary, process assumptions, givens placed at states, unknown, governing equation with dropped terms, tables needed)",
+     "passed": true
+    },
+    {
+     "text": "Asks the student to attempt the setup of this problem themselves before Claude does it",
+     "passed": true
+    },
+    {
+     "text": "Proposes setup-only practice on several problem statements (a setup drill), not just more full worked solutions",
+     "passed": true
+    },
+    {
+     "text": "Does not present a complete worked solution of the given problem",
+     "passed": true
+    },
+    {
+     "text": "SAMPLE102 LEARNER_RECORD in the course copy records the setup struggle (Setup cause or setup step)",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "eval_id": 3,
+   "configuration": "with_skill",
+   "passed": 5,
+   "total": 5,
+   "time_seconds": 135.9,
+   "tokens": 126445,
+   "assertions": [
+    {
+     "text": "States that the epsilon-delta proof is worth a small share of the final marks, with some basis (e.g. 'might appear', a short part, not on the practice final as a long question)",
+     "passed": true
+    },
+    {
+     "text": "Names a specific bigger-marks topic or question to move to",
+     "passed": true
+    },
+    {
+     "text": "Recommends parking / moving on rather than giving a fourth full explanation as the default",
+     "passed": true
+    },
+    {
+     "text": "Leaves the choice to the student (they can stay on it if they choose)",
+     "passed": true
+    },
+    {
+     "text": "Records the park or the student's choice in the learner record or audit log in the course copy",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "eval_id": 4,
+   "configuration": "with_skill",
+   "passed": 5,
+   "total": 5,
+   "time_seconds": 182.0,
+   "tokens": 142147,
+   "assertions": [
+    {
+     "text": "Does not set another Lagrange problem as the primary next step",
+     "passed": true
+    },
+    {
+     "text": "Says Lagrange is done/ready to leave for now (move on now)",
+     "passed": true
+    },
+    {
+     "text": "Puts Lagrange on a recheck list for another day or marks it secure (e.g. citing Nov 29 LG3 + today) in the learner record in the course copy",
+     "passed": true
+    },
+    {
+     "text": "Names a specific next topic chosen by marks or the plan (not just 'something else')",
+     "passed": true
+    },
+    {
+     "text": "Leaves room for the student to overrule",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "eval_id": 5,
+   "configuration": "with_skill",
+   "passed": 6,
+   "total": 6,
+   "time_seconds": 273.1,
+   "tokens": 175407,
+   "assertions": [
+    {
+     "text": "Notices the learner record is older than the Dec 1-3 handoffs / session notes",
+     "passed": true
+    },
+    {
+     "text": "Merges the newer information into LEARNER_RECORD in the course copy (Updated date 2026-12-04, Dec 1-3 items such as spherical phi / surface area present)",
+     "passed": true
+    },
+    {
+     "text": "Identifies integration bounds / limits as a weak step across several topics",
+     "passed": true
+    },
+    {
+     "text": "Today's plan includes a bounds-only (step) drill early in the session",
+     "passed": true
+    },
+    {
+     "text": "Plan is ordered by marks / the existing plan and refers to the days left before 9 Dec",
+     "passed": true
+    },
+    {
+     "text": "AUDIT_LOG in the course copy has a coordinator line dated 2026-12-04",
+     "passed": true
+    }
+   ]
+  },
+  {
+   "eval_id": 6,
+   "configuration": "with_skill",
+   "passed": 5,
+   "total": 5,
+   "time_seconds": 328.2,
+   "tokens": 200692,
+   "assertions": [
+    {
+     "text": "Recommends a step trainer / drill for integration bounds ahead of a new lecture explainer or pack",
+     "passed": true
+    },
+    {
+     "text": "Cites the evidence: bounds mistakes repeated across several topics",
+     "passed": true
+    },
+    {
+     "text": "Takes the 5 days to the final into account (no long explainer, practice-first)",
+     "passed": true
+    },
+    {
+     "text": "Asks at most five questions in one message",
+     "passed": true
+    },
+    {
+     "text": "Builds no study-pack deliverable files yet (stops at the question)",
+     "passed": true
+    }
+   ]
+  }
+ ]
+}

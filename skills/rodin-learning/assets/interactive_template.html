@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COURSE · EXAM · Lecture N: Topic (practice page)</title>
+<!--KATEX-->
+<!--
+  rodin-learning practice page: the SECOND pass, after the student has read the PDF explainer.
+  Clean study-notes layout: no boxes or cards; headings, short paragraphs, thin rules.
+  Light or dark follows the computer's setting. Build and check: references/build-and-check.md
+  Set <body data-key="COURSE-EXAM-Lnn" data-exam="YYYY-MM-DD">.
+
+  COMPONENTS (write the HTML; the engine at the bottom wires them up)
+  Pdf link     <p class="pdfref">PDF §2, pp. 4–6 · slides 283–285</p>
+  Recall       <div class="recall" data-id="r1"><p>Write the z statistic from memory.</p><div class="reveal">…</div></div>
+  Recap        <p class="recap">Two or three sentences: the idea in plain words.</p>
+  Steps        <ol class="stepper"><li class="step">…</li><li class="step">…</li></ol>   (revealed one at a time)
+  Figure       <figure class="sim" id="simName">
+                 <canvas width="720" height="300"></canvas>
+                 <div class="controls"><label>n <input type="range" …></label> …</div>
+                 <div class="readout"></div>
+                 <ol class="key"><li><b>Shaded area</b> = the p-value …</li> …</ol>   ("Reading the graph")
+                 <figcaption>One line on what to try.</figcaption></figure>
+               plus plain JS in a <script>. Draw with colours read from CSS variables (see rl.css() below),
+               so the figure works in light and dark. Put matching ①②③ labels on the canvas.
+  Watch out    <p class="watch">Dividing by σ instead of σ/√n.</p>
+  Question     <div class="q" data-id="q4a" data-label="Q4(a)" data-type="numeric" data-answer="0.0336" data-tol="0.001"
+                    data-marks="3" data-bloom="Apply" data-level="Medium"
+                    data-source="Based on ES 4-21(a) and slide 283" data-style="MT1 Q5 style">
+                 <div class="stem">…</div>
+                 <ol class="opts"><li data-key="A">…</li>…</ol>               (mcq only)
+                 <div class="explain">
+                   <div class="why" data-for="B">Why B is wrong …</div>          (mcq / tf: one per wrong choice)
+                   <div class="why" data-value="-1.53" data-tol="0.01">You rounded x̄ first …</div>  (numeric: common wrong values)
+                   <div class="why" data-for="other">Any other wrong answer: …</div>
+                   <div class="solution">Worked solution, every step.</div>
+                   <div class="scheme">Marking: 1 for H₀/H₁, 1 for z₀, 1 for decision.</div>
+                   <div class="review">Review: <a href="#t2">§2 here</a> · PDF §2 p. 5 · slide 283 · ES p. 159</div>
+                 </div></div>
+               data-type: mcq | numeric | tf (data-answer="true"/"false") | self (written; reveal + self-mark;
+               its .why entries are shown as "Common mistakes").
+               data-label: what the header shows ("Q4(a)"); quiz questions default to Q1, Q2…, topic checks to "Check".
+               Multi-part question: one .q per part with data-label Q4(a), Q4(b)…, each with its own Bloom/level.
+  Sorter       <div class="sorter" data-id="s1" data-cats="Upper,Lower,Two-sided"><div class="item" data-cat="Upper">…</div></div>
+  Recall deck  <div class="deck" data-id="deck"><div class="card"><div class="front">…</div><div class="back">…</div></div></div>
+  Mistakes     <div id="mistakes"></div>
+  Write only the part between the CONTENT markers, then: build.py assemble <this> body.html out.src.html KEY=… EXAM=… TITLE=…
+-->
+<style>
+:root {
+  color-scheme: light dark;
+  --bg: #fbfaf8; --fg: #1b1f23; --muted: #6a737d; --rule: #e3e1dc; --soft: #f1efeb;
+  --accent: #2557a7; --accent-soft: #e8eef8; --ok: #1f7a3a; --bad: #b42318; --warn: #a15c07;
+  --plot-ink: #1b1f23; --plot-fill: rgba(37, 87, 167, .28); --plot-alt: #b42318; --plot-grid: #e3e1dc;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #16181b; --fg: #e6e6e3; --muted: #9aa1a8; --rule: #2d3136; --soft: #1f2226;
+    --accent: #8ab4f8; --accent-soft: #1d2a3d; --ok: #6cc788; --bad: #f28b82; --warn: #f2b56b;
+    --plot-ink: #e6e6e3; --plot-fill: rgba(138, 180, 248, .32); --plot-alt: #f28b82; --plot-grid: #2d3136;
+  }
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--bg); color: var(--fg);
+  font: 17px/1.65 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+main { max-width: 720px; margin: 0 auto; padding: 48px 22px 120px; }
+a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+header h1 { font-size: 2rem; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 6px; }
+.meta, .pdfref, figcaption, .count { color: var(--muted); font-size: .88rem; }
+.howto { color: var(--muted); margin: 14px 0 0; }
+nav.toc { margin: 22px 0 8px; font-size: .9rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 2px 14px; }
+nav.toc a { white-space: nowrap; }
+section { padding-top: 8px; }
+section + section { border-top: 1px solid var(--rule); margin-top: 44px; padding-top: 36px; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 0 0 4px; letter-spacing: -0.005em; }
+h3 { font-size: 1.05rem; margin: 26px 0 6px; }
+p { margin: 0 0 12px; }
+.recap { font-size: 1.02rem; }
+.label { font-size: .74rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 8px; }
+
+/* recall prompt: a labelled line, not a box */
+.recall { margin: 18px 0; }
+.recall::before { content: "Recall first"; display: block; font-size: .74rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--accent); margin-bottom: 2px; }
+.recall p { margin-bottom: 6px; }
+
+/* steps: a numbered list revealed one line at a time */
+ol.stepper { padding-left: 1.4em; margin: 10px 0 14px; }
+ol.stepper > li { margin: 6px 0; padding-left: 4px; }
+ol.stepper > li.step { display: none; } ol.stepper > li.step:first-child { display: list-item; }
+ol.stepper > li.shown { display: list-item !important; }
+
+/* figures: full width, key underneath */
+figure.sim { margin: 26px 0; }
+figure.sim canvas, figure.sim svg { width: 100%; height: auto; display: block; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 10px 0 4px; font-size: .92rem; }
+.controls label { display: flex; align-items: center; gap: 8px; }
+.controls input[type=range] { width: 160px; }
+.readout { font-variant-numeric: tabular-nums; font-size: .95rem; margin: 4px 0 8px; }
+ol.key { margin: 8px 0 6px; padding-left: 1.6em; font-size: .94rem; }
+ol.key::before { content: "Reading the graph"; display: block; margin-left: -1.6em; font-size: .74rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+ol.key li { margin: 2px 0; }
+
+.watch { margin: 16px 0; }
+.watch::before { content: "Watch out"; font-size: .74rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--warn); margin-right: 8px; }
+
+/* inputs and buttons: quiet */
+textarea, input[type=text], input[type=number], select {
+  font: inherit; font-size: .95rem; color: var(--fg); background: transparent;
+  border: 0; border-bottom: 1px solid var(--muted); border-radius: 0; padding: 4px 2px; width: 100%;
+}
+textarea { min-height: 2.2em; resize: none; }
+input[type=number] { width: 7em; }
+textarea:focus, input:focus, select:focus { outline: none; border-bottom-color: var(--accent); }
+/* secondary actions read as quiet text links; only Check/Good are filled */
+button {
+  font: inherit; font-size: .9rem; cursor: pointer; color: var(--accent); background: none;
+  border: 0; padding: 2px 0; margin: 6px 18px 0 0;
+}
+button:hover { text-decoration: underline; }
+button.primary { background: var(--accent); color: var(--bg); border-radius: 999px; padding: 4px 16px; }
+button.primary:hover { text-decoration: none; filter: brightness(1.08); }
+button:disabled { opacity: .45; cursor: default; }
+
+/* questions */
+.q { margin: 30px 0; }
+.q + .q { border-top: 1px solid var(--rule); padding-top: 26px; }
+.qhead { font-size: .84rem; color: var(--muted); margin-bottom: 4px; }
+.qhead b { color: var(--fg); font-weight: 650; }
+.qsrc { font-size: .84rem; color: var(--muted); margin-bottom: 8px; }
+.opts { list-style: none; padding: 0; margin: 10px 0; }
+.opts li { padding: 6px 10px; margin: 2px -10px; border-radius: 6px; cursor: pointer; }
+.opts li::before { content: attr(data-key) ".  "; font-weight: 650; color: var(--muted); }
+.opts li:hover { background: var(--soft); }
+.opts li.sel { background: var(--accent-soft); }
+.opts li.right { box-shadow: inset 3px 0 0 var(--ok); } .opts li.wrong { box-shadow: inset 3px 0 0 var(--bad); }
+.conf { font-size: .86rem; color: var(--muted); margin-top: 8px; } .conf label { margin-right: 14px; cursor: pointer; }
+.verdict { font-weight: 650; margin-top: 10px; } .verdict.ok { color: var(--ok); } .verdict.bad { color: var(--bad); }
+.explain > div { margin: 12px 0 0; }
+.explain > div::before { display: block; font-size: .74rem; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
+.explain .why::before { content: "Why that answer is off"; color: var(--bad); }
+.explain.correct .why::before { content: "Why the other answers are wrong"; color: var(--muted); }
+.explain.self .why::before { content: "Common mistakes"; color: var(--warn); }
+.explain .why.shown ~ .why.shown::before { content: none; }  /* one label for a run of reasons */
+.explain .why.shown ~ .why.shown { margin-top: 4px; }
+.explain .solution::before { content: "Worked solution"; color: var(--accent); }
+.explain .scheme::before { content: "Marking scheme"; color: var(--muted); }
+.explain .review::before { content: "Where to review"; color: var(--muted); }
+
+.sorter .item { display: flex; gap: 14px; align-items: baseline; margin: 6px 0; }
+.sorter .item select { width: 150px; flex: none; }
+.sorter .item.right { color: var(--ok); } .sorter .item.wrong { color: var(--bad); }
+.deck .card .front { font-weight: 600; font-size: 1.05rem; margin: 6px 0; }
+#mistakes li { margin: 8px 0; }
+#mistakes textarea { min-height: 8em; margin-top: 8px; }
+
+.reveal, .explain, .back, .explain > .why { display: none; }
+.shown { display: block !important; }
+@media print {
+  nav.toc, button, .conf, .controls { display: none; }
+  .reveal, .explain, .explain > div, ol.stepper > li, .back { display: block !important; }
+}
+</style>
+</head>
+<body data-key="COURSE-EXAM-L00" data-exam="2026-12-31">
+<main>
+<!--BEGIN CONTENT-->
+<header>
+  <h1>Lecture N: Topic</h1>
+  <div class="meta">COURSE · EXAM, Weekday DD Mon · Practice page for the PDF explainer · Lecture N slides a–b</div>
+  <p class="howto">Read the PDF first. Here, recall before you look, step through the methods, play with each graph until you can predict it, then take the quiz closed-book. Come back to the recall deck in 1–2 days.</p>
+  <nav class="toc"><a href="#t1">1 Topic</a><a href="#teachback">Teach-back</a><a href="#quiz">Quiz</a><a href="#deck">Recall deck</a><a href="#mist">My mistakes</a></nav>
+</header>
+
+<section id="t1">
+  <h2>1. Topic name</h2>
+  <p class="pdfref">PDF §1, pp. 2–3 · slides a–b</p>
+  <div class="recall" data-id="r1"><p>Write the formula for \(z_0\) from memory.</p><div class="reveal">\( z_0 = \dfrac{\bar x-\mu_0}{\sigma/\sqrt n} \)</div></div>
+  <p class="recap">The idea in two or three plain sentences.</p>
+  <ol class="stepper"><li class="step">Step 1 …</li><li class="step">Step 2 …</li></ol>
+  <p class="watch">Dividing by σ instead of σ/√n.</p>
+</section>
+
+<section id="teachback"><h2>Teach-back</h2>
+  <div class="q teachback" data-id="tb1" data-label="Teach-back" data-type="self" data-marks="3"
+       data-bloom="Understand" data-level="Medium" data-source="Based on slides a–b">
+    <div class="stem">Close the PDF and don't scroll up. On paper, explain to a classmate who missed the lecture why \(z_0\) divides by \(\sigma/\sqrt n\), in 3–4 sentences.</div>
+    <div class="explain">
+      <div class="why">Saying "to standardise" without saying what spread it standardises by.</div>
+      <div class="solution">\(\bar x\) varies less than single values, and its spread is the standard error \(\sigma/\sqrt n\). Dividing by it counts how many standard errors \(\bar x\) is from \(\mu_0\), so \(z_0\) can be read off the normal table.</div>
+      <div class="scheme"><ol><li>The spread of \(\bar x\) is \(\sigma/\sqrt n\), not \(\sigma\).</li><li>It shrinks as \(n\) grows.</li><li>The result is a distance in standard errors, read from the normal table.</li></ol>A point counts only if you wrote it, not if you meant it. Got it = every point.</div>
+      <div class="review"><a href="#t1">§1 here</a> · PDF §1 p. 2 · slide a</div>
+    </div>
+  </div>
+</section>
+
+<!--QUIZ-BEGIN-->
+<section id="quiz"><h2>Quiz</h2>
+  <div class="q" data-id="q1" data-label="Q1" data-type="numeric" data-answer="1.645" data-tol="0.005" data-marks="1"
+       data-bloom="Recall" data-level="Easy" data-source="Based on slide 272 and Table I" data-style="MT1 Q1 style">
+    <div class="stem">Find \(z_{0.05}\) from Table I.</div>
+    <div class="explain">
+      <div class="why" data-value="1.96" data-tol="0.005">1.96 is \(z_{0.025}\): you used the two-sided value.</div>
+      <div class="why" data-for="other">Look for the area 0.95 to the left inside Table I, then read the z.</div>
+      <div class="solution">Area above = 0.05, so the area to the left is 0.95. Table I: Φ(1.64) = 0.9495, Φ(1.65) = 0.9505, so z ≈ 1.645.</div>
+      <div class="scheme">1 mark for 1.645 (1.64 or 1.65 accepted).</div>
+      <div class="review"><a href="#t1">§1 here</a> · PDF §1 p. 2 · slide 272</div>
+    </div>
+  </div>
+</section>
+<!--QUIZ-END-->
+
+<section id="deck"><h2>Recall deck</h2>
+  <div class="deck" data-id="deck"><div class="card"><div class="front">Front</div><div class="back">Back</div></div></div>
+</section>
+
+<section id="mist"><h2>My mistakes</h2><div id="mistakes"></div></section>
+<!--END CONTENT-->
+</main>
+
+<script>
+/* rodin-learning engine: no edits needed for normal use. */
+(function () {
+  const body = document.body;
+  const KEY = body.dataset.key || "rodin";
+  const EXAM = body.dataset.exam ? new Date(body.dataset.exam + "T23:59:00") : null;
+  const DAY = 86400000;
+
+  /* colours for canvas drawing, read from the page theme */
+  window.rl = window.rl || {};
+  window.rl.css = function (name) {
+    return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  };
+
+  const store = {
+    get(k, fallback) {
+      try {
+        const v = JSON.parse(localStorage.getItem(KEY + ":" + k));
+        return v === null ? fallback : v;
+      } catch (e) {
+        return fallback;
+      }
+    },
+    set(k, v) {
+      try {
+        localStorage.setItem(KEY + ":" + k, JSON.stringify(v));
+      } catch (e) {
+        /* storage full or blocked: the page still works, nothing is saved */
+      }
+    }
+  };
+
+  function el(tag, attrs, text) {
+    const e = document.createElement(tag);
+    Object.assign(e, attrs || {});
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function btn(label, onClick, cls) {
+    const b = el("button", { type: "button", className: cls || "" }, label);
+    b.addEventListener("click", onClick);
+    return b;
+  }
+
+  function plain(node) {
+    if (!node) return "";
+    return node.textContent.replace(/\s+/g, " ").trim().slice(0, 300);
+  }
+
+  function show(node) {
+    if (node) node.classList.add("shown");
+  }
+
+  /* ---------- mistakes ---------- */
+  function addMistake(m) {
+    const all = store.get("mistakes", []);
+    m.when = new Date().toISOString().slice(0, 16);
+    all.push(m);
+    store.set("mistakes", all);
+    drawMistakes();
+  }
+
+  function mistakeLine(m) {
+    const sure = m.conf === "sure" ? " (sure but wrong: review first)" : "";
+    return m.id + sure + ": " + m.question + " | you: " + m.yours + " | correct: " + m.correct;
+  }
+
+  function exportText(all) {
+    const lines = all.map(function (m) {
+      return "- [" + m.when + "] " + m.id + " | Q: " + m.question + " | mine: " + m.yours +
+        " | correct: " + m.correct + " | confidence: " + (m.conf || "-") + (m.step ? " | step: " + m.step : "");
+    });
+    return "Mistakes export " + KEY + "\n" + lines.join("\n");
+  }
+
+  function drawMistakes() {
+    const box = document.getElementById("mistakes");
+    if (!box) return;
+    box.innerHTML = "";
+    const all = store.get("mistakes", []);
+    if (!all.length) box.appendChild(el("p", { className: "meta" }, "No mistakes saved yet."));
+    const ul = el("ul");
+    all.forEach(function (m) { ul.appendChild(el("li", {}, mistakeLine(m))); });
+    box.appendChild(ul);
+
+    const out = el("textarea", { readOnly: true });
+    out.style.display = "none";
+    box.appendChild(btn("Export for “sync my mistakes”", function () {
+      out.value = exportText(all);
+      out.style.display = "block";
+      out.select();
+    }, "primary"));
+    box.appendChild(out);
+
+    if (all.length) {
+      box.appendChild(btn("Clear list", function () {
+        store.set("mistakes", []);
+        drawMistakes();
+      }));
+    }
+  }
+
+  /* ---------- recall first ---------- */
+  document.querySelectorAll(".recall, .guess").forEach(function (g) {
+    const key = "recall:" + g.dataset.id;
+    const ta = el("textarea", { placeholder: "From memory, before you look" });
+    ta.value = store.get(key, "");
+    ta.addEventListener("input", function () { store.set(key, ta.value); });
+    const rev = g.querySelector(".reveal");
+    g.insertBefore(ta, rev);
+    g.insertBefore(btn("Reveal", function () { show(rev); }), rev);
+  });
+
+  /* ---------- steps ---------- */
+  document.querySelectorAll(".stepper").forEach(function (s) {
+    const steps = Array.from(s.querySelectorAll(".step"));
+    if (steps.length < 2) return;
+    let i = 1;
+    const b = btn("Next step (say it first)", function () {
+      if (i < steps.length) show(steps[i++]);
+      if (i >= steps.length) b.disabled = true;
+    });
+    s.insertAdjacentElement("afterend", b);
+  });
+
+  /* ---------- questions ---------- */
+  const VERDICTS = {
+    right: "Correct.",
+    rightGuess: "Correct, but you guessed: read the solution anyway.",
+    wrong: "Not quite. Read why, then the solution.",
+    wrongSure: "Wrong while sure: the most important kind to fix. Read why, then add it to your deck.",
+    noConf: "Pick a confidence level first: it trains you to notice what you really know.",
+    noAnswer: "Answer first."
+  };
+
+  function confidenceRow(id) {
+    const row = el("div", { className: "conf" });
+    row.append("How sure are you?  ");
+    ["sure", "think so", "guess"].forEach(function (c) {
+      const label = el("label");
+      label.append(el("input", { type: "radio", name: "conf-" + id, value: c }), " " + c);
+      row.appendChild(label);
+    });
+    return row;
+  }
+
+  function headerLines(q, n) {
+    const parts = [q.dataset.label || ("Q" + n)];
+    if (q.dataset.bloom) parts.push(q.dataset.bloom);
+    if (q.dataset.level) parts.push(q.dataset.level);
+    if (q.dataset.marks) parts.push(q.dataset.marks + (q.dataset.marks === "1" ? " mark" : " marks"));
+    const head = el("div", { className: "qhead" });
+    head.appendChild(el("b", {}, parts.shift()));
+    head.append("  ·  " + parts.join("  ·  "));
+    const src = [q.dataset.source, q.dataset.style].filter(Boolean).join("  ·  ");
+    return src ? [head, el("div", { className: "qsrc" }, src)] : [head];
+  }
+
+  function num(s) {
+    return parseFloat(String(s).replace(/,/g, "").replace("−", "-"));
+  }
+
+  function isCorrect(q, type, yours, ans) {
+    if (type !== "numeric") return yours.toLowerCase() === ans.toLowerCase();
+    const x = num(yours);
+    const a = num(ans);
+    const tol = q.dataset.tol ? parseFloat(q.dataset.tol) : Math.abs(a) * parseFloat(q.dataset.rtol || "0.01");
+    return isFinite(x) && Math.abs(x - a) <= tol;
+  }
+
+  /* pick the explanation that matches this wrong answer */
+  function matchingWhy(explain, type, yours) {
+    if (!explain) return null;
+    const whys = Array.from(explain.querySelectorAll(".why"));
+    let hit = null;
+    if (type === "numeric") {
+      const x = num(yours);
+      hit = whys.find(function (w) {
+        if (w.dataset.value == null) return false;
+        const v = num(w.dataset.value);
+        const tol = w.dataset.tol ? parseFloat(w.dataset.tol) : Math.abs(v) * 0.01;
+        return isFinite(x) && Math.abs(x - v) <= tol;
+      });
+    } else {
+      hit = whys.find(function (w) { return (w.dataset.for || "").toLowerCase() === String(yours).toLowerCase(); });
+    }
+    return hit || whys.find(function (w) { return w.dataset.for === "other"; }) || null;
+  }
+
+  function reveal(explain, ok, type, yours) {
+    if (!explain) return;
+    explain.classList.toggle("correct", ok);
+    explain.querySelectorAll(".why").forEach(function (w) { w.classList.remove("shown"); });
+    if (ok && type === "mcq") {
+      explain.querySelectorAll(".why[data-for]").forEach(function (w) { if (w.dataset.for !== "other") show(w); });
+    } else if (!ok) {
+      show(matchingWhy(explain, type, yours));
+    }
+    show(explain);
+  }
+
+  function setupQuestion(q, n) {
+    const id = q.dataset.id;
+    const type = q.dataset.type;
+    const ans = (q.dataset.answer || "").trim();
+    const explain = q.querySelector(".explain");
+    const stem = q.querySelector(".stem");
+    const verdict = el("div", { className: "verdict" });
+    let picked = null;
+    let input = null;
+
+    headerLines(q, n).reverse().forEach(function (h) { q.prepend(h); });
+
+    if (type === "mcq") {
+      const opts = q.querySelectorAll(".opts li");
+      opts.forEach(function (li) {
+        li.addEventListener("click", function () {
+          opts.forEach(function (x) { x.classList.remove("sel"); });
+          li.classList.add("sel");
+          picked = li.dataset.key;
+        });
+      });
+    }
+    if (type === "numeric") {
+      input = el("input", { type: "text", placeholder: "Your answer" });
+      q.insertBefore(input, explain);
+    }
+    if (type === "tf") {
+      const wrap = el("div");
+      ["true", "false"].forEach(function (v) {
+        const b = btn(v === "true" ? "True" : "False", function () {
+          picked = v;
+          wrap.querySelectorAll("button").forEach(function (x) { x.classList.remove("primary"); });
+          b.classList.add("primary");
+        });
+        wrap.appendChild(b);
+      });
+      q.insertBefore(wrap, explain);
+    }
+
+    const conf = confidenceRow(id);
+    function getConf() {
+      const r = q.querySelector('input[name="conf-' + id + '"]:checked');
+      return r ? r.value : undefined;
+    }
+    q.insertBefore(conf, explain);
+
+    if (type === "self") {
+      const marks = el("div");
+      marks.style.display = "none";
+      marks.append("Mark yourself against the scheme: ");
+      [["Got it", true], ["Partly", false], ["Missed it", false]].forEach(function (pair) {
+        marks.appendChild(btn(pair[0], function () {
+          verdict.className = "verdict " + (pair[1] ? "ok" : "bad");
+          verdict.textContent = pair[0];
+          if (!pair[1]) {
+            addMistake({ id: id, question: plain(stem), yours: pair[0], correct: "see model answer", conf: getConf(), step: q.dataset.step });
+          }
+        }));
+      });
+      if (explain) explain.classList.add("self");
+      q.insertBefore(btn("Reveal model answer", function () {
+        if (explain) {
+          explain.querySelectorAll(".why").forEach(show);
+          show(explain);
+        }
+        marks.style.display = "block";
+      }, "primary"), explain);
+      q.insertBefore(marks, explain);
+      q.insertBefore(verdict, explain);
+      return;
+    }
+
+    q.insertBefore(btn("Check", function () {
+      const c = getConf();
+      const yours = type === "numeric" ? input.value.trim() : picked;
+      if (!c) { verdict.className = "verdict"; verdict.textContent = VERDICTS.noConf; return; }
+      if (yours == null || yours === "") { verdict.className = "verdict"; verdict.textContent = VERDICTS.noAnswer; return; }
+      const ok = isCorrect(q, type, yours, ans);
+      if (type === "mcq") {
+        q.querySelectorAll(".opts li").forEach(function (li) {
+          if (li.dataset.key === ans) li.classList.add("right");
+          else if (li.dataset.key === picked) li.classList.add("wrong");
+        });
+      }
+      verdict.className = "verdict " + (ok ? "ok" : "bad");
+      if (ok) verdict.textContent = c === "guess" ? VERDICTS.rightGuess : VERDICTS.right;
+      else verdict.textContent = c === "sure" ? VERDICTS.wrongSure : VERDICTS.wrong;
+      reveal(explain, ok, type, yours);
+      if (!ok) addMistake({ id: id, question: plain(stem), yours: yours, correct: ans, conf: c, step: q.dataset.step });
+      store.set("q:" + id, { ok: ok, c: c });
+    }, "primary"), explain);
+    q.insertBefore(verdict, explain);
+  }
+  /* number quiz questions in order; topic checks are labelled "Check" unless data-label says otherwise */
+  let quizN = 0;
+  document.querySelectorAll(".q").forEach(function (q) {
+    const inQuiz = !!q.closest("#quiz");
+    if (!q.dataset.label && !inQuiz) q.dataset.label = "Check";
+    setupQuestion(q, inQuiz ? ++quizN : 0);
+  });
+
+  /* ---------- sorter ---------- */
+  function itemText(it) {
+    const c = it.cloneNode(true);
+    const sel = c.querySelector("select");
+    if (sel) sel.remove();
+    return plain(c);
+  }
+
+  document.querySelectorAll(".sorter").forEach(function (s) {
+    const cats = (s.dataset.cats || "").split(",").map(function (x) { return x.trim(); });
+    s.querySelectorAll(".item").forEach(function (it) {
+      const sel = el("select");
+      [""].concat(cats).forEach(function (c) { sel.appendChild(el("option", { value: c }, c || "choose…")); });
+      it.prepend(sel);
+    });
+    s.appendChild(btn("Check", function () {
+      s.querySelectorAll(".item").forEach(function (it) {
+        const v = it.querySelector("select").value;
+        const ok = v === it.dataset.cat;
+        it.classList.toggle("right", ok);
+        it.classList.toggle("wrong", !ok);
+        if (!ok && v) addMistake({ id: s.dataset.id, question: itemText(it), yours: v, correct: it.dataset.cat });
+      });
+    }, "primary"));
+  });
+
+  /* ---------- recall deck: 1, 3, 7 days, capped at the exam date ---------- */
+  function setupDeck(d) {
+    const cards = Array.from(d.querySelectorAll(".card"));
+    const stateKey = "deck:" + (d.dataset.id || "deck");
+    const steps = [1, 3, 7];
+    const info = el("div", { className: "count" });
+    const ctr = el("div");
+    let cur = -1;
+    d.append(info, ctr);
+
+    function dueList() {
+      const st = store.get(stateKey, {});
+      const now = Date.now();
+      return cards.map(function (c, i) { return i; }).filter(function (i) { return !st[i] || st[i].due <= now; });
+    }
+
+    function next() {
+      cards.forEach(function (c) {
+        c.style.display = "none";
+        const b = c.querySelector(".back");
+        if (b) b.classList.remove("shown");
+      });
+      ctr.innerHTML = "";
+      const list = dueList();
+      info.textContent = list.length + " of " + cards.length + " cards due now.";
+      if (!list.length) {
+        const st = store.get(stateKey, {});
+        const nextDue = Math.min.apply(null, Object.values(st).map(function (x) { return x.due; }));
+        info.textContent += " Next card due " + new Date(nextDue).toLocaleString() + ".";
+        ctr.appendChild(btn("Study all anyway", function () { store.set(stateKey, {}); next(); }));
+        return;
+      }
+      cur = list[0];
+      cards[cur].style.display = "block";
+      ctr.appendChild(btn("Show answer", function () { show(cards[cur].querySelector(".back")); }));
+      ctr.appendChild(btn("Again", function () { grade(false); }));
+      ctr.appendChild(btn("Good", function () { grade(true); }, "primary"));
+    }
+
+    function grade(ok) {
+      const st = store.get(stateKey, {});
+      const s = st[cur] || { n: 0 };
+      s.n = ok ? Math.min(s.n + 1, steps.length) : 0;
+      let due = ok ? Date.now() + steps[s.n - 1] * DAY : Date.now() + 10 * 60000;
+      if (EXAM && ok && due > EXAM.getTime()) due = Math.max(Date.now() + 3600000, EXAM.getTime() - DAY);
+      s.due = due;
+      st[cur] = s;
+      store.set(stateKey, st);
+      if (!ok) {
+        const card = cards[cur];
+        addMistake({ id: "deck", question: plain(card.querySelector(".front")), yours: "forgot", correct: plain(card.querySelector(".back")) });
+      }
+      next();
+    }
+
+    cards.forEach(function (c) { c.style.display = "none"; });
+    next();
+  }
+  document.querySelectorAll(".deck").forEach(setupDeck);
+
+  drawMistakes();
+})();
+</script>
+</body>
+</html>
