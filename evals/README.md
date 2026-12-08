@@ -17,7 +17,7 @@ Each skill folder holds `evals.json` (success criteria, 10 should-trigger and 5 
 ## Limits
 
 - Small samples: 3 to 4 tasks per skill. Read differences of a few points as noise.
-- The `rodin-learning-auditor` tasks scored the same with and without the skill, so they do not yet show what it adds.
+- The `auditing-study-habits` tasks scored the same with and without the skill, so they do not yet show what it adds.
 - Some assertions check format (a file name, a column header) that only the skill asks for, which favours the skill over the baseline.
 
 ```bash

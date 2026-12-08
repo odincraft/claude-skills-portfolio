@@ -1,0 +1,413 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "runs": 3,
+ "date": "2026-12-08",
+ "rows": [
+  {
+   "query": "Next lecture for Course A: build me the study pack for L3.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Next lecture for Course A: build me the study pack for L3.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Next lecture for Course A: build me the study pack for L3.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "I have a midterm in two weeks. Make me practice questions with an answer key for lecture 2.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "I have a midterm in two weeks. Make me practice questions with an answer key for lecture 2.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "I have a midterm in two weeks. Make me practice questions with an answer key for lecture 2.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Make me a one-page cheat sheet for Course A lecture 1.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Make me a one-page cheat sheet for Course A lecture 1.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Make me a one-page cheat sheet for Course A lecture 1.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Build my study plan for the final, day by day, from the exam targets.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Build my study plan for the final, day by day, from the exam targets.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Build my study plan for the final, day by day, from the exam targets.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Sync my mistakes: here's the export from the practice page.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Sync my mistakes: here's the export from the practice page.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Sync my mistakes: here's the export from the practice page.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "I keep messing up the setup of word problems. Can you make me a drill just for that step?",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "I keep messing up the setup of word problems. Can you make me a drill just for that step?",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "I keep messing up the setup of word problems. Can you make me a drill just for that step?",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Make a LearnHarness context pack for lecture 3.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Make a LearnHarness context pack for lecture 3.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Make a LearnHarness context pack for lecture 3.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "How should I lay out my answers for full marks in this course?",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "How should I lay out my answers for full marks in this course?",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "How should I lay out my answers for full marks in this course?",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Give me a mixed review set from every lecture I've studied so far.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Give me a mixed review set from every lecture I've studied so far.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Give me a mixed review set from every lecture I've studied so far.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Write me an explainer PDF with worked examples for Course A L2.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Write me an explainer PDF with worked examples for Course A L2.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Write me an explainer PDF with worked examples for Course A L2.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "building-study-packs",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "What's likely to be on the final? Rank the sources.",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": "predicting-exam-topics",
+   "triggered": false,
+   "pass": true,
+   "note": "predicting-exam-topics"
+  },
+  {
+   "query": "What's likely to be on the final? Rank the sources.",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": "predicting-exam-topics",
+   "triggered": false,
+   "pass": true,
+   "note": "predicting-exam-topics"
+  },
+  {
+   "query": "What's likely to be on the final? Rank the sources.",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": "predicting-exam-topics",
+   "triggered": false,
+   "pass": true,
+   "note": "predicting-exam-topics"
+  },
+  {
+   "query": "Am I spending my study time on the right topics? Audit it.",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": "auditing-study-habits",
+   "triggered": false,
+   "pass": true,
+   "note": "auditing-study-habits"
+  },
+  {
+   "query": "Am I spending my study time on the right topics? Audit it.",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": "auditing-study-habits",
+   "triggered": false,
+   "pass": true,
+   "note": "auditing-study-habits"
+  },
+  {
+   "query": "Am I spending my study time on the right topics? Audit it.",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": "auditing-study-habits",
+   "triggered": false,
+   "pass": true,
+   "note": "auditing-study-habits"
+  },
+  {
+   "query": "Is my lab report ready to submit? Check the citations.",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": "checking-assignments",
+   "triggered": false,
+   "pass": true,
+   "note": "checking-assignments"
+  },
+  {
+   "query": "Is my lab report ready to submit? Check the citations.",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": "checking-assignments",
+   "triggered": false,
+   "pass": true,
+   "note": "checking-assignments"
+  },
+  {
+   "query": "Is my lab report ready to submit? Check the citations.",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": "checking-assignments",
+   "triggered": false,
+   "pass": true,
+   "note": "checking-assignments"
+  },
+  {
+   "query": "What's the difference between a permutation and a combination?",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general explanation"
+  },
+  {
+   "query": "What's the difference between a permutation and a combination?",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general explanation"
+  },
+  {
+   "query": "What's the difference between a permutation and a combination?",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general explanation"
+  },
+  {
+   "query": "Help me write a cover letter for a summer internship.",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "unrelated"
+  },
+  {
+   "query": "Help me write a cover letter for a summer internship.",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "unrelated"
+  },
+  {
+   "query": "Help me write a cover letter for a summer internship.",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "unrelated"
+  }
+ ]
+}

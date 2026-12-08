@@ -1,0 +1,413 @@
+{
+ "model": "claude-sonnet-5-5",
+ "effort": "medium",
+ "runs": 3,
+ "date": "2026-12-08",
+ "rows": [
+  {
+   "query": "Audit my studying for the Course A final. Am I spending time on the right things?",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Audit my studying for the Course A final. Am I spending time on the right things?",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Audit my studying for the Course A final. Am I spending time on the right things?",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Which course should I work on first this week? I have three exams in ten days.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Which course should I work on first this week? I have three exams in ten days.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Which course should I work on first this week? I have three exams in ten days.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Flashcards or practice problems for this topic? I keep forgetting the formulas.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": null,
+   "triggered": false,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "query": "Flashcards or practice problems for this topic? I keep forgetting the formulas.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": null,
+   "triggered": false,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "query": "Flashcards or practice problems for this topic? I keep forgetting the formulas.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": null,
+   "triggered": false,
+   "pass": false,
+   "note": ""
+  },
+  {
+   "query": "Plan my finals: how should I split my hours across my courses?",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Plan my finals: how should I split my hours across my courses?",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Plan my finals: how should I split my hours across my courses?",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "I got 3 of these in a row, give me a harder one.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": null,
+   "triggered": false,
+   "pass": false,
+   "note": "move-on check"
+  },
+  {
+   "query": "I got 3 of these in a row, give me a harder one.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": null,
+   "triggered": false,
+   "pass": false,
+   "note": "move-on check"
+  },
+  {
+   "query": "I got 3 of these in a row, give me a harder one.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": null,
+   "triggered": false,
+   "pass": false,
+   "note": "move-on check"
+  },
+  {
+   "query": "My midterm came back, 30/40. Take it apart and tell me where the marks went.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "My midterm came back, 30/40. Take it apart and tell me where the marks went.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "My midterm came back, 30/40. Take it apart and tell me where the marks went.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "I understand the material but I can't set up the problems. What should I change in how I study?",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "I understand the material but I can't set up the problems. What should I change in how I study?",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "I understand the material but I can't set up the problems. What should I change in how I study?",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Should I keep going on this topic or move on?",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Should I keep going on this topic or move on?",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Should I keep going on this topic or move on?",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "I lost marks for layout again even though my answers were right. What's going wrong?",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "I lost marks for layout again even though my answers were right. What's going wrong?",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "I lost marks for layout again even though my answers were right. What's going wrong?",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "I don't know where to start studying for the final.",
+   "should_trigger": true,
+   "run": 1,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "I don't know where to start studying for the final.",
+   "should_trigger": true,
+   "run": 2,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "I don't know where to start studying for the final.",
+   "should_trigger": true,
+   "run": 3,
+   "invoked": "auditing-study-habits",
+   "triggered": true,
+   "pass": true,
+   "note": ""
+  },
+  {
+   "query": "Make me a mini-quiz for lecture 2.",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": "building-study-packs",
+   "triggered": false,
+   "pass": true,
+   "note": "building-study-packs"
+  },
+  {
+   "query": "Make me a mini-quiz for lecture 2.",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": "building-study-packs",
+   "triggered": false,
+   "pass": true,
+   "note": "building-study-packs"
+  },
+  {
+   "query": "Make me a mini-quiz for lecture 2.",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": "building-study-packs",
+   "triggered": false,
+   "pass": true,
+   "note": "building-study-packs"
+  },
+  {
+   "query": "What will be on the final exam? Use the graded midterm.",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": "predicting-exam-topics",
+   "triggered": false,
+   "pass": true,
+   "note": "predicting-exam-topics"
+  },
+  {
+   "query": "What will be on the final exam? Use the graded midterm.",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": "predicting-exam-topics",
+   "triggered": false,
+   "pass": true,
+   "note": "predicting-exam-topics"
+  },
+  {
+   "query": "What will be on the final exam? Use the graded midterm.",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": "predicting-exam-topics",
+   "triggered": false,
+   "pass": true,
+   "note": "predicting-exam-topics"
+  },
+  {
+   "query": "Check whether my assignment has hidden text in the handout.",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": "checking-assignments",
+   "triggered": false,
+   "pass": true,
+   "note": "checking-assignments"
+  },
+  {
+   "query": "Check whether my assignment has hidden text in the handout.",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": "checking-assignments",
+   "triggered": false,
+   "pass": true,
+   "note": "checking-assignments"
+  },
+  {
+   "query": "Check whether my assignment has hidden text in the handout.",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": "checking-assignments",
+   "triggered": false,
+   "pass": true,
+   "note": "checking-assignments"
+  },
+  {
+   "query": "What's a good note-taking app for a laptop?",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "unrelated"
+  },
+  {
+   "query": "What's a good note-taking app for a laptop?",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "unrelated"
+  },
+  {
+   "query": "What's a good note-taking app for a laptop?",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "unrelated"
+  },
+  {
+   "query": "Summarise this article about sleep and memory.",
+   "should_trigger": false,
+   "run": 1,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general summary"
+  },
+  {
+   "query": "Summarise this article about sleep and memory.",
+   "should_trigger": false,
+   "run": 2,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general summary"
+  },
+  {
+   "query": "Summarise this article about sleep and memory.",
+   "should_trigger": false,
+   "run": 3,
+   "invoked": null,
+   "triggered": false,
+   "pass": true,
+   "note": "general summary"
+  }
+ ]
+}

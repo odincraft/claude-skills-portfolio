@@ -73,7 +73,7 @@ Single instructor; the marked key splits each long question into setup, solving 
 | Splitter with unequal ratio | L2 WE 2.2, HW1 P3 | DEFERRED_CANDIDATE | Taught and practised, not on the midterm |
 | Flowchart-only DOF problem | PS1 P4 | LOW_YIELD | Practised; on the exam only as marks inside Q2 and Q3 |
 
-#### Rubric and format signals (for rodin-learning's ANSWER_FORMAT.md)
+#### Rubric and format signals (for building-study-packs's ANSWER_FORMAT.md)
 - Marking model: setup (flowchart, DOF, balances in symbols) 7/16 · solving 6/16 · answers with units and check 3/16, counted from the Q2 and Q3 keys (n = 2).
 - Unfinished answers: the flowchart and DOF marks are given without a final number.
 - The student lost 5 of the 7 setup marks: the largest leak on the paper.
