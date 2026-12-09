@@ -52,7 +52,7 @@ Left as failures, not changed: in `predicting-exam-topics` task 1, two of three 
 
 ## Skill rename
 
-Renamed skills to gerund form (Anthropic naming guidance); old names: rodin-learning, rodin-learning-auditor, rodin-exam-predictor, rodin-assignment-checker.
+Renamed the four study and assignment skills to descriptive gerund names (Anthropic naming guidance): building-study-packs, auditing-study-habits, predicting-exam-topics, checking-assignments.
 
 ## Phase 1 fixes: weak results (2026-12-08)
 

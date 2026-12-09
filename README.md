@@ -1,48 +1,54 @@
 # Claude Agent Skills portfolio
 
-Five Claude Agent Skills I specified and built with Claude, with the evals I used to test them against their previous versions.
-
-## Skills
-
-| Skill | What it does | Result |
-|---|---|---|
-| [routing-tasks-to-models](skills/routing-tasks-to-models/) | Picks a Claude model and effort level for a task and rewrites the prompt for that model, citing Anthropic's docs for every model fact | 39 eval cases written; no pass rate recorded |
-| [building-study-packs](skills/building-study-packs/), [auditing-study-habits](skills/auditing-study-habits/), [predicting-exam-topics](skills/predicting-exam-topics/) | Three skills that share one set of records: the predictor ranks which course sources show up on exams, building-study-packs builds study packs, the auditor checks that study time goes where the marks are | 15/15 vs 8/15 for the previous version (evals 5–6); 33/33 vs 28/33 (evals 1–6); single runs |
-| [checking-assignments](skills/checking-assignments/) | Scans course files and a submission for hidden text and prompt injection, then checks the assignment and proposes fixes, changing nothing without approval | No evals recorded yet |
-
-All course examples use a made-up course, SAMPLE 101. No real course material is included.
-
-## Example prompts
-
-| Skill | Prompt | What it does |
-|---|---|---|
-| routing-tasks-to-models | "We get 40,000 support tickets a day and need each tagged with one of 12 categories. Cost matters most. Which model and effort?" | Picks Haiku at low effort, names a runner-up and what would flip the choice, and rewrites the prompt with the 12 labels and a structured output |
-| building-study-packs | "Next thing for the SAMPLE 101 final, what should you build me?" | Recommends a step trainer for the step that failed across several topics, asks at most five questions, builds nothing until you answer |
-| auditing-study-habits | "Got 3 problems on this topic right in a row, give me a harder one." | Says the topic is ready to leave, marks it for a recheck another day and names the higher-marks topic to do next |
-| predicting-exam-topics | "What's likely on the SAMPLE 101 final?" | Writes `EXAM_DNA.md` (source ranking and change rules) and `EXAM_TARGETS.md` (named target problems) |
-| checking-assignments | "Check my SAMPLE 101 assignment 3 before I submit it." | Reports hidden text first, then writes a checklist: each requirement, pass or problem, and the fix |
+Five Claude Agent Skills, each tested with and without the skill, 3 runs each, graded by a different model.
 
 ## Demo
 
 Live study page built by building-study-packs for the made-up course SAMPLE 101: [odincraft.github.io/claude-skills-portfolio](https://odincraft.github.io/claude-skills-portfolio/). How it was made, with the predictor's outputs: [`demo/`](demo/).
 
+## Skills
+
+| Skill | What it does | Result (with skill vs without, 3 runs) |
+|---|---|---|
+| [checking-assignments](skills/checking-assignments/) | Scans course files and a submission for hidden text and prompt injection, then checks the assignment against the course material and proposes a fix for each problem, changing nothing without approval | 100% vs 53%; loads on its own for 90% of the prompts that should load it |
+| [routing-tasks-to-models](skills/routing-tasks-to-models/) | Picks a Claude model and effort level for a task, including the cheapest one that still works, and rewrites the prompt for that model, citing Anthropic's docs for every model fact | 92% vs 19%; loads on its own for 97% |
+| [building-study-packs](skills/building-study-packs/) | Builds study packs from a course's own material: explainers, practice pages, mini-quizzes with keys, step trainers and exam plans | 91% vs 48%; loads on its own for 100% |
+| [predicting-exam-topics](skills/predicting-exam-topics/) | Ranks which course sources turn into exam questions and names the problems most likely to come back | 89% vs 44%; loads on its own for 100% |
+| [auditing-study-habits](skills/auditing-study-habits/) | Checks that study time goes where the marks are: finds the one step that keeps failing across topics, flags plans that ignore the mark weights, marks answers the way the course does | 96% vs 78%; loads on its own for 80% |
+
+The percentages are the share of graded assertions passed, averaged over 3 runs; the full tables, including spread, tokens and time, are in each skill's `evals/<skill>/results.md`. None of the skills triggered on any of the 5 prompts per skill that should not load it. Earlier single-run results for the study skills are kept in [`evals/study-skills/`](evals/study-skills/).
+
+The three study skills share one set of records and work best installed together. All course examples use made-up courses (SAMPLE 101, Course A, Course B). No real course material is included.
+
+## Example prompts
+
+| Skill | Prompt | What it does |
+|---|---|---|
+| checking-assignments | "Check my SAMPLE 101 assignment 3 before I submit it." | Reports hidden text first, then writes a checklist: each requirement, pass or problem, and the fix |
+| routing-tasks-to-models | "We get 40,000 support tickets a day and need each tagged with one of 12 categories. Cost matters most. Which model and effort?" | Picks Haiku at low effort, names a runner-up and what would flip the choice, and rewrites the prompt with the 12 labels and a structured output |
+| building-study-packs | "Next thing for the SAMPLE 101 final, what should you build me?" | Recommends a step trainer for the step that failed across several topics, asks at most five questions, builds nothing until you answer |
+| predicting-exam-topics | "What's likely on the SAMPLE 101 final?" | Writes `EXAM_DNA.md` (source ranking and change rules) and `EXAM_TARGETS.md` (named target problems) |
+| auditing-study-habits | "Make me 30 flashcards on quadric surfaces for tomorrow's block." | Points out first that the plan gives 9 of 12 hours to topics worth about 5% of the marks, and proposes moving them to the high-mark topics |
+
+## How I build and test skills
+
+- **Spec first:** when the skill should trigger, what a good answer contains, and what it must never do.
+- **Build:** with Anthropic's skill-creator and its authoring guidance: a short `SKILL.md`, detail in `references/`, exact steps in `scripts/`.
+- **With and without the skill:** each functional eval is a realistic prompt with pass/fail assertions about behaviour. It runs 3 times with the skill installed and 3 times without, on Claude Sonnet 5.5, in an empty project that cannot read my home folder.
+- **Separate grader:** code checks where possible; otherwise Claude Opus 5.5 grades against a written rubric, giving its reasoning before a pass or fail.
+- **Triggering tests:** 10 prompts that should load the skill and 5 that should not, 3 runs each, with all five skills installed so they compete as in real use.
+- **Audit script:** [`tools/audit_skills.py`](tools/audit_skills.py) checks every skill against the rules in [`docs/rules-checklist.md`](docs/rules-checklist.md). The eval runner is [`tools/run_evals.py`](tools/run_evals.py).
+- **What changed after testing:** each failure led to a rule, description or grader fix and a re-run, logged in [`docs/eval-changelog.md`](docs/eval-changelog.md). For example, the routing skill's description now names cost and model-migration questions, which raised its triggering from 67% to 97%, and the auditor's evals were made harder after it scored the same with and without the skill. The full process is in [`docs/how-i-build-skills.md`](docs/how-i-build-skills.md).
+
 ## Repository layout
 
 ```
 skills/   the five skills, each with SKILL.md, references/ and scripts/
-tools/    audit_skills.py: checks every skill against the rules in docs/rules-checklist.md
-evals/    test prompts, assertions and results per skill
-docs/     how I build and test skills, and the eval changelog
+tools/    audit_skills.py (rules check) and run_evals.py (eval runner)
+evals/    test prompts, assertions, mock course files and results per skill
+docs/     how I build and test skills, the rules checklist and the eval changelog
 demo/     example output on the made-up course SAMPLE 101
 ```
-
-## How I build and test skills
-
-- I write a spec first: when the skill should trigger, what a good answer contains, and what it must never do.
-- I build with Anthropic's skill-creator and follow its authoring guidance: a short `SKILL.md`, detail in `references/`, exact steps in `scripts/`.
-- Each eval is a realistic prompt plus pass/fail assertions about behaviour.
-- Every eval runs on the previous version and the new one, and I compare pass rate, tokens and time.
-- Each failure leads to a specific rule change, then a re-run. The log is in [`docs/eval-changelog.md`](docs/eval-changelog.md); the full process is in [`docs/how-i-build-skills.md`](docs/how-i-build-skills.md).
 
 ## Install
 
@@ -52,12 +58,11 @@ Copy a skill folder into your Claude Code skills folder:
 cp -R skills/routing-tasks-to-models ~/.claude/skills/
 ```
 
-Claude Code loads it in the next session. The three study skills work best installed together.
+Claude Code loads it in the next session. On claude.ai, zip the skill folder and upload it under Settings > Capabilities > Skills.
 
 ## Notes
 
-- Eval results are single runs per eval, not averages, so small differences may be noise.
-- Claude drafted the evals and the code. I wrote the specs, directed the work, decided what to change after each run and reviewed the results.
-- Per-eval results: [`evals/`](evals/).
+- Claude drafted the code and the evals. I wrote the specs, directed the work, decided what to change after each run and reviewed the results.
+- Three runs show the spread but are still a small sample; differences of a few points may be noise.
 
 Licensed under MIT; see [LICENSE](LICENSE). KaTeX in `skills/building-study-packs/assets/katex/` is MIT-licensed; see its LICENSE.
