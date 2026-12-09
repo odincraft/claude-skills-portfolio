@@ -53,3 +53,12 @@ Left as failures, not changed: in `predicting-exam-topics` task 1, two of three 
 ## Skill rename
 
 Renamed skills to gerund form (Anthropic naming guidance); old names: rodin-learning, rodin-learning-auditor, rodin-exam-predictor, rodin-assignment-checker.
+
+## Phase 1 fixes: weak results (2026-12-08)
+
+| Skill | Change | Why | Result (3 runs, Sonnet 5.5 medium) |
+|---|---|---|---|
+| auditing-study-habits | Added functional tasks 4-6 on a new mock course (`files/course-b`): the same step (limits of integration) failing across four topics, a plan that spends 9 of 12 hours on topics worth about 5% of the marks, and a right answer that loses format marks under the course's marking scheme | Tasks 1-3 scored 96% with and without the skill, so they could not show what the skill adds | New tasks: 25/26 with the skill, 16/27 without. All six tasks: 96 ± 7% with, 78 ± 6% without. Task 6 does not separate the two: both pass 3/3 |
+| routing-tasks-to-models | Rewrote the description to name cost, budget, "cheapest", "too expensive", "the bill is too high" and moving prompts between Claude models, to say it comes before the general Claude API reference for those questions, and to keep the negative trigger for general coding and API help (989 characters) | Should-trigger was 67%: the cost and migration prompts loaded the built-in claude-api skill instead | Should-trigger 97% (10/10, 10/10, 9/10); should-not-trigger 100%. The migration prompt still loaded claude-api in one of three runs |
+
+In task 4, one with-skill run's "names the step" verdict was refused by both grader models and is left out of the totals. The installed copy of routing-tasks-to-models is synced from claude.ai, so the new description reaches it by re-uploading the skill, not by copying it into `~/.claude/skills/`.
