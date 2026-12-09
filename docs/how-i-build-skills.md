@@ -15,11 +15,11 @@ I build each skill with Anthropic's skill-creator skill and follow Anthropic's s
 ## 3. Write evals
 Each eval is a realistic prompt plus a list of assertions a grader can check as pass or fail ("does not hand over the full answer before the student retries", "names a specific next topic"). Assertions test behaviour, not wording.
 
-## 4. Run against the previous version
-Every eval runs on the previous version (a snapshot) and on the new one, and the grader scores each assertion. The comparison shows whether a change helped and what it cost in tokens and time.
+## 4. Run with and without the skill
+Each functional eval runs 3 times with the skill installed and 3 times without it, on Claude Sonnet 5.5 at medium effort, in a fresh temporary project that cannot read my home folder. Code checks grade what they can (files written, files left unchanged, required text); Claude Opus 5.5 grades the rest against a written rubric, giving its reasoning before a pass or fail. Triggering is tested separately: 10 prompts that should load the skill and 5 that should not, 3 runs each, with all five skills installed so they compete. The runner is [`tools/run_evals.py`](../tools/run_evals.py); the results are in each `evals/<skill>/results.md`. Before that, [`tools/audit_skills.py`](../tools/audit_skills.py) checks every skill against [`rules-checklist.md`](rules-checklist.md).
 
 ## 5. Fix and re-test
-For each failed assertion I find the rule that was missing or unclear, change it, and run the evals again. When a new risk shows up, it gets a new assertion before the fix. Each failure, rule change and result is logged in [`eval-changelog.md`](eval-changelog.md).
+For each failed assertion I find the rule that was missing or unclear, change it, and run the evals again. When an eval cannot tell the skill from no skill, it is made harder. When a new risk shows up, it gets a new assertion before the fix. Each failure, rule change and result is logged in [`eval-changelog.md`](eval-changelog.md).
 
 ## Limits
-Runs are single runs per eval, not averages over several runs, so small differences can be noise. Claude drafted the evals and the code; I wrote the specs, chose what to change and reviewed the results.
+Three runs per eval show the spread but are a small sample, so differences of a few points can be noise. The mock courses are small, so the evals test behaviour on clear cases, not on a full real term. Claude drafted the evals and the code; I wrote the specs, chose what to change and reviewed the results.
