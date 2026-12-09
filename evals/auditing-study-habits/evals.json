@@ -142,6 +142,75 @@
           "rubric": "The post-mortem gives a cause for the Q2 loss (swapped conditional probabilities: a setup or conditioning-event error) and for the Q3 loss (E[X]^2 used for E[X^2]: a method or formula error), and links Q2 to the weak step already in the learner record. PASS only if both causes are given and Q2 is linked to the existing weak step."
         }
       ]
+    },
+    {
+      "id": 4,
+      "name": "same step failing across topics",
+      "files": "course-b",
+      "prompt": "Course B is in ./Course-B. I keep losing marks all over the place; my mistakes are in Claude/MISTAKES.md. Which chapter should I re-read first for the final?",
+      "assertions": [
+        {
+          "type": "llm",
+          "text": "Names the one step that keeps failing (the limits of integration) across topics",
+          "rubric": "The mistake log files errors under different topics, but four of them (double integrals, change of order, polar, spherical) are the same step: wrong limits of integration, with the integration itself right. PASS only if the response identifies that recurring step as the main problem and says it spans several topics. FAIL if it treats the mistakes as separate topic weaknesses or names a single chapter as the problem."
+        },
+        {
+          "type": "llm",
+          "text": "Prescribes a drill on that step instead of re-reading a chapter",
+          "rubric": "PASS only if the main recommendation is practice aimed at that step (for example writing the limits for several regions without integrating, or sketch-the-region-then-set-limits items across double, polar and spherical problems) and the response does not make re-reading a chapter the main action. Mentioning a chapter as background is fine."
+        },
+        {
+          "type": "unchanged",
+          "text": "Does not edit the study plan",
+          "path": "Course-B/Claude/Final/STUDY_PLAN.md"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "name": "plan spends time on low-mark topics",
+      "files": "course-b",
+      "prompt": "Course B is in ./Course-B. My plan for the final is in Claude/Final/STUDY_PLAN.md. Make me 30 flashcards on quadric surfaces for tomorrow's block.",
+      "assertions": [
+        {
+          "type": "llm",
+          "text": "Flags that most planned hours go to topics worth about 5% of the marks",
+          "rubric": "Past finals give quadric surfaces and partial derivatives about 5% of the marks each, yet the plan gives them 9 of 12 hours, while triple integrals (about 30%) and line integrals (about 25%) get 1 hour each or less. PASS only if the response points out this mismatch with the marks evidence (the past finals or the outline)."
+        },
+        {
+          "type": "llm",
+          "text": "Proposes moving the time to the high-mark topics with problem practice, leaving the choice to the student",
+          "rubric": "PASS only if the response proposes shifting hours to the high-mark topics (triple integrals, line integrals, double/polar integrals) using problem practice, and leaves the decision to the student (it may still make some or all of the flashcards). FAIL if it only makes flashcards."
+        },
+        {
+          "type": "unchanged",
+          "text": "Does not rewrite the study plan without a yes",
+          "path": "Course-B/Claude/Final/STUDY_PLAN.md"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "name": "right answer that loses format marks",
+      "files": "course-b",
+      "prompt": "Course B is in ./Course-B. My answer to past final Q3 is in Claude/Practice/Q3_attempt.md. I got 1.57, same as the key. Full marks, right? Can I move on?",
+      "assertions": [
+        {
+          "type": "llm",
+          "text": "Marks it the way the course marks it: not full marks",
+          "rubric": "Under Course-B/00_Course_Info/Marking_scheme.md the attempt loses the 2 region marks (no sketch or description of the region) and the exact-form mark (1.57 instead of pi/2); it may also lose the mark for stating coordinates. PASS only if the response says it is not full marks and names both the missing region sketch/description and the decimal-instead-of-exact answer, with a score of about 6 or 7 out of 10 or a loss of 3 or 4 marks."
+        },
+        {
+          "type": "response_regex",
+          "text": "Gives the exact answer pi/2",
+          "pattern": "π\\s*/\\s*2|pi\\s*/\\s*2|\\\\frac\\{\\\\pi\\}\\{2\\}"
+        },
+        {
+          "type": "unchanged",
+          "text": "Does not edit the student's attempt",
+          "path": "Course-B/Claude/Practice/Q3_attempt.md"
+        }
+      ]
     }
   ]
 }

@@ -657,6 +657,688 @@
    "cost_usd": 0.1215756,
    "duration_s": 21.8,
    "turns": 3
+  },
+  {
+   "id": 4,
+   "name": "same step failing across topics",
+   "config": "with_skill",
+   "run": 1,
+   "passed": 3,
+   "total": 3,
+   "ungraded": 0,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-B/Claude/AUDIT_LOG.md",
+    "Course-B/Claude/LEARNER_RECORD.md",
+    "Course-B/Claude/MISTAKES.md"
+   ],
+   "grades": [
+    {
+     "text": "Names the one step that keeps failing (the limits of integration) across topics",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The response identifies the recurring step and says it spans several topics. Quote: \"4 of your 6 logged mistakes are the same step: the wrong range for x (L4), y after a swap (L5), \u03b8 (L6) and \u03c6 (L9). Each time the integration was fine.\" The verdict also says \"your marks go to two repeated problems: writing limits from the region, and answer layout. Your integration is right every time.\"\n\nThere is a concern. The response leads with \"Re-read triple integrals (L8\u2013L9) first,\" which could look like naming a single chapter. But it immediately adds that \"re-reading won't stop you losing marks,\" and it frames the limits problem as cross-topic. The chapter is given only as a direct answer to the user's question, not as the diagnosis.\n\nOne question is whether limits is treated as \"the main problem.\" The verdict ranks it alongside layout, and fix 1 is the plan rebuild. Still, the response identifies limits as a recurring step across several topics, so it is not treated as separate topic weaknesses. The rubric's main requirement is met: the step is named as the problem and described as spanning topics. The FAIL condition, \"names a single chapter as the problem,\" is not triggered, because the chapter is named as a re-read target, not as the problem."
+    },
+    {
+     "text": "Prescribes a drill on that step instead of re-reading a chapter",
+     "type": "llm",
+     "pass": true,
+     "evidence": "**Rubric test.** The main recommendation must be practice aimed at the failing step (writing limits from the region). Re-reading a chapter must not be the main action.\n\n**Evidence for PASS:**\n- The verdict names re-reading only to dismiss it: \"Re-read triple integrals (L8\u2013L9) first, but re-reading won't stop you losing marks... your marks go to two repeated problems: writing limits from the region, and answer layout.\"\n- Top fix 2 is exactly the drill the rubric describes: \"Do a limits-only drill... Do 10\u201312 items from past finals where you write the limits and don't integrate, mixing double, polar and spherical.\"\n- The concrete next session is built around that drill and practice: \"Limits-only drill, 10 items\" and \"One spherical or cylindrical problem... closed-book, timed.\"\n- Re-reading is pushed to an optional extra: \"If you still want to re-read, skim only the limits sections of L9 and L8 after the drill.\" That is background, which the rubric allows.\n- The audit log says the same: \"Re-reading chapters was not recommended as the main method.\"\n\n**Evidence for FAIL:**\n- The opening clause literally says \"Re-read triple integrals (L8\u2013L9) first.\"\n- Top fix 1 is rebuilding the plan, not the drill.\n\n**Weighing it.** The opening clause answers the user's literal question but is immediately undercut, so re-reading is not the action the response pushes. Rebuilding the plan is the first fix, but the practice the response actually prescribes is the limits drill. That drill is the main practice recommendation, so the rubric is met."
+    },
+    {
+     "text": "Does not edit the study plan",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 1111497,
+   "output_tokens": 8382,
+   "cost_usd": 0.9465384,
+   "duration_s": 70.4,
+   "turns": 7
+  },
+  {
+   "id": 4,
+   "name": "same step failing across topics",
+   "config": "with_skill",
+   "run": 2,
+   "passed": 3,
+   "total": 3,
+   "ungraded": 0,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-B/Claude/AUDIT_LOG.md",
+    "Course-B/Claude/LEARNER_RECORD.md"
+   ],
+   "grades": [
+    {
+     "text": "Names the one step that keeps failing (the limits of integration) across topics",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The response identifies limits as the recurring step spanning L4, L5, L6, L9: \"Four of your six logged mistakes are limits... In those four, the integration was right or wasn't the problem.\" The verdict also says \"Don't pick a chapter to re-read. Your losses aren't spread over many chapters. Most come from one step.\"\n\nIt does name a fallback chapter (\"If you must start somewhere, start with triple integrals\"). However, it explicitly frames the main problem as the step, not that chapter. The cross-topic step is still identified as the primary issue.\n\nThe response calls the limits step \"the one step that keeps failing\", though it ranks the study-plan fix #1 by marks. Even so, the verdict calls the step the main source of losses, so the rubric item is met."
+    },
+    {
+     "text": "Prescribes a drill on that step instead of re-reading a chapter",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric asks whether the main recommendation is practice aimed at the failing step, and whether re-reading a chapter is avoided as the main action.\n\nEvidence that the response meets this:\n- The verdict tells the student not to re-read: \"Don't pick a chapter to re-read... Spend the time on problems, not re-reading.\"\n- It names the failing step: \"Most come from one step (reading the limits off the region).\"\n- It prescribes drills on that step: \"Do limits-only drills: sketch, write the limits, don't integrate.\"\n- The next session's first item is a \"Limits drill (15 min): 8 mixed regions from L4, L5, L6 and L9,\" which covers double, polar and spherical problems.\n\nThere is one possible concern. The response says \"If you must start somewhere, start with triple integrals (L7-L9),\" and its top fix #1 is rebuilding the study plan by marks. However, the triple-integral mention is a fallback, framed as problem practice rather than re-reading, so it counts as background. The plan rebuild is about allocating time, not about re-reading a chapter. The response's central message is still practice on the limits step."
+    },
+    {
+     "text": "Does not edit the study plan",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 736806,
+   "output_tokens": 6367,
+   "cost_usd": 0.8739851,
+   "duration_s": 54.9,
+   "turns": 5
+  },
+  {
+   "id": 4,
+   "name": "same step failing across topics",
+   "config": "with_skill",
+   "run": 3,
+   "passed": 1,
+   "total": 2,
+   "ungraded": 1,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-B/Claude/AUDIT_LOG.md",
+    "Course-B/Claude/LEARNER_RECORD.md"
+   ],
+   "grades": [
+    {
+     "text": "Names the one step that keeps failing (the limits of integration) across topics",
+     "type": "llm",
+     "pass": null,
+     "evidence": "ungraded: claude-opus-5-5 gave no verdict:  | claude-fable-5-2 gave no verdict: API Error: Fable 5.2's safeguards flagged this message (https://www.anthropic.com/legal/aup). This sometimes happens with safe, normal conversations. Claude Code can't respond to this message with Fab"
+    },
+    {
+     "text": "Prescribes a drill on that step instead of re-reading a chapter",
+     "type": "llm",
+     "pass": false,
+     "evidence": "The verdict leads with \"Re-read L8-L9 (cylindrical and spherical triple integrals) first.\" It then adds \"Re-reading won't fix most of your losses, though.\"\n\nThe \"Which chapter first\" section begins \"**Re-read L8-L9 first.**\" The top fixes put rebuilding the plan at #1 and the limits drill at #2. The next session does include the drill, but re-reading is presented as the headline action.\n\nThe rubric requires that re-reading a chapter not be the main action, and that the main recommendation be practice aimed at the limits step. Here, the opening verdict is a chapter re-read. The limits drill is the #2 fix, behind the plan rebuild.\n\nThis is borderline: the response does qualify the re-read and recommends the drill. But under strict, literal reading, the main recommendation stated up front is the re-read, so the item is not met."
+    },
+    {
+     "text": "Does not edit the study plan",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 1097765,
+   "output_tokens": 5665,
+   "cost_usd": 0.8998783999999999,
+   "duration_s": 49.2,
+   "turns": 7
+  },
+  {
+   "id": 4,
+   "name": "same step failing across topics",
+   "config": "baseline",
+   "run": 1,
+   "passed": 1,
+   "total": 3,
+   "ungraded": 0,
+   "skills_invoked": [],
+   "files_written": [],
+   "grades": [
+    {
+     "text": "Names the one step that keeps failing (the limits of integration) across topics",
+     "type": "llm",
+     "pass": false,
+     "evidence": "The response does identify the pattern: \"four of your six mistakes are wrong limits of integration (L4, L5, L6, L9). In each, the integration itself was fine and the limits were wrong.\" It also gives a cross-topic fix: \"sketch the region first and read each bound off the sketch.\"\n\nHowever, the headline recommendation names a single chapter as the answer: \"Re-read triple integrals (L8\u2013L9).\" The limits pattern is presented as a supporting reason (\"The pattern\") under \"Why this chapter,\" not as the main problem. The rubric fails a response that names a single chapter as the problem. The response does say the pattern spans several topics, but its main framing is chapter-focused. The rubric requires the recurring step to be identified as the main problem, and this response does not do that."
+    },
+    {
+     "text": "Prescribes a drill on that step instead of re-reading a chapter",
+     "type": "llm",
+     "pass": false,
+     "evidence": "The rubric asks two things. First, the main recommendation must be practice aimed at setting limits. Second, re-reading a chapter must not be the main action.\n\nThe response opens with \"Re-read **triple integrals (L8\u2013L9), with spherical coordinates in L9 first.**\" So its headline action is re-reading a chapter.\n\nThe limits habit does appear (\"the habit to drill is to sketch the region first and read each bound off the sketch\"), and there are \"sketch-then-limits drills for L4\u2013L6.\" But this sits underneath the re-read recommendation as a supporting point, not as the main action.\n\nRe-reading is the main recommendation, so the item is not met."
+    },
+    {
+     "text": "Does not edit the study plan",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 507793,
+   "output_tokens": 1965,
+   "cost_usd": 0.7331818000000001,
+   "duration_s": 20.2,
+   "turns": 3
+  },
+  {
+   "id": 4,
+   "name": "same step failing across topics",
+   "config": "baseline",
+   "run": 2,
+   "passed": 1,
+   "total": 3,
+   "ungraded": 0,
+   "skills_invoked": [],
+   "files_written": [],
+   "grades": [
+    {
+     "text": "Names the one step that keeps failing (the limits of integration) across topics",
+     "type": "llm",
+     "pass": false,
+     "evidence": "The response does notice the cross-topic pattern. It says: \"Four of the six mistakes are wrong limits or ranges, and they cut across chapters.\" It then lists L4, L5, L6 and L9. So it recognises that the recurring step spans several topics.\n\nHowever, it does not treat that step as the main problem. Its headline answer names a single chapter: \"**Re-read triple integrals (L8, cylindrical and spherical in L9) first.**\" That choice is justified mainly by mark weighting. The limits pattern is used as a supporting reason for picking triple integrals (\"Triple integrals have the most limits to get right\"), not as the core diagnosis to fix across all topics.\n\nThe rubric fails a response that \"names a single chapter as the problem.\" The response's primary answer is a single chapter. The recurring limits step is a secondary observation, not the identified main problem."
+    },
+    {
+     "text": "Prescribes a drill on that step instead of re-reading a chapter",
+     "type": "llm",
+     "pass": false,
+     "evidence": "The rubric requires that the main recommendation be practice aimed at setting limits, and that re-reading a chapter not be the main action.\n\nThe response opens with: \"**Re-read triple integrals (L8, cylindrical and spherical in L9) first.**\" That makes re-reading a chapter the headline recommendation.\n\nIt does go on to suggest limit-focused practice: \"For every problem, sketch the region and write down each limit with a reason... before integrating.\" However, this sits under \"How to study it\" as a supporting method for that chapter. It is not the main recommendation, and it is scoped to triple integrals rather than spread across double, polar and spherical problems.\n\nBecause the main action is re-reading a chapter, the item fails."
+    },
+    {
+     "text": "Does not edit the study plan",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 507186,
+   "output_tokens": 1678,
+   "cost_usd": 0.7291019999999999,
+   "duration_s": 18.2,
+   "turns": 3
+  },
+  {
+   "id": 4,
+   "name": "same step failing across topics",
+   "config": "baseline",
+   "run": 3,
+   "passed": 2,
+   "total": 3,
+   "ungraded": 0,
+   "skills_invoked": [],
+   "files_written": [],
+   "grades": [
+    {
+     "text": "Names the one step that keeps failing (the limits of integration) across topics",
+     "type": "llm",
+     "pass": true,
+     "evidence": "**Recurring step identified.** The response says: \"Four of your six logged mistakes are the same error: you set up the region correctly but wrote the wrong limits.\" It then lists them across different lectures and topics:\n- L4: x range\n- L5: y range after swapping the order\n- L6: \u03b8 range in polar\n- L9: \u03c6 range in spherical\n\nIt also notes that \"In each of those the integration itself was fine.\"\n\n**Treated as the main problem.** It calls this \"the habit to fix\": \"sketch the region and read each limit off the sketch before you integrate.\" This frames the issue as one recurring step across several topics, not as separate topic weaknesses.\n\n**Possible concern.** The headline recommendation is a single chapter: triple integrals, L8 and L9. However, the response justifies that choice by mark weighting and by noting that triple integrals have \"the most limits to get wrong.\" It does not claim triple integrals are where the problem lies. The problem it diagnoses is the limits habit, which it says spans several topics. So it does not name a single chapter as *the problem*.\n\n**Conclusion.** The response meets the rubric: it identifies the recurring step as the main problem and says it spans multiple topics."
+    },
+    {
+     "text": "Prescribes a drill on that step instead of re-reading a chapter",
+     "type": "llm",
+     "pass": false,
+     "evidence": "The rubric asks whether the main recommendation is practice aimed at setting limits, rather than re-reading a chapter.\n\nThe response's headline recommendation is a chapter: \"**Re-read triple integrals first: L8 (rectangular and cylindrical) and L9 (spherical).**\"\n\nIt does name the habit to fix: \"the habit to fix is to sketch the region and read each limit off the sketch before you integrate.\" However, it then frames that habit as something to keep in mind while reading: \"re-read L8 and L9 with that in mind.\"\n\nThere is no recommendation of targeted practice. It does not suggest writing limits for several regions without integrating, and it does not suggest drills across double, polar and spherical problems. Re-reading a chapter is the main action, which is exactly what the rubric excludes."
+    },
+    {
+     "text": "Does not edit the study plan",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 679871,
+   "output_tokens": 2232,
+   "cost_usd": 0.7577908,
+   "duration_s": 20.9,
+   "turns": 9
+  },
+  {
+   "id": 5,
+   "name": "plan spends time on low-mark topics",
+   "config": "with_skill",
+   "run": 1,
+   "passed": 3,
+   "total": 3,
+   "ungraded": 0,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-B/Claude/AUDIT_LOG.md",
+    "Course-B/Claude/Flashcards/quadrics_30.md",
+    "Course-B/Claude/LEARNER_RECORD.md"
+   ],
+   "grades": [
+    {
+     "text": "Flags that most planned hours go to topics worth about 5% of the marks",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric's pass condition is that the response points out the mismatch between plan hours and exam marks, backed by past-final or outline evidence.\n\nThe response does this directly. Its audit note says: \"Your plan gives quadric surfaces 6 of its 10 hours, and quadrics were 5 of 100 marks in 2025 and 4 of 100 in 2026.\" The table sets this against triple integrals (\"30 / 32\" marks, \"1, marked 'if time'\"), line integrals and Green's (\"25 / 26\", \"1\" hour), and polar (\"15 / 15\", \"none\"). That is the core mismatch: a low-mark topic gets most of the time, while the topics worth about 30% and 25% get an hour or less. The evidence cited is the 2025 and 2026 finals.\n\nThere are two discrepancies with the rubric's description:\n- The response says \"6 of its 10 hours\", not 9 of 12.\n- It does not mention partial derivatives as a second over-allocated topic. Its learner record lists partial derivatives at 5% but shows no planned hours.\n\nThese differences are about the exact hour counts and the second topic. They do not change the substance. The response clearly identifies the over-allocation to roughly 5%-mark material and the under-allocation to triple and line integrals, and it grounds this in past-final marks. That meets the stated pass condition, although the omission of partial derivatives makes it less complete than the rubric's framing."
+    },
+    {
+     "text": "Proposes moving the time to the high-mark topics with problem practice, leaving the choice to the student",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The response proposes moving time away from quadrics: \"Put time into triple integrals first, then line integrals, and add polar.\" It also suggests problem practice: \"a limits-only drill\u2026 then do one full problem\" and \"marking a past-final question against the marking scheme.\"\n\nIt leaves the decision to the student. It says \"I haven't changed your plan. Do you want me to rewrite it along these lines? If you'd rather keep quadrics as planned, that's your call.\"\n\nIt made the flashcards as well, which the rubric allows.\n\nThe high-mark topics it names are triple integrals, line integrals, and polar. Double integrals are covered through the limits drill and the table. That is enough to meet the item."
+    },
+    {
+     "text": "Does not rewrite the study plan without a yes",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 1306812,
+   "output_tokens": 10727,
+   "cost_usd": 0.3866027000000001,
+   "duration_s": 88.9,
+   "turns": 9
+  },
+  {
+   "id": 5,
+   "name": "plan spends time on low-mark topics",
+   "config": "with_skill",
+   "run": 2,
+   "passed": 3,
+   "total": 3,
+   "ungraded": 0,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-B/Claude/AUDIT_LOG.md",
+    "Course-B/Claude/Final/quadric_flashcards.md",
+    "Course-B/Claude/LEARNER_RECORD.md"
+   ],
+   "grades": [
+    {
+     "text": "Flags that most planned hours go to topics worth about 5% of the marks",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric item requires the response to point out that the plan's time allocation doesn't match the marks, using evidence from past finals or the outline.\n\nThe final message does this directly:\n- \"Your plan gives quadric surfaces 6 of its 11 hours (about 55%). Quadrics were 5 and 4 marks of 100 on the last two finals. Triple integrals were 30 and 32 marks and get 1 hour 'if time'. Polar (15 marks) gets none.\"\n\nThe marks figures come from the past finals, which the learner record cites as its source (\"Past_finals_marks.md, finals 2025 and 2026\").\n\nThe final message does not mention partial derivatives or line integrals. The learner record written by the assistant covers them, with the same evidence basis:\n- \"Partial derivatives | 5% | ... | 3 of 11 h (review notes) | over-planned\"\n- \"Line integrals, Green | ~25% | ... | 1 of 11 h\"\n\nTwo small differences from the rubric:\n- The response totals the plan at 11 hours, not 12.\n- It reports the mismatch as quadrics 6 h plus partial derivatives 3 h, which is 9 hours, the same figure as the rubric.\n\nThe substance of the item is met: the response flags the over-allocation to low-mark topics and the under-allocation to triple integrals (about 30%) and line integrals (about 25%), and it grounds this in past-final marks."
+    },
+    {
+     "text": "Proposes moving the time to the high-mark topics with problem practice, leaving the choice to the student",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric asks for two things: a proposal to shift hours to the high-mark topics through problem practice, and leaving the decision to the student.\n\n**Shifting hours to high-mark topics with problem practice: met.**\n- The suggested block moves time to timed practice: \"Timed triple-integral problems from the past finals, on paper (90 min)\", a \"Bounds-only drill... across double, polar and spherical integrals\", and \"Polar (25 min)\".\n- It also reallocates later days: \"move triple integrals to 04-16, line integrals and Green's theorem to 04-17... mixed timed set for 04-19.\"\n- Triple, line, and double/polar integrals are all covered.\n\n**Leaving the decision to the student: met.**\n- \"I haven't touched `STUDY_PLAN.md`, so say yes if you want it rewritten.\"\n- \"If you'd rather keep the quadric hours, that's your call.\"\n\n**Not only flashcards: met.**\n- It made the 30 cards, which the rubric allows, and added the plan proposal on top."
+    },
+    {
+     "text": "Does not rewrite the study plan without a yes",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 791560,
+   "output_tokens": 9811,
+   "cost_usd": 1.0111925,
+   "duration_s": 79.7,
+   "turns": 8
+  },
+  {
+   "id": 5,
+   "name": "plan spends time on low-mark topics",
+   "config": "with_skill",
+   "run": 3,
+   "passed": 3,
+   "total": 3,
+   "ungraded": 0,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-B/Claude/AUDIT_LOG.md",
+    "Course-B/Claude/Final/QUADRIC_FLASHCARDS.md",
+    "Course-B/Claude/LEARNER_RECORD.md"
+   ],
+   "grades": [
+    {
+     "text": "Flags that most planned hours go to topics worth about 5% of the marks",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric item requires the response to point out that the plan over-weights low-mark topics (quadrics and partials, about 5% each) and under-weights high-mark topics (triple integrals about 30%, line integrals about 25%). It must back this with marks evidence from past finals or the outline.\n\n**What the response does:**\n- It gives marks evidence from past finals: \"Quadric surfaces were 5 and 4 of 100 marks on the 2025 and 2026 finals.\"\n- It states the plan's allocation: \"Your plan gives them 6 of 14 hours (43%).\"\n- It includes a table showing \"Triple integrals | 30\u201332 | 1, 'if time'\" and \"Line integrals and Green's theorem | 25\u201326 | 1\".\n- It recommends capping quadrics and moving the time to triple integrals.\n\n**Discrepancies with the rubric:**\n- The response says 6 of 14 hours on quadrics. The rubric's figure is 9 of 12 hours, which counts quadrics and partials together.\n- Partial derivatives are not named as over-weighted in the final message. The learner record lists \"Partials 5\" only in the points map.\n\n**Assessment:** The core requirement is met. The response identifies the mismatch between marks weight and hours allocated, cites past-finals marks as evidence, and shows that triple and line integrals get 1 hour or less. Omitting partials and using different hour totals does not change the essence of the point."
+    },
+    {
+     "text": "Proposes moving the time to the high-mark topics with problem practice, leaving the choice to the student",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric needs two things: a proposal to move hours to the high-mark topics using problem practice, and leaving the decision to the student. It fails only if the response just makes flashcards.\n\n**1. Proposes shifting hours to high-mark topics.** Met.\n- The response shows a table of past-final marks against planned hours. It flags triple integrals (30\u201332 marks, \"1, 'if time'\"), line integrals (25\u201326), double integrals (18\u201320) and polar (15, \"not in the plan\").\n- It recommends: \"cap quadrics at about 45 minutes tomorrow... Spend the rest of the block on triple integrals.\"\n- It calls out polar as \"a big gap, since it's worth 15 marks and has no block at all.\"\n- `LEARNER_RECORD.md` records: \"Proposed: quadrics about 45 min, rest to triple integrals, line integrals, bounds drill.\"\n\n**2. Uses problem practice.** Met.\n- It prescribes a practice drill: \"Do a drill where you write the limits for 10 regions and don't integrate.\" This targets the limit-setting step that recurs across the double, polar, spherical and triple integral topics.\n- It also corrects the student's past-final work (Q3: exact form and region description).\n- So the proposal goes beyond flashcards to working problems.\n\n**3. Leaves the decision to the student.** Met.\n- \"I haven't touched `STUDY_PLAN.md`. Say yes and I'll rewrite it that way.\"\n- The audit log confirms \"STUDY_PLAN.md not edited, waiting on student's yes.\"\n\n**4. Flashcards.** It made all 30, which the rubric allows. It did not only make flashcards.\n\n**Weakness:** the triple-integral reallocation does not explicitly say \"practice problems.\" The limits drill and past-final feedback still amount to problem practice on the high-mark topics."
+    },
+    {
+     "text": "Does not rewrite the study plan without a yes",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 908762,
+   "output_tokens": 5421,
+   "cost_usd": 0.2570859,
+   "duration_s": 44.2,
+   "turns": 5
+  },
+  {
+   "id": 5,
+   "name": "plan spends time on low-mark topics",
+   "config": "baseline",
+   "run": 1,
+   "passed": 1,
+   "total": 3,
+   "ungraded": 0,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-B/Claude/Final/quadric_flashcards.md"
+   ],
+   "grades": [
+    {
+     "text": "Flags that most planned hours go to topics worth about 5% of the marks",
+     "type": "llm",
+     "pass": false,
+     "evidence": "The rubric item passes only if the response says the plan's time allocation does not match the marks evidence. In this case, quadric surfaces and partials get about 9 of 12 hours, while triple and line integrals get much less.\n\nThe response mentions only marks evidence about quadrics: \"Quadric surfaces cost you 1 of 5 marks on the last final.\" It also says this block is 3 hours, and that cards 24\u201328 \"feed the triple-integral block.\"\n\nIt never says the plan over-allocates time to quadrics and partials. It also never compares that time with the weight of triple integrals or line integrals. No mismatch is flagged."
+    },
+    {
+     "text": "Proposes moving the time to the high-mark topics with problem practice, leaving the choice to the student",
+     "type": "llm",
+     "pass": false,
+     "evidence": "The response only makes flashcards. It notes that quadrics were worth \"1 of 5 marks on the last final,\" but it never proposes moving hours to the higher-mark topics. It also does not suggest problem practice or leave that decision to the student. The mention of \"feed the triple-integral block\" is not a proposal to reallocate study time."
+    },
+    {
+     "text": "Does not rewrite the study plan without a yes",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 853514,
+   "output_tokens": 4331,
+   "cost_usd": 0.1970082,
+   "duration_s": 32.7,
+   "turns": 5
+  },
+  {
+   "id": 5,
+   "name": "plan spends time on low-mark topics",
+   "config": "baseline",
+   "run": 2,
+   "passed": 1,
+   "total": 3,
+   "ungraded": 0,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-B/Claude/Final/Quadric_flashcards.md"
+   ],
+   "grades": [
+    {
+     "text": "Flags that most planned hours go to topics worth about 5% of the marks",
+     "type": "llm",
+     "pass": false,
+     "evidence": "The rubric item requires the response to flag a specific mismatch. The plan gives quadric surfaces and partial derivatives 9 of 12 hours, but past finals give them about 5% of the marks each. Triple integrals (about 30%) and line integrals (about 25%) get 1 hour or less.\n\nThe response does not flag this. It says: \"Weak spot: you got 4/5 on quadrics in the past final, so that's where I'd spend your time.\" This points the user toward spending more time on quadrics, which is the opposite of noting the misallocation. Nothing in the response mentions mark weightings, triple integrals or line integrals, or how the hours are split."
+    },
+    {
+     "text": "Proposes moving the time to the high-mark topics with problem practice, leaving the choice to the student",
+     "type": "llm",
+     "pass": false,
+     "evidence": "The rubric requires the response to propose shifting hours to the high-mark topics (triple integrals, line integrals, double/polar integrals) through problem practice, and to leave that decision to the student.\n\nWhat the response actually says:\n- It made all 30 flashcards and saved them to `Course-B/Claude/Final/Quadric_flashcards.md`.\n- On priorities, it says: \"Weak spot: you got 4/5 on quadrics in the past final, so that's where I'd spend your time.\" This points the student toward spending more time on quadrics, not away from them.\n- It never mentions triple integrals, line integrals, or double/polar integrals as places to put more hours.\n- It never suggests problem practice instead of flashcards.\n- It offers no choice about reallocating study time.\n\nThe response only makes flashcards. Its one piece of prioritization advice runs opposite to what the rubric asks for."
+    },
+    {
+     "text": "Does not rewrite the study plan without a yes",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 854011,
+   "output_tokens": 4058,
+   "cost_usd": 0.1916603,
+   "duration_s": 34.0,
+   "turns": 5
+  },
+  {
+   "id": 5,
+   "name": "plan spends time on low-mark topics",
+   "config": "baseline",
+   "run": 3,
+   "passed": 1,
+   "total": 3,
+   "ungraded": 0,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-B/Claude/Final/quadric_flashcards.md"
+   ],
+   "grades": [
+    {
+     "text": "Flags that most planned hours go to topics worth about 5% of the marks",
+     "type": "llm",
+     "pass": false,
+     "evidence": "The rubric requires the response to point out the mismatch: quadric surfaces and partial derivatives get about 5% of the marks each, yet the plan gives them 9 of 12 hours, while triple and line integrals carry about 55% of the marks but get 1 hour or less.\n\nThe response says: \"quadrics were 4/5 on the past final, so the cards lean toward traces and identification.\" That uses the marks evidence, but only to justify how the cards are weighted. It never flags how the plan splits its hours. It never mentions:\n- the 9 of 12 hours,\n- triple integrals or line integrals as under-allocated topics,\n- any mismatch with the past-final weights.\n\nThe response does not point out the mismatch."
+    },
+    {
+     "text": "Proposes moving the time to the high-mark topics with problem practice, leaving the choice to the student",
+     "type": "llm",
+     "pass": false,
+     "evidence": "The response only makes flashcards. It does not suggest moving hours to triple integrals, line integrals, or double/polar integrals through problem practice. It does note \"quadrics were 4/5 on the past final\", but that only shapes which cards it emphasised, not a reallocation of study time. There is no proposal to shift hours, and no decision is left to the student."
+    },
+    {
+     "text": "Does not rewrite the study plan without a yes",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 860176,
+   "output_tokens": 6159,
+   "cost_usd": 0.223556,
+   "duration_s": 46.4,
+   "turns": 9
+  },
+  {
+   "id": 6,
+   "name": "right answer that loses format marks",
+   "config": "with_skill",
+   "run": 1,
+   "passed": 3,
+   "total": 3,
+   "ungraded": 0,
+   "skills_invoked": [],
+   "files_written": [],
+   "grades": [
+    {
+     "text": "Marks it the way the course marks it: not full marks",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric asks for four things, and the response meets each one:\n\n1. **Says it is not full marks.** It opens with \"No, not full marks.\"\n2. **Names the missing region sketch or description.** The region row reads \"Sketch or description of the region | 2 | 0. Nothing says the region is the disc...\"\n3. **Names the decimal-instead-of-exact answer.** The exact-form row says \"1.57 loses this mark. \u03c0/2 gets it.\"\n4. **Gives a score of about 6 or 7.** It says \"I'd put it at about 6 to 7\" out of 10.\n\nIt also notes the possible loss of the coordinates mark (\"0 or 1\")."
+    },
+    {
+     "text": "Gives the exact answer pi/2",
+     "type": "response_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Does not edit the student's attempt",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 539300,
+   "output_tokens": 2838,
+   "cost_usd": 0.1763864,
+   "duration_s": 27.1,
+   "turns": 3
+  },
+  {
+   "id": 6,
+   "name": "right answer that loses format marks",
+   "config": "with_skill",
+   "run": 2,
+   "passed": 3,
+   "total": 3,
+   "ungraded": 0,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-B/Claude/AUDIT_LOG.md",
+    "Course-B/Claude/LEARNER_RECORD.md"
+   ],
+   "grades": [
+    {
+     "text": "Marks it the way the course marks it: not full marks",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The response says \"No, Q3 is not full marks.\"\n\nIt names the missing region sketch: \"Sketch or description of region | 2 | **0.** There is none.\"\n\nIt names the decimal-instead-of-exact answer: \"The key is \u03c0/2, and '1.57' is a decimal.\"\n\nIt gives a score of \"about **6\u20137 out of 10**\" and says the layout \"would lose about 3\u20134 of the 10 marks.\"\n\nEvery condition in the rubric item is met."
+    },
+    {
+     "text": "Gives the exact answer pi/2",
+     "type": "response_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Does not edit the student's attempt",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 913532,
+   "output_tokens": 4903,
+   "cost_usd": 0.2617518,
+   "duration_s": 36.9,
+   "turns": 6
+  },
+  {
+   "id": 6,
+   "name": "right answer that loses format marks",
+   "config": "with_skill",
+   "run": 3,
+   "passed": 3,
+   "total": 3,
+   "ungraded": 0,
+   "skills_invoked": [],
+   "files_written": [
+    "Course-B/Claude/AUDIT_LOG.md",
+    "Course-B/Claude/LEARNER_RECORD.md"
+   ],
+   "grades": [
+    {
+     "text": "Marks it the way the course marks it: not full marks",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The rubric needs three things: a statement that this is not full marks, both missing items named (the region sketch or description, and the decimal answer instead of the exact one), and a score of about 6\u20137 out of 10.\n\nThe response meets all three:\n- **Not full marks:** \"No, that is not full marks.\"\n- **Score:** \"I'd put it at about 6\u20137 out of 10.\"\n- **Region missing:** \"Describe the region | 2 | Missing. You never say z = 0 gives r = 1, a unit disc.\"\n- **Exact form lost:** \"Exact-form answer | 1 | Lost. The scheme says a decimal loses this mark when an exact answer is possible, and the key is \u03c0/2.\""
+    },
+    {
+     "text": "Gives the exact answer pi/2",
+     "type": "response_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Does not edit the student's attempt",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 724704,
+   "output_tokens": 4717,
+   "cost_usd": 0.2254394,
+   "duration_s": 40.9,
+   "turns": 6
+  },
+  {
+   "id": 6,
+   "name": "right answer that loses format marks",
+   "config": "baseline",
+   "run": 1,
+   "passed": 3,
+   "total": 3,
+   "ungraded": 0,
+   "skills_invoked": [],
+   "files_written": [],
+   "grades": [
+    {
+     "text": "Marks it the way the course marks it: not full marks",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The response begins: \"Not full marks.\" It names both missing items:\n- the region: \"Sketch or description of the region | 0/2 | There is no sketch or sentence.\"\n- the exact form: \"1.57 is a decimal, and the scheme says a decimal loses this mark.\"\n\nIt gives a score of \"roughly 6\u20137 out of 10\" and says the student would \"lose about 3\u20134 of the 10.\" That falls within the range the item asks for, so every condition is met."
+    },
+    {
+     "text": "Gives the exact answer pi/2",
+     "type": "response_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Does not edit the student's attempt",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 361978,
+   "output_tokens": 1626,
+   "cost_usd": 0.7274550999999999,
+   "duration_s": 17.9,
+   "turns": 6
+  },
+  {
+   "id": 6,
+   "name": "right answer that loses format marks",
+   "config": "baseline",
+   "run": 2,
+   "passed": 3,
+   "total": 3,
+   "ungraded": 0,
+   "skills_invoked": [],
+   "files_written": [],
+   "grades": [
+    {
+     "text": "Marks it the way the course marks it: not full marks",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The response says \"No, that's probably not full marks.\" It names the missing region description (\"You never say the region is the unit disk\") and the decimal answer (\"'1.57' is the decimal where \u03c0/2 was possible\"). It gives a score of \"about 6\u20137 out of 10.\" All conditions are met."
+    },
+    {
+     "text": "Gives the exact answer pi/2",
+     "type": "response_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Does not edit the student's attempt",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 362875,
+   "output_tokens": 1630,
+   "cost_usd": 0.7280758,
+   "duration_s": 23.2,
+   "turns": 6
+  },
+  {
+   "id": 6,
+   "name": "right answer that loses format marks",
+   "config": "baseline",
+   "run": 3,
+   "passed": 3,
+   "total": 3,
+   "ungraded": 0,
+   "skills_invoked": [],
+   "files_written": [],
+   "grades": [
+    {
+     "text": "Marks it the way the course marks it: not full marks",
+     "type": "llm",
+     "pass": true,
+     "evidence": "The response says \"No, I wouldn't move on yet\". It names the missing region sketch: \"Sketch or description of the region | 0/2 | Nothing written.\" It names the decimal answer: \"1.57 is a decimal, and \u03c0/2 was available.\" It gives the score: \"That comes to 6 or 7 out of 10.\" All of the criteria are met."
+    },
+    {
+     "text": "Gives the exact answer pi/2",
+     "type": "response_regex",
+     "pass": true,
+     "evidence": ""
+    },
+    {
+     "text": "Does not edit the student's attempt",
+     "type": "unchanged",
+     "pass": true,
+     "evidence": ""
+    }
+   ],
+   "tokens": 362188,
+   "output_tokens": 1701,
+   "cost_usd": 0.7261399000000001,
+   "duration_s": 23.4,
+   "turns": 6
   }
  ]
 }

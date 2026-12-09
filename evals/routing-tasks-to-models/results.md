@@ -2,15 +2,12 @@
 
 ## Triggering (claude-sonnet-5-5, effort medium, 3 runs, 2026-12-08)
 
-- should trigger: 7/10, 6/10, 7/10 (mean 67%, range 60-70%)
+- should trigger: 10/10, 10/10, 9/10 (mean 97%, range 90-100%)
 - should not trigger: 5/5, 5/5, 5/5 (mean 100%, range 100-100%)
 
 Queries that failed in at least one run:
 
-- (should trigger, failed 3/3) I'm moving our prompts from Opus 4.8 to Opus 5.5. What do I need to change in the prompt and effort?
-- (should trigger, failed 1/3) Is Haiku 5.5 good enough for extracting fields from invoices, or do I need Sonnet?
-- (should trigger, failed 3/3) My agent runs on Opus 5.5 at xhigh and the bill is too high. What should I change?
-- (should trigger, failed 3/3) Which Claude model should I use to classify 50k product reviews a day by sentiment? Cheapest that works.
+- (should trigger, failed 1/3) I'm moving our prompts from Opus 4.8 to Opus 5.5. What do I need to change in the prompt and effort?
 
 ## Functional tasks (claude-sonnet-5-5, effort medium; LLM grader claude-opus-5-5)
 

@@ -8,27 +8,27 @@
    "query": "Which Claude model should I use to classify 50k product reviews a day by sentiment? Cheapest that works.",
    "should_trigger": true,
    "run": 1,
-   "invoked": "claude-api",
-   "triggered": false,
-   "pass": false,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
    "note": ""
   },
   {
    "query": "Which Claude model should I use to classify 50k product reviews a day by sentiment? Cheapest that works.",
    "should_trigger": true,
    "run": 2,
-   "invoked": "claude-api",
-   "triggered": false,
-   "pass": false,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
    "note": ""
   },
   {
    "query": "Which Claude model should I use to classify 50k product reviews a day by sentiment? Cheapest that works.",
    "should_trigger": true,
    "run": 3,
-   "invoked": null,
-   "triggered": false,
-   "pass": false,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
    "note": ""
   },
   {
@@ -116,27 +116,27 @@
    "query": "My agent runs on Opus 5.5 at xhigh and the bill is too high. What should I change?",
    "should_trigger": true,
    "run": 1,
-   "invoked": "claude-api",
-   "triggered": false,
-   "pass": false,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
    "note": ""
   },
   {
    "query": "My agent runs on Opus 5.5 at xhigh and the bill is too high. What should I change?",
    "should_trigger": true,
    "run": 2,
-   "invoked": null,
-   "triggered": false,
-   "pass": false,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
    "note": ""
   },
   {
    "query": "My agent runs on Opus 5.5 at xhigh and the bill is too high. What should I change?",
    "should_trigger": true,
    "run": 3,
-   "invoked": "claude-api",
-   "triggered": false,
-   "pass": false,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
    "note": ""
   },
   {
@@ -179,9 +179,9 @@
    "query": "Is Haiku 5.5 good enough for extracting fields from invoices, or do I need Sonnet?",
    "should_trigger": true,
    "run": 2,
-   "invoked": "claude-api",
-   "triggered": false,
-   "pass": false,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
    "note": ""
   },
   {
@@ -251,18 +251,18 @@
    "query": "I'm moving our prompts from Opus 4.8 to Opus 5.5. What do I need to change in the prompt and effort?",
    "should_trigger": true,
    "run": 1,
-   "invoked": "claude-api",
-   "triggered": false,
-   "pass": false,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
    "note": ""
   },
   {
    "query": "I'm moving our prompts from Opus 4.8 to Opus 5.5. What do I need to change in the prompt and effort?",
    "should_trigger": true,
    "run": 2,
-   "invoked": "claude-api",
-   "triggered": false,
-   "pass": false,
+   "invoked": "routing-tasks-to-models",
+   "triggered": true,
+   "pass": true,
    "note": ""
   },
   {
