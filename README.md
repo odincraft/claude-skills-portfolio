@@ -8,6 +8,8 @@ Live study page built by building-study-packs for the made-up course SAMPLE 101:
 
 ## Skills
 
+Result: share of graded checks passed with the skill vs without it, averaged over 3 runs, then how often the skill loaded on its own for the 10 prompts that should load it.
+
 | Skill | What it does | Result (with skill vs without, 3 runs) |
 |---|---|---|
 | [checking-assignments](skills/checking-assignments/) | Scans course files and a submission for hidden text and prompt injection, then checks the assignment against the course material and proposes a fix for each problem, changing nothing without approval | 100% vs 53%; loads on its own for 90% of the prompts that should load it |
@@ -16,9 +18,9 @@ Live study page built by building-study-packs for the made-up course SAMPLE 101:
 | [predicting-exam-topics](skills/predicting-exam-topics/) | Ranks which course sources turn into exam questions and names the problems most likely to come back | 89% vs 44%; loads on its own for 100% |
 | [auditing-study-habits](skills/auditing-study-habits/) | Checks that study time goes where the marks are: finds the one step that keeps failing across topics, flags plans that ignore the mark weights, marks answers the way the course does | 96% vs 78%; loads on its own for 80% |
 
-The percentages are the share of graded assertions passed, averaged over 3 runs; the full tables, including spread, tokens and time, are in each skill's `evals/<skill>/results.md`. None of the skills triggered on any of the 5 prompts per skill that should not load it. Earlier single-run results for the study skills are kept in [`evals/study-skills/`](evals/study-skills/).
+The full tables, including spread, tokens and time, are in each skill's `evals/<skill>/results.md`. None of the skills triggered on any of the 5 prompts per skill that should not load it. Earlier single-run results for the study skills are kept in [`evals/study-skills/`](evals/study-skills/).
 
-The three study skills share one set of records and work best installed together. All course examples use made-up courses (SAMPLE 101, Course A, Course B). No real course material is included.
+The three study skills (building-study-packs, predicting-exam-topics and auditing-study-habits) share one set of records and work best installed together. All course examples use made-up courses (SAMPLE 101, Course A, Course B). No real course material is included.
 
 ## Example prompts
 
@@ -28,7 +30,7 @@ The three study skills share one set of records and work best installed together
 | routing-tasks-to-models | "We get 40,000 support tickets a day and need each tagged with one of 12 categories. Cost matters most. Which model and effort?" | Picks Haiku at low effort, names a runner-up and what would flip the choice, and rewrites the prompt with the 12 labels and a structured output |
 | building-study-packs | "Next thing for the SAMPLE 101 final, what should you build me?" | Recommends a step trainer for the step that failed across several topics, asks at most five questions, builds nothing until you answer |
 | predicting-exam-topics | "What's likely on the SAMPLE 101 final?" | Writes `EXAM_DNA.md` (source ranking and change rules) and `EXAM_TARGETS.md` (named target problems) |
-| auditing-study-habits | "Make me 30 flashcards on quadric surfaces for tomorrow's block." | Points out first that the plan gives 9 of 12 hours to topics worth about 5% of the marks, and proposes moving them to the high-mark topics |
+| auditing-study-habits | "Make me 30 flashcards on quadric surfaces for tomorrow's block." (a student whose study plan is in the course folder) | Points out first that the plan gives 9 of 12 hours to topics worth about 5% of the marks, and proposes moving them to the high-mark topics |
 
 ## How I build and test skills
 
@@ -58,7 +60,13 @@ Copy a skill folder into your Claude Code skills folder:
 cp -R skills/routing-tasks-to-models ~/.claude/skills/
 ```
 
-Claude Code loads it in the next session. On claude.ai, zip the skill folder and upload it under Settings > Capabilities > Skills.
+For the three study skills, copy all three:
+
+```bash
+cp -R skills/building-study-packs skills/predicting-exam-topics skills/auditing-study-habits ~/.claude/skills/
+```
+
+Claude Code loads them in the next session. On claude.ai, zip the skill folder and upload it under Settings > Capabilities > Skills.
 
 ## Notes
 
