@@ -18,6 +18,13 @@ Result: share of graded checks passed with the skill vs without it, averaged ove
 | [predicting-exam-topics](skills/predicting-exam-topics/) | Ranks which course sources turn into exam questions and names the problems most likely to come back | 89% vs 44%; loads on its own for 100% |
 | [auditing-study-habits](skills/auditing-study-habits/) | Checks that study time goes where the marks are: finds the one step that keeps failing across topics, flags plans that ignore the mark weights, marks answers the way the course does | 96% vs 78%; loads on its own for 80% |
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/results-chart-dark.svg">
+  <img src="docs/results-chart-light.svg" alt="Two bar charts. Left, checks passed with and without each skill, as in the table above. Right, before and after fixing a weak result: routing skill triggering 67% to 97%, study skills round 1 85% to 100%, round 2 53% to 100%.">
+</picture>
+
+The right-hand panel re-tests each change on the same prompts that exposed the problem, and the two study-skill rounds are single runs. [`tools/make_chart.py`](tools/make_chart.py) draws the chart from the saved results.
+
 The full tables, including spread, tokens and time, are in each skill's `evals/<skill>/results.md`. None of the skills triggered on any of the 5 prompts per skill that should not load it. Earlier single-run results for the study skills are kept in [`evals/study-skills/`](evals/study-skills/).
 
 The three study skills (building-study-packs, predicting-exam-topics and auditing-study-habits) share one set of records and work best installed together. All course examples use made-up courses (SAMPLE 101, Course A, Course B). No real course material is included.
@@ -46,7 +53,7 @@ The three study skills (building-study-packs, predicting-exam-topics and auditin
 
 ```
 skills/   the five skills, each with SKILL.md, references/ and scripts/
-tools/    audit_skills.py (rules check) and run_evals.py (eval runner)
+tools/    audit_skills.py (rules check), run_evals.py (eval runner) and make_chart.py (results chart)
 evals/    test prompts, assertions, mock course files and results per skill
 docs/     how I build and test skills, the rules checklist and the eval changelog
 demo/     example output on the made-up course SAMPLE 101
