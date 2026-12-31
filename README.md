@@ -45,8 +45,8 @@ The three study skills (building-study-packs, predicting-exam-topics and auditin
 
 - **Spec first:** when the skill should trigger, what a good answer contains, and what it must never do.
 - **Build:** with Anthropic's skill-creator and its authoring guidance: a short `SKILL.md`, detail in `references/`, exact steps in `scripts/`.
-- **With and without the skill:** each functional eval is a realistic prompt with pass/fail assertions about behaviour. It runs 3 times with the skill installed and 3 times without, on Claude Sonnet 5.5, in an empty project that cannot read my home folder.
-- **Separate grader:** code checks where possible; otherwise Claude Opus 5.5 grades against a written rubric, giving its reasoning before a pass or fail.
+- **With and without the skill:** each functional eval is a realistic prompt with pass/fail assertions about behaviour. It runs 3 times with the skill installed and 3 times without, on Claude Sonnet, in an empty project that cannot read my home folder.
+- **Separate grader:** code checks where possible; otherwise Claude Opus grades against a written rubric, giving its reasoning before a pass or fail.
 - **Triggering tests:** 10 prompts that should load the skill and 5 that should not, 3 runs each, with all five skills installed so they compete as in real use.
 - **Audit script:** [`tools/audit_skills.py`](tools/audit_skills.py) checks every skill against the rules in [`docs/rules-checklist.md`](docs/rules-checklist.md). The eval runner is [`tools/run_evals.py`](tools/run_evals.py).
 - **What changed after testing:** each failure led to a rule, description or grader fix and a re-run, logged in [`docs/eval-changelog.md`](docs/eval-changelog.md). For example, the routing skill's description now names cost and model-migration questions, which raised its triggering from 67% to 97%, and the auditor's evals were made harder after it scored the same with and without the skill. The full process is in [`docs/how-i-build-skills.md`](docs/how-i-build-skills.md).

@@ -1,11 +1,11 @@
 ---
 name: routing-tasks-to-models
-description: Chooses the Claude model and effort level for a task and cuts its cost. Scores the task on a decision matrix built from Anthropic's routing documentation, picks one model (Haiku 5.5, Sonnet 5.5, Opus 5.5, or Fable 5.1) and one effort level, then rewrites the user's planned prompt into a ready-to-paste master prompt for that model, citing the docs for each model fact. Use when the user asks which model or effort level to use; wants the cheapest model that still works, a lower bill or a budget ("too expensive", "the bill is too high"); asks whether Haiku is good enough or Opus is worth it; is moving or migrating prompts from one Claude model or version to another; or mentions a "model router". For these questions use it before the general Claude API reference. Advises only; never runs the prompt or changes the current model. Do not use for general coding, writing, or API help (SDK calls, streaming, errors) where no model choice, effort level, cost, or migration is in question.
+description: Chooses the Claude model and effort level for a task and cuts its cost. Scores the task on a decision matrix built from Anthropic's routing documentation, picks one model (Haiku, Sonnet, Opus, or Fable) and one effort level, then rewrites the user's planned prompt into a ready-to-paste master prompt for that model, citing the docs for each model fact. Use when the user asks which model or effort level to use; wants the cheapest model that still works, a lower bill or a budget ("too expensive", "the bill is too high"); asks whether Haiku is good enough or Opus is worth it; is moving or migrating prompts from one Claude model or version to another; or mentions a "model router". For these questions use it before the general Claude API reference. Advises only; never runs the prompt or changes the current model. Do not use for general coding, writing, or API help (SDK calls, streaming, errors) where no model choice, effort level, cost, or migration is in question.
 compatibility: Claude Code; claude.ai as an uploaded custom Skill (Pro, Max, Team, or Enterprise plan with code execution enabled); the Claude API as a custom Skill (needs the code execution tool; no network access there, so the Step 3 fetch cannot run). Optional - a URL fetch tool for checking docs.claude.com.
 metadata:
   version: '0.6.31'
   compiled: 2026-10-10 from Anthropic platform documentation and engineering articles listed in references/sources.md
-  target-model: any Claude model; picks among Haiku 5.5, Sonnet 5.5, Opus 5.5, and Fable 5.1
+  target-model: any Claude model; picks among Haiku, Sonnet, Opus, and Fable
 ---
 
 # Routing tasks to models
@@ -77,7 +77,7 @@ Read the user's description and the original prompt. Score the dimensions in `de
 
 Follow `decision-matrix.md` sections 3 to 6 in order: capability score to base model, override rules, effort, then runner-up and confidence. The step 2 row of the required-reading table comes first; then read any further `model-facts.md` or `routing-and-effort.md` section the matrix cites for a row you use.
 
-- The model is whatever the scores and rules point to. No model is the answer by default. `routing-and-effort.md` section 1 records the documented starting rule ("start with Claude Opus 5.5 for most workloads"); it is a fact about the docs, not a fallback for this procedure.
+- The model is whatever the scores and rules point to. No model is the answer by default. `routing-and-effort.md` section 1 records the documented starting rule (start with Opus for most workloads); it is a fact about the docs, not a fallback for this procedure.
 - When signals tie, conflict, or are missing, say so under Confidence, name the signal, and make it the Runner-up flip condition.
 - Effort stays at the model's documented start unless a signal in `decision-matrix.md` section 5 moves it. Otherwise, never raise it without a measured gain or reported quality gap. When it reaches `xhigh` or `max`, say that `max_tokens` needs headroom. Effort names are model-relative; say so whenever the runner-up is a different model.
 - Knowledge work and research, including investigation agents, follow one rule (`decision-matrix.md` section 5, knowledge-work rule): one level below start (Haiku: from `high`) only when the user states or clearly implies that a wrong or missed result is cheap to catch (Q ≤ 1, as in "a first pass" or "someone reviews every line"; stated costly errors make Q = 2 even with a review); the start level at Q = 2 and when Q is missing (missing Q counts as 2 for effort only; the capability score still uses 1). The flat accuracy curve is documented (`routing-and-effort.md` section 4); the Q trigger is this skill's design choice, so when it sets the effort, the Confidence line says so.
@@ -107,13 +107,13 @@ Shape of the master prompt, top to bottom:
 2. Long documents (20k+ tokens) or other context, above the instructions (`prompting-general.md`).
 3. The original prompt, verbatim and unedited, inside `<original_prompt>` tags.
 4. Instructions worded for the chosen model: scope and output format as the user stated them, action-explicit wording, and the structural rules its prompting file adds. Keep the user's intent, inputs, and constraints; add structure, do not change the task.
-5. For coding, build, or agentic tasks, a `<verification>` block: before reporting done, run a real check that exercises the change (tests, build, type-check, or the changed command); if no check can run, say which one and why. Required on Haiku 5.5 at `low` or `medium` (`prompting-haiku-5-5.md`).
+5. For coding, build, or agentic tasks, a `<verification>` block: before reporting done, run a real check that exercises the change (tests, build, type-check, or the changed command); if no check can run, say which one and why. Required on Haiku at `low` or `medium` (`prompting-haiku-5-5.md`).
 6. The request itself, last, so the prompt ends on a user turn. No prefilled assistant turn, which returns 400 on Claude 4.6 models and later and on Mythos Preview (`prompting-general.md` section 4).
 
 State only what the user gave. The master prompt restates what the user's request says about the task, inputs, constraints, and audience, and adds nothing the user did not state: no background fact, and no preference, priority between error types (such as "a miss matters more than a false alarm"), style rule, extra deliverable, section list, or length or numeric target.
 
 - Allowed additions are structure only: XML tags and ordering, the documented anti-hallucination wording (`prompting-general.md` section 6), the documented finish-the-task wording from the model's prompting file, and a `<verification>` block for coding or agentic work.
-- When a rewrite rule in the model's prompting file suggests a preference or style rule (for example Fable 5.1's "Please remove all mannered prose" or its formatting text), do not write it in as the user's instruction. Offer it as a bracketed option the user can keep or delete, such as `[optional, from prompting-fable-5-1.md: "Please remove all mannered prose."]`, or list it under Optional additions after the prompt.
+- When a rewrite rule in the model's prompting file suggests a preference or style rule (for example Fable's "Please remove all mannered prose" or its formatting text), do not write it in as the user's instruction. Offer it as a bracketed option the user can keep or delete, such as `[optional, from prompting-fable-5-1.md: "Please remove all mannered prose."]`, or list it under Optional additions after the prompt.
 
 Documented structure that always stays. This is documented layout, not user content, so the Step 6 audit marks it as structure and never deletes it:
 
@@ -186,7 +186,7 @@ Documented structure that always stays (Step 4) is marked structure, not an addi
 
 ## Examples
 
-Six filled-in answers (Haiku 5.5 picks, kept current models, an uncovered question) are in `references/example-answers.md`; the step 5 row of the required-reading table points there.
+Six filled-in answers (Haiku picks, kept current models, an uncovered question) are in `references/example-answers.md`; the step 5 row of the required-reading table points there.
 
 ## Self-check before replying
 
