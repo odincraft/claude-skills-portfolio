@@ -1,5 +1,7 @@
 # Claude Agent Skills portfolio
 
+[![checks](https://github.com/odincraft/claude-skills-portfolio/actions/workflows/checks.yml/badge.svg)](https://github.com/odincraft/claude-skills-portfolio/actions/workflows/checks.yml)
+
 Five Claude Agent Skills, each tested with and without the skill, 3 runs each, graded by a different model.
 
 ## Demo
@@ -79,5 +81,7 @@ Claude Code loads them in the next session. On claude.ai, zip the skill folder a
 
 - Claude drafted the code and the evals. I wrote the specs, directed the work, decided what to change after each run and reviewed the results.
 - Three runs show the spread but are still a small sample; differences of a few points may be noise.
+- With a skill, runs used about 1.75 times the tokens and took about 2.25 times as long as without.
+- Not affiliated with or endorsed by Anthropic.
 
 Licensed under MIT; see [LICENSE](LICENSE). KaTeX in `skills/building-study-packs/assets/katex/` is MIT-licensed; see its LICENSE.

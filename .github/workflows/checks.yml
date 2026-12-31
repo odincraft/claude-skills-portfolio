@@ -1,0 +1,23 @@
+name: checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Skills follow the rules checklist
+        run: python3 tools/audit_skills.py
+      - name: Result tables match the saved runs
+        run: |
+          for skill in skills/*/; do
+            python3 tools/run_evals.py report "$(basename "$skill")"
+          done
+          git diff --exit-code
