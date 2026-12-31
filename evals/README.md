@@ -12,12 +12,12 @@ Each skill folder holds `evals.json` (success criteria, 10 should-trigger and 5 
 
 ## Cost of this round
 
-225 trigger runs and 102 functional runs; the functional runs used about 82 million tokens (mostly cache reads), about $60 at list price. Re-runs and grader calls are extra.
+225 trigger runs and 120 functional runs; the functional runs used about 95 million tokens (mostly cache reads), about $72 at list price. Re-runs and grader calls are extra.
 
 ## Limits
 
-- Small samples: 3 to 4 tasks per skill. Read differences of a few points as noise.
-- The `auditing-study-habits` tasks scored the same with and without the skill, so they do not yet show what it adds.
+- Small samples: 3 to 6 tasks per skill. Read differences of a few points as noise.
+- The first three `auditing-study-habits` tasks score the same with and without the skill (26 of 27 checks either way). Tasks 4 to 6 were added to separate them: 25 of 26 with the skill, 16 of 27 without.
 - Some assertions check format (a file name, a column header) that only the skill asks for, which favours the skill over the baseline.
 
 ```bash
